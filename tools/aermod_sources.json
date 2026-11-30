@@ -1,0 +1,117 @@
+{
+ "aermod": {
+  "version": "26135",
+  "repo": "maxsuelmrp/aermod",
+  "commit": "66a5236dfbb91547c4bb426fc5208e2920b3c96e",
+  "subdir": ".",
+  "blobs": {
+   "aermod.f": "dea36b3f60e44105e39123cc9109620d45a391f3",
+   "arise.f": "d8cf88481e5c250f60f064d95cc4620151d392ba",
+   "bline.f": "14818900b72b565fa424b289ab84347c5ba4c36b",
+   "calc1.f": "2d9114ee7d85bfac8609accb03025feda2dc9fee",
+   "calc2.f": "02f0cc1ef44b8ec7a38b33eec06a5f882ac17c88",
+   "coset.f": "c03b00c5c828a2fc6618eb529c7bb7abe5205622",
+   "evcalc.f": "9a0c929f02225e3effdc587729c90f8d35a4b49e",
+   "evoutput.f": "d72ab26f00b230ee45468f9a8f293d0d35afee6e",
+   "evset.f": "ac52b307b886e8ce2aa7e8be0f408aae1ab6df14",
+   "grsm.f": "9950bfef9a8b5ffea85039766e173a8eddd3d712",
+   "iblval.f": "838caad94f39c3d28750c735c55bc09b4ef09421",
+   "inpsum.f": "5d2a01d822447164240bd14f16ca9758f9d178b4",
+   "meset.f": "5063953371b1e2ed567a23147acfcdfff260a49b",
+   "metext.f": "9697a170909ffe4108c07de64c869a584b3dfad8",
+   "modules.f": "84de1f7f50201b4661b453703cd18523e8d0104b",
+   "ouset.f": "6c9ca31be4509e1fac2a228e8d0c45ba0fc02355",
+   "output.f": "0d673b9b82a6b8cdad3140fc2441da03b6fcfd4e",
+   "pitarea.f": "0c711de62b2e01c9c6baa80f35459d31df870e32",
+   "prime.f": "8acd97da1b1fd31878c82dd6025c4d20365af65e",
+   "prise.f": "debd3f4eb662345e03542a45fb5726f6698fec7c",
+   "reset.f": "69662ed63aabae872496e010ce51540ce53e1fa9",
+   "rline.f": "9ca8765b561161bde671431a2d0dbceb3d2d615c",
+   "setup.f": "8f33030fbdac023be61d6b51df22787fde7a8495",
+   "siggrid.f": "e99d5a74a777207c5c5e11c25dc468113b96f4b1",
+   "sigmas.f": "454e63cbc5beed384f9a20ca51d2ced48ed66eb4",
+   "soset.f": "64d80813e680f9e4ae06a475cad0df45e50aba6d",
+   "tempgrid.f": "1bfb45b96b1cf9badfcc7ef9209837bb181f1c52",
+   "uninam.f": "572c7b7c043e6234d92fc9257ae964930cd2d6cc",
+   "windgrid.f": "f83ff72250b65fef39a91c01db533ac1d4774955"
+  },
+  "cross_checks": [
+   {
+    "repo": "paulopimenta6/rline_and_documentation",
+    "commit": "00edaa2190c9f85a8c6fde093da52bd93c712a4a",
+    "subdir": "aermet_and_aermod/aermod_source/aermod_source_v26135",
+    "compare": "29 de 29 arquivos com blob idêntico"
+   },
+   {
+    "repo": "attoloop/PermitForge",
+    "commit": "c63c609f118934ce7af6715e36ebf40396715eb0",
+    "subdir": "envs/permit/core/native_build/model-source/aermod",
+    "compare": "29 de 29 arquivos com blob idêntico"
+   }
+  ]
+ },
+ "aermet": {
+  "version": "24142",
+  "repo": "JoshLovesFun/EPA-Air-Quality-Dispersion-Models",
+  "commit": "4b705ee0c7bb6edcb6e60e1bd77fe4b292a7584f",
+  "subdir": "AERMET/v24142/aermet_source",
+  "blobs": {
+   "aermet.f90": "4123cabb75f9496fb123d461c9d5104efa1e495a",
+   "mod_file_units.f90": "d542c08be194de4c77b48516d52a5a55395f29e2",
+   "mod_main1.f90": "c57917b4f23cb4b7b451b165a069ac7694411036",
+   "mod_misc.f90": "576cd90ec4f7935508139f42caf5d7818020dcf4",
+   "mod_onsite.f90": "17786b7b104cf397e1234ae3c0a29679770a522e",
+   "mod_pbl.f90": "9e7a56478970aa0ebd2c27c85c757f1c242e2c05",
+   "mod_read_input.f90": "19f11c36f39544dbe9a1bb17afaab5bc4dee644f",
+   "mod_reports.f90": "05023ca2e6fe6b2323b247b2398bcb8e398ab559",
+   "mod_surface.f90": "c171a209cf358ad2aacb12d28d696cd5490d4e3f",
+   "mod_upperair.f90": "3401278473ec3b0184132319fe2d9f38282fc193"
+  },
+  "cross_checks": [
+   {
+    "repo": "sudo-KNO3/aermod-modernization",
+    "commit": "725699090dad9f00191ba40efbb560f3e9a40f0f",
+    "subdir": "aermet_source/aermet_source_code_24142",
+    "compare": "conteúdo idêntico após normalizar CRLF"
+   }
+  ]
+ },
+ "aermap": {
+  "version": "24142",
+  "repo": "JoshLovesFun/EPA-Air-Quality-Dispersion-Models",
+  "commit": "4b705ee0c7bb6edcb6e60e1bd77fe4b292a7584f",
+  "subdir": "AERMAP/v24142/aermap_source",
+  "blobs": {
+   "aermap.f": "83c57023b312794516e5d7f21306ce6ff3c79efc",
+   "mod_main1.f": "43d31f4977315c642165eca1ff0be684f7b29fa6",
+   "mod_tifftags.f": "8e91c57c79079bdb7f0fa141cac61a044941fc76",
+   "sub_calchc.f": "28fa40cfbbc89a368813fe420e9dda7d480d8b36",
+   "sub_chkadj.f": "d5be122d4bc9140e1c8a2c2967f43e4552267b86",
+   "sub_chkext.f": "f23380625db87ba7fee7a6beb413b85169ccb232",
+   "sub_cnrcnv.f": "ccb6d7f98a2b5f247e73e7afb0d831939e6da1a9",
+   "sub_demchk.f": "333ac0883584a0e0c62b888c40c65215d3c49b45",
+   "sub_demrec.f": "5016eca0d6e2a8b0e30b891cff1ca4875aca1554",
+   "sub_demsrc.f": "fb8ce26742d466eb4c36ac268c7ccab595b76ef7",
+   "sub_domcnv.f": "d7469ecfc6b00e863f36eed064c90a8580a578fc",
+   "sub_initer_dem.f": "016ce337ff50f9cb146c140ec90fa6fdbfa4a16d",
+   "sub_initer_ned.f": "6e9765c2f58383d8462f4962a80a2239779327b2",
+   "sub_nadcon.f": "42f2b33ad8b7395881efcf1d56d37c7a53e36203",
+   "sub_nedchk.f": "1fc08f03232f3799d3014b11a63802b9981b2d93",
+   "sub_read_tifftags.f": "b8ce4f2486794047dc8b12a730f8752f64fb9709",
+   "sub_reccnv.f": "f1c4445a77bcbd552473ad8097ab5c4f9449770a",
+   "sub_recelv.f": "d15298db6c161b54a69fcb6cc073ab527fe43a1a",
+   "sub_srccnv.f": "4c6f0620803994dea2a242a55fe3de8bf6b0282a",
+   "sub_srcelv.f": "6b99084ebd79d6c735398f2310fcb68bde7381fb",
+   "sub_utmgeo.f": "b2fc6bc10ec7ca639804794d4d4ec214b515ac02"
+  },
+  "cross_checks": [
+   {
+    "repo": "sudo-KNO3/aermod-modernization",
+    "commit": "725699090dad9f00191ba40efbb560f3e9a40f0f",
+    "subdir": "aermap_source/aermap_source_code_24142",
+    "compare": "conteúdo idêntico após normalizar CRLF"
+   }
+  ]
+ },
+ "note": "O site da EPA (SCRAM) não é acessível do ambiente de build. AERMOD 26135 confere em três espelhos independentes; AERMET e AERMAP 24142 em dois. Verificado: o AERMOD 26135 lê o arquivo de superfície do AERMET 24142 sem aviso de versão, e reproduz o caso-exemplo v24142 da EPA (tools/validate_aermod.sh)."
+}

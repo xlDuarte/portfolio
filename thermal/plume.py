@@ -73,6 +73,8 @@ def parse_inmet_hourly(raw: bytes):
         "rad_kj": df[find(r"RADIACAO GLOBAL")].to_numpy(float),
         "wd": df[find(r"DIRE..O HORARIA")].to_numpy(float),
         "ws": df[find(r"VELOCIDADE HORARIA")].to_numpy(float),
+        "P": df[find(r"NIVEL DA ESTACAO, HORARIA")].to_numpy(float),
+        "RH": df[find(r"UMIDADE RELATIVA DO AR, HORARIA")].to_numpy(float),
     }, index=pd.DatetimeIndex(t))
     out.index.name = "utc"
     return out, head

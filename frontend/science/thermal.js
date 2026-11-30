@@ -164,7 +164,7 @@ export async function initTariff() {
   $('tf-status').textContent = '';
 }
 
-function polarField(svg, field, dirs, xs, { max }) {
+function polarField(svg, field, dirs, xs, { max, min = 0, color = RED, rings = [500, 1000, 2000, 5000, 10000], mark }) {
   clear(svg);
   const W = 520, c = W / 2, R = W / 2 - 40;
   svg.setAttribute('viewBox', `0 0 ${W} ${W}`);
@@ -177,16 +177,20 @@ function polarField(svg, field, dirs, xs, { max }) {
     field[i].forEach((v, j) => {
       const r0 = lr(edges[j]), r1 = lr(edges[j + 1]);
       const p = (r, a) => `${c + r * Math.sin(a)},${c - r * Math.cos(a)}`;
-      const t = Math.min(v / max, 1);
-      el('path', { d: `M${p(r0, a0)} L${p(r1, a0)} A${r1},${r1} 0 0 1 ${p(r1, a1)} L${p(r0, a1)} A${r0},${r0} 0 0 0 ${p(r0, a0)} Z`, fill: RED, opacity: (0.04 + 0.9 * Math.sqrt(t)).toFixed(3), stroke: 'none' }, svg);
+      const t = Math.max(0, Math.min((v - min) / (max - min), 1));
+      el('path', { d: `M${p(r0, a0)} L${p(r1, a0)} A${r1},${r1} 0 0 1 ${p(r1, a1)} L${p(r0, a1)} A${r0},${r0} 0 0 0 ${p(r0, a0)} Z`, fill: color, opacity: (0.04 + 0.9 * Math.sqrt(t)).toFixed(3), stroke: 'none' }, svg);
     });
   });
-  [500, 1000, 2000, 5000, 10000].forEach(v => {
+  rings.forEach(v => {
     el('circle', { cx: c, cy: c, r: lr(v), fill: 'none', stroke: '#9aa3ad', 'stroke-dasharray': '2 3' }, svg);
     text(svg, c + 3, c - lr(v) - 3, v >= 1000 ? `${v / 1000} km` : `${v} m`, { 'font-size': 10, fill: SLATE });
   });
   [['N', 0], ['L', 90], ['S', 180], ['O', 270]].forEach(([n, a]) => text(svg, c + (R + 16) * Math.sin(a * Math.PI / 180), c - (R + 16) * Math.cos(a * Math.PI / 180) + 4, n, { 'text-anchor': 'middle', 'font-size': 12, fill: INK }));
   el('circle', { cx: c, cy: c, r: 3, fill: INK }, svg);
+  if (mark) {
+    const a = mark.dir * Math.PI / 180, r = lr(Math.max(mark.r, xs[0]));
+    el('circle', { cx: c + r * Math.sin(a), cy: c - r * Math.cos(a), r: 6, fill: 'none', stroke: INK, 'stroke-width': 1.6 }, svg);
+  }
 }
 
 function windRose(svg, rose, bins) {
@@ -230,4 +234,64 @@ export async function initPlume() {
       [n, pct((r.classes['4.0'] || 0) + (r.classes['5.0'] || 0), 0), fmt(r.annual_max, 3), fmt(r.max24, 2), fmt(r.p98_24_max, 2)]));
   $('pl-night-note').textContent = `A estação não registra nebulosidade, então a classe noturna é incerta. As duas hipóteses extremas mudam pouco as máximas, porque elas acontecem perto da fonte com o ar instável do dia, quando a pluma desce rápido; a noite estável leva a pluma longe e diluída. Emissão compatível com a média de 24 h: ${fmt(d.q_allow.by_24h, 1)} g/s; com a média anual: ${fmt(d.q_allow.by_annual, 1)} g/s.`;
   $('pl-status').textContent = '';
+  try { await initAermod(); } catch (e) { $('am-kpi-note').textContent = `Não foi possível carregar o AERMOD (${e.message}).`; }
+}
+
+// AERMOD (EPA) for the same stack: terrain from SRTM, boundary layer from AERMET. Root "pl", ids "am-*".
+const URL3 = '/data/aermod.json';
+const RINGS = [500, 1000, 2000, 5000, 10000, 20000];
+const km = (a, b) => { const r = Math.PI / 180, h = Math.sin((b.lat - a.lat) * r / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin((b.lon - a.lon) * r / 2) ** 2; return 2 * 6371 * Math.asin(Math.sqrt(h)); };
+async function initAermod() {
+  const d = await getJSON(URL3), Y = d.site.years.map(String), R = d.results, S = d.site;
+  const worst = (sc, k) => Y.filter(y => R[sc] && R[sc][y]).map(y => ({ y, ...R[sc][y][k] })).reduce((a, b) => (b.value > a.value ? b : a));
+  const wb = worst('base', 'h4_24'), wf = worst('flat', 'h4_24'), p99 = wb, ab = worst('base', 'annual'), af = worst('flat', 'annual');
+  const bl = Y.map(y => R.bl[y]), mean = f => bl.reduce((a, b) => a + f(b), 0) / bl.length;
+  set('pl', 'am-q', `${fmt(d.q_allow.governing, 1)} g/s`);
+  set('pl', 'am-p99', `${fmt(p99.value, 2)} µg/m³`);
+  set('pl', 'am-terr', `${fmt(wb.value / wf.value, 1)}×`);
+  set('pl', 'am-stable', pct(mean(b => b.stable_share), 0));
+  const sq = d.screening.q_allow.governing;
+  $('am-kpi-note').textContent = `Mesma chaminé (${fmt(S.stack.h, 0)} m, 1 g/s) no mesmo lugar, com o tempo de ${Y.join(' e ')} (horas válidas por trimestre: ${Y.map(y => `${y} ${d.inputs.qa[y].quarters.map(q => pct(q, 0)).join(' / ')}`).join('; ')}). Emissão compatível com a OMS: ${fmt(d.q_allow.governing, 1)} g/s, contra ${fmt(sq, 1)} g/s na triagem gaussiana — ${d.q_allow.governing < sq ? 'mais restritiva' : 'mais permissiva'} por um fator ${fmt(Math.max(sq / d.q_allow.governing, d.q_allow.governing / sq), 1)}. Aqui o limite de 24 h usa o 4.º maior valor do ano em cada receptor, a leitura de percentil 99 da OMS; pela máxima absoluta, como na triagem, seriam ${fmt(d.q_allow.by_24h_max, 1)} g/s. O relevo multiplica o percentil 99 de 24 h por ${fmt(wb.value / wf.value, 1)} e o afasta da chaminé: de ${fmt(wf.r, 0)} m no plano para ${fmt(wb.r / 1000, 1)} km com o terreno. A média anual quase não muda (${fmt(ab.value, 3)} contra ${fmt(af.value, 3)} µg/m³), porque o máximo anual fica a poucas centenas de metros, ainda no fundo plano do vale.`;
+
+  const T = d.terrain, zs = T.zelev.flat(), zmin = Math.min(...zs), zmax = Math.max(...zs);
+  polarField($('am-terrain'), T.zelev, S.dirs, S.dists, { min: zmin, max: zmax, color: '#6b4f2a', rings: RINGS });
+  const fb = d.fields.base[wb.y].h4_24, ff = d.fields.flat[wb.y].h4_24;
+  const mx = Math.max(...fb.flat(), ...ff.flat());
+  polarField($('am-field'), fb, S.dirs, S.dists, { max: mx, rings: RINGS, mark: wb });
+  polarField($('am-flat'), ff, S.dirs, S.dists, { max: mx, rings: RINGS, mark: wf });
+  const zAt = (m) => T.zelev[S.dirs.indexOf(m.dir)][S.dists.indexOf(m.r)];
+  $('am-map-note').textContent = `Cotas de ${fmt(zmin, 0)} a ${fmt(zmax, 0)} m nos receptores; a base da chaminé está a ${fmt(T.src_z, 0)} m. O AERMAP calculou, para cada receptor, a escala de altura do morro que o domina num quadrado de ${fmt(T.domain_km, 0)} km (até ${fmt(Math.max(...T.zhill.flat()), 0)} m): é com ela que o AERMOD acha a altura de corrente divisória, abaixo da qual a pluma estável contorna o morro em vez de subir. Percentil 99 de 24 h com relevo (${wb.y}): ${fmt(wb.value, 2)} µg/m³ a ${fmt(wb.r / 1000, 1)} km na direção ${fmt(wb.dir, 0)}°, num receptor a ${fmt(zAt(wb), 0)} m, ${fmt(zAt(wb) - T.src_z, 0)} m acima da base e acima da boca da chaminé (${fmt(T.src_z + S.stack.h, 0)} m): é a pluma estável da noite que, presa sob a inversão, encosta na elevação em vez de passar por cima. No plano, ${fmt(wf.value, 2)} µg/m³ a ${fmt(wf.r, 0)} m.${(() => { const w = R.bl[wb.y].worst_day; return w && w.date ? ` O pior dia do ano (${w.date.split('-').reverse().join('/')}, ${fmt(w.value, 2)} µg/m³) teve ${w.stable_hours} horas estáveis com vento mediano de ${fmt(w.night_ws_median, 1)} m/s vindo de ${fmt(w.night_wd_median, 0)}°, comprimento de Obukhov de ${fmt(w.night_L_median, 1)} m e camada mecânica de ${fmt(w.night_zim_median, 0)} m.` : ''; })()} Elevações conferidas contra uma leitura bilinear independente do mesmo SRTM: diferença máxima de ${fmt(T.check_max_abs_m, 2)} m.`;
+
+  const hours = Array.from({ length: 24 }, (_, i) => i + 1), D = R.bl[Y[0]].diurnal;
+  const med = (season, k) => hours.map((h, i) => { const v = Y.map(y => R.bl[y].diurnal[season][k][i]).filter(x => x !== null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; });
+  chart($('am-zi'), [
+    { x: hours, y: med('seca', 'zic'), color: RED, width: 1.8, label: 'convectiva, seca (abr–set)' },
+    { x: hours, y: med('chuvosa', 'zic'), color: AMBER, width: 1.8, label: 'convectiva, chuvosa (out–mar)' },
+    { x: hours, y: med('seca', 'zim'), color: BLUE, width: 1.8, label: 'mecânica, seca' },
+    { x: hours, y: med('chuvosa', 'zim'), color: GREEN, width: 1.8, label: 'mecânica, chuvosa' }],
+    { height: 300, xLabel: 'hora local (fim da hora)', yLabel: 'altura da camada de mistura (m)', xFmt: v => fmt(v, 0), yFmt: v => fmt(v, 0), hlines: [{ y: S.stack.h, color: INK, dash: '5 3' }] });
+  $('am-zi-note').textContent = `A linha tracejada é o topo da chaminé (${fmt(S.stack.h, 0)} m). À noite a camada estável tem poucas dezenas de metros: em ${pct(mean(b => b.night_zim_below_stack), 0)} das horas estáveis a altura mecânica fica abaixo da boca da chaminé, e a pluma é emitida já acima da inversão de superfície, que a isola do chão até o sol voltar. De manhã a camada convectiva cresce e alcança a fumaça que passou a noite acima dela: é a fumigação. O AERMOD, de regime estacionário, não carrega essa fumaça de uma hora para a outra (a fumigação fica para o AERSCREEN); o que ele resolve de dia é a parte da pluma que atravessa o topo da camada convectiva (fonte penetrada) e a que sobe nas térmicas antes de descer (fonte indireta). Horas estáveis: ${pct(mean(b => b.stable_share), 0)}; muito estáveis (0 < L < 50 m): ${pct(mean(b => b.very_stable_share), 0)}; calmaria ou falta de vento: ${pct(mean(b => b.calm_or_missing_share), 0)}.`;
+  const I = d.inversions, mon = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  table('am-inv', ['Mês', 'Sondagens válidas', 'Inversão de superfície', 'ΔT mediano (°C)', 'Base mediana da inversão elevada (m acima do solo)'],
+    mon.map((m, i) => [m, fmt(I.n[i], 0), I.surface_freq[i] === null ? '—' : pct(I.surface_freq[i], 0), I.surface_dT[i] === null ? '—' : fmt(I.surface_dT[i], 1), I.elevated_base[i] === null ? '—' : fmt(I.elevated_base[i], 0)]));
+  $('am-inv-note').textContent = `Das ${fmt(I.all.n, 0)} sondagens que passaram no controle hipsométrico, ${pct(I.all.surface_freq, 0)} ainda mostram inversão colada ao solo às 9 h e ${pct(I.all.elevated_freq, 0)} têm uma inversão elevada nos primeiros 3 km, com base entre ${fmt(I.all.elevated_base_p25_p50_p75[0], 0)} e ${fmt(I.all.elevated_base_p25_p50_p75[2], 0)} m (quartis). É essa camada estável de cima que o AERMET usa para limitar o crescimento da camada convectiva. A sonda sobe de São Paulo, a ${fmt(km(S.ua, S.src), 0)} km e ${fmt(S.ua.elev - T.src_z, 0)} m acima da chaminé: o perfil de cima representa a região; o de superfície vem da estação do INMET.`;
+
+  const names = { base: 'Regulatório (relevo, z₀ = 0,10 m)', flat: 'Terreno plano', z0_lo: 'z₀ = 0,03 m (campo aberto)', z0_hi: 'z₀ = 0,30 m (subúrbio)', bo_dry: 'Bowen 1,5 o ano todo (seca)' };
+  if (R.ua00) names.ua00 = 'Sondagem das 00 UTC (escolha padrão do AERMET para UTC−3)';
+  const rows = Object.keys(names).map(k => { const a = worst(k, 'annual'), h1 = worst(k, 'h1_24'), h4 = worst(k, 'h4_24'), o = worst(k, 'h1_1');
+    return [names[k], fmt(a.value, 3), fmt(h1.value, 2), fmt(h4.value, 2), fmt(o.value, 1), `${fmt(a.r, 0)} m, ${fmt(a.dir, 0)}°`]; });
+  rows.push(['Triagem gaussiana (2022–2025)', fmt(d.screening.annual_max, 3), fmt(d.screening.max24, 2), `${fmt(d.screening.p98_24_max, 2)} (p98)`, '—', '—']);
+  table('am-sens', ['Cenário', 'Máx. anual', 'Máx. 24 h', '4.ª maior de 24 h', 'Máx. 1 h', 'Local da máx. anual'], rows);
+  const z = k => worst(k, 'h4_24').value;
+  $('am-sens-note').textContent = `A rugosidade é a hipótese que mais pesa: z₀ maior aumenta u* e a camada mecânica noturna, e o percentil 99 de 24 h varia de ${fmt(z('z0_hi'), 2)} a ${fmt(z('z0_lo'), 2)} µg/m³ entre 0,30 e 0,03 m. O Bowen mexe só no calor sensível de dia: não muda o percentil 99 de 24 h, que vem das noites estáveis, e sobe a média anual de ${fmt(worst('base', 'annual').value, 3)} para ${fmt(worst('bo_dry', 'annual').value, 3)} µg/m³. A nebulosidade noturna, que a triagem precisou supor nos dois extremos, aqui vem da ERA5 hora a hora; conferida contra a radiação medida, céus mais nublados na ERA5 correspondem a horas mais escuras na estação (r = ${fmt(d.inputs.cloud_check.pearson_r, 2)}, ${fmt(d.inputs.cloud_check.hours, 0)} horas de dia; índice de claridade mediano de ${fmt(d.inputs.cloud_check.kt_by_cloud.median[0], 2)} com menos de 20 % de nuvens a ${fmt(d.inputs.cloud_check.kt_by_cloud.median[4], 2)} com mais de 80 %).`;
+
+  const qa = Y.map(y => `${y}: ${fmt(d.inputs.qa[y].soundings, 0)} sondagens usadas, ${fmt(d.inputs.qa[y].soundings_rejected, 0)} rejeitadas, ${fmt(d.inputs.qa[y].hours_valid, 0)} de ${fmt(d.inputs.qa[y].hours, 0)} horas com vento e temperatura`).join('; ');
+  const items = [
+    `Binários: AERMOD ${d.versions.aermod}, AERMET ${d.versions.aermet} e AERMAP ${d.versions.aermap} compilados com gfortran a partir de espelhos do código da EPA fixados por commit, com o blob git de cada arquivo-fonte conferido contra espelhos independentes. Validação com o caso-exemplo da própria EPA: ${d.validation.aermet}; ${d.validation.aermap}; ${d.validation.aermod} (${d.validation.script}).`,
+    `Superfície: INMET A728 como dado local (temperatura a 2 m, vento a 10 m, umidade, pressão, radiação global → insolação), hora local = UTC − 3. Nebulosidade total da ERA5 (Open-Meteo, modelo fixado em era5), em décimos. Limiar de calmaria de 0,5 m/s. ${qa}.`,
+    `Altitude: sondagem das 12 UTC de Campo de Marte (83779, Universidade de Wyoming), escolhida pelo nascer do sol (UASELECT SUNRISE). Antes de entrar no AERMET cada perfil passa por um teste hipsométrico: alturas crescentes e espessura de cada camada dentro de 50 m + 2 % da equação hipsométrica com temperatura virtual; perfis reprovados viram dias sem sondagem, que o AERMET trata como camada convectiva ausente.`,
+    `Superfície do terreno: albedo ${fmt(d.inputs.site_char.albedo, 2)}, Bowen ${fmt(d.inputs.site_char.bowen_wet, 1)} na estação chuvosa e ${fmt(d.inputs.site_char.bowen_dry, 1)} na seca, z₀ = ${fmt(d.inputs.site_char.z0, 2)} m — hipóteses, não saída do AERSURFACE (que exige o NLCD dos EUA); daí a tabela de sensibilidade.`,
+    `Relevo: SRTM 3″ void-filled do USGS (espelho do Hugging Face fixado por commit, SHA-256 por arquivo), WGS84, UTM 23S; ${fmt(S.dists.length * S.dirs.length, 0)} receptores polares a cada 10°, de 100 m a 25 km. Opção rural; a área urbana de Taubaté (URBANOPT) e edificações (PRIME) não entram.`,
+    `Limites: chaminé hipotética, 1 g/s, sem concentração de fundo, sem deposição e sem química (MP10 tratado como inerte). Um ano de tempo local, o mínimo que a EPA aceita para dado de estação própria (contra cinco anos de estação oficial), com pelo menos 90 % das horas válidas em cada trimestre; o ano foi escolhido pela completude das duas fontes: 2023 tem 100 % das horas da A728 e 356 sondagens válidas; 2022 tem só 69 % das horas no 1.º trimestre, 2024 perde metade do 2.º semestre na A728 e 2025 não tem sondagens de 83779 até março na Universidade de Wyoming. O AERMOD é um modelo de regime estacionário: não guarda a pluma de uma hora para a outra, de modo que o acúmulo noturno no vale e a recirculação por brisa de vale e montanha ficam para modelos lagrangianos como o CALPUFF.`];
+  const ul = $('am-method'); clear(ul); items.forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
 }

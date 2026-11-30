@@ -1,5 +1,7 @@
 > **Atualização científica (fase 5b):** pluma gaussiana (Pasquill–Gifford, Briggs) dirigida por 4 anos de tempo horário real de Taubaté (INMET A728) para uma chaminé hipotética: campo de concentração anual, pior média de 24 h e emissão máxima compatível com os valores-guia da OMS (27 g/s de MP10, sem fundo). Método em [docs/physics/THERMAL.md](../../../docs/physics/THERMAL.md).
 
+> **Relevo e inversões (AERMOD):** a mesma chaminé roda no AERMOD 26135 da EPA, compilado do código-fonte e validado contra o caso-exemplo da EPA, que sai idêntico. Entram o AERMET com o tempo de Taubaté de 2023, a nebulosidade da ERA5 e a sondagem 83779, e o AERMAP com o relevo SRTM. O relevo leva o percentil 99 de 24 h a 1,7× e o desloca para 3,5 km, numa encosta acima da boca da chaminé, nas noites estáveis. A emissão compatível com a OMS cai para 18,6 g/s. Seção 6 do mesmo documento.
+
 # #69 — Industrial ESG Emissions Forecasting
 
 **Status:** motor de previsão executável; observações são 100% sintéticas, métricas não constituem acurácia de produção.

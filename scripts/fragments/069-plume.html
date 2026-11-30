@@ -29,13 +29,60 @@
   <p class="ls-note" id="pl-night-note"></p>
 </section>
 
+<section class="ls-section" aria-labelledby="am-title">
+  <h2 id="am-title">Relevo e inversões térmicas: o modelo regulatório da EPA</h2>
+  <p class="ls-lede">A triagem acima trata o vale como uma planície e a noite como uma classe de estabilidade. Aqui a mesma chaminé passa pelo AERMOD, o modelo que a EPA exige para licenciamento nos Estados Unidos, compilado a partir do código-fonte: o AERMET monta a camada limite hora a hora com o tempo de Taubaté, a nebulosidade da reanálise ERA5 e a radiossondagem da manhã; o AERMAP lê o relevo do SRTM; o AERMOD trata a pluma presa sob a inversão, a que a atravessa e a que esbarra nas encostas.</p>
+  <dl class="ls-kpis">
+    <div><dt>Emissão máxima compatível com a OMS</dt><dd data-k="am-q">—</dd></div>
+    <div><dt>Percentil 99 das médias de 24 h por g/s</dt><dd data-k="am-p99">—</dd></div>
+    <div><dt>Quanto o relevo multiplica o percentil 99 de 24 h</dt><dd data-k="am-terr">—</dd></div>
+    <div><dt>Horas com camada limite estável</dt><dd data-k="am-stable">—</dd></div>
+  </dl>
+  <p class="ls-note" id="am-kpi-note">Carregando o AERMOD…</p>
+</section>
+
+<section class="ls-section" aria-labelledby="am-map-title">
+  <h2 id="am-map-title">O vale, as serras e onde a pluma toca o chão</h2>
+  <figure class="ls-chart"><svg id="am-terrain" viewBox="0 0 520 520" style="max-width:560px" role="img" aria-labelledby="am-terrain-cap"></svg>
+    <figcaption id="am-terrain-cap">Cota dos receptores (SRTM 3″) até 25 km da chaminé, escala logarítmica de distância; mais escuro = mais alto.</figcaption></figure>
+  <figure class="ls-chart"><svg id="am-field" viewBox="0 0 520 520" style="max-width:560px" role="img" aria-labelledby="am-field-cap"></svg>
+    <figcaption id="am-field-cap">4.º maior média de 24 h do ano (percentil 99) por g/s, com relevo (AERMOD, regulatório); o círculo marca o máximo.</figcaption></figure>
+  <figure class="ls-chart"><svg id="am-flat" viewBox="0 0 520 520" style="max-width:560px" role="img" aria-labelledby="am-flat-cap"></svg>
+    <figcaption id="am-flat-cap">O mesmo percentil com o terreno plano, na mesma escala de cor.</figcaption></figure>
+  <p class="ls-note" id="am-map-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="am-bl-title">
+  <h2 id="am-bl-title">A tampa da inversão ao longo do dia</h2>
+  <figure class="ls-chart"><svg id="am-zi" viewBox="0 0 760 300" role="img" aria-labelledby="am-zi-cap"></svg>
+    <figcaption id="am-zi-cap">Altura mediana da camada de mistura por hora local: convectiva de dia, mecânica (estável) à noite, nas estações seca e chuvosa, contra a altura da chaminé.</figcaption></figure>
+  <p class="ls-note" id="am-zi-note"></p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Inversões na radiossondagem"><table class="ls-table" id="am-inv"><caption>Inversões na sondagem das 12 UTC (9 h locais), Campo de Marte, por mês</caption></table></div>
+  <p class="ls-note" id="am-inv-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="am-sens-title">
+  <h2 id="am-sens-title">Sensibilidade e comparação com a triagem</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Cenários AERMOD"><table class="ls-table" id="am-sens"><caption>Máximas por g/s emitido (µg/m³) no pior dos anos modelados</caption></table></div>
+  <p class="ls-note" id="am-sens-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="am-method-title">
+  <h2 id="am-method-title">Método e limites do AERMOD</h2>
+  <ul class="ls-checks" id="am-method"></ul>
+  <details><summary>Reproduzir</summary><pre>bash tools/build_aermod.sh
+bash tools/validate_aermod.sh
+python scripts/fetch_hf.py fetch srtm-vale
+python scripts/build_aermod_vale.py run</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/thermal/aermod.py">thermal/aermod.py</a> · <a href="https://github.com/xlDuarte/portfolio/blob/main/tools/aermod_sources.json">Fontes Fortran verificadas</a> · <a href="https://github.com/xlDuarte/portfolio/blob/main/data/uwyo/manifest.json">Manifesto das sondagens</a> · <a href="https://github.com/xlDuarte/portfolio/blob/main/data/era5/manifest.json">Manifesto ERA5</a> · <a href="/data/aermod.json">Resultados em JSON</a></details>
+</section>
+
 <section class="ls-section ls-method" aria-labelledby="pl-method-title">
-  <h2 id="pl-method-title">Método e limites</h2>
+  <h2 id="pl-method-title">Método e limites da triagem</h2>
   <ul class="ls-checks">
     <li>Tempo: arquivos horários anuais do INMET (BDMEP), estação automática A728, baixados do portal oficial com SHA-256 no manifesto; horas sem vento, direção ou temperatura ficam de fora; radiação em branco à noite vale zero, e o dia é definido pela elevação do Sol calculada.</li>
     <li>Estabilidade de Pasquill–Gifford pelo método de Turner: de dia, vento e insolação (forte acima de 600 W/m², moderada de 300 a 600, fraca abaixo); à noite, vento e nebulosidade, que a estação não mede, por isso as duas hipóteses extremas. Classes intermediárias pela média geométrica dos σ.</li>
     <li>σ_y e σ_z de Briggs (1973) para campo aberto; vento na altura da chaminé por lei de potência com os expoentes rurais do ISC3; calmaria tratada como 1 m/s; elevação de Briggs por empuxo, final, com gradiente de 0,020 K/m (E) e 0,035 K/m (F).</li>
-    <li>Sem camada de mistura, relevo, edificações ou deposição; concentração de fundo não incluída. É uma triagem: o Vale do Paraíba tem relevo e inversões que um modelo como AERMOD ou CALPUFF trataria. Valores-guia da OMS de 2021 para MP10 (45 µg/m³ em 24 h, 15 µg/m³ no ano), que a Resolução CONAMA 506/2024 adota como padrão final.</li>
+    <li>Sem camada de mistura, relevo, edificações ou deposição; concentração de fundo não incluída. É uma triagem: relevo e inversões ficam para o AERMOD, na seção acima. Valores-guia da OMS de 2021 para MP10 (45 µg/m³ em 24 h, 15 µg/m³ no ano), que a Resolução CONAMA 506/2024 adota como padrão final.</li>
   </ul>
   <details><summary>Reproduzir</summary><pre>python scripts/build_tariff_plume_data.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/thermal/plume.py">thermal/plume.py</a> · <a href="https://github.com/xlDuarte/portfolio/blob/main/data/inmet_hourly/manifest.json">Manifesto INMET horário</a> · <a href="/data/tariff_plume.json">Resultados em JSON</a></details>
 </section>
