@@ -11,10 +11,11 @@ export type Shared = {
   uGlow: THREE.IUniform<THREE.Vector3>; uFog: THREE.IUniform<THREE.Vector3>; uBg: THREE.IUniform<THREE.Vector3>;
   uLightDir: THREE.IUniform<THREE.Vector3>;
   uCore: THREE.IUniform<THREE.Vector3>; uAmb: THREE.IUniform<THREE.Vector3>; uTint: THREE.IUniform<THREE.Vector3>;
+  uShock: THREE.IUniform<number>; uShockSpeed: THREE.IUniform<number>;   // seconds since the shockwave left (−1: none), m/s
 };
 export type PanelUniforms = {
   map: THREE.IUniform<THREE.Texture>; uOpacity: THREE.IUniform<number>; uAspect: THREE.IUniform<number>;
-  uHover: THREE.IUniform<number>; uDim: THREE.IUniform<number>;
+  uHover: THREE.IUniform<number>; uDim: THREE.IUniform<number>; uFlash: THREE.IUniform<number>;
 };
 // `index` is the panel's slot (0 … 23) in either world; `tex` holds its screen in each world, loaded on demand.
 export type Panel = THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> & {
@@ -66,7 +67,7 @@ export function buildWorld(scene: THREE.Scene, renderer: THREE.WebGLRenderer, U:
       const n = r * CFG.perRing + i;
       const mat = new THREE.ShaderMaterial({
         vertexShader: PANEL_VS, fragmentShader: PANEL_FS, transparent: true, side: THREE.DoubleSide,
-        uniforms: { map: { value: grey }, uOpacity: { value: 0 }, uAspect: { value: CFG.aspect }, uHover: { value: 0 }, uDim: { value: 0 },
+        uniforms: { map: { value: grey }, uOpacity: { value: 0 }, uAspect: { value: CFG.aspect }, uHover: { value: 0 }, uDim: { value: 0 }, uFlash: { value: 0 },
           uReveal: U.uReveal, uGlow: U.uGlow, uFog: U.uFog },
       });
       const m = new THREE.Mesh(panelGeo, mat) as Panel;
@@ -83,7 +84,7 @@ export function buildWorld(scene: THREE.Scene, renderer: THREE.WebGLRenderer, U:
   texLoader.load('assets/rock.jpg', t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = maxAniso; rockTex.value = t; });
   const stone = (vs: string, hole: THREE.Vector4, extra: Record<string, THREE.IUniform> = {}) => new THREE.ShaderMaterial({
     vertexShader: vs, fragmentShader: MOUNT_FS,
-    uniforms: { uRock: rockTex, uHole: { value: hole }, uLightDir: U.uLightDir, uGlow: U.uGlow, uFog: U.uFog, uBg: U.uBg, uReveal: U.uReveal, uTime: U.uTime, uCore: U.uCore, uAmb: U.uAmb, ...extra },
+    uniforms: { uRock: rockTex, uHole: { value: hole }, uLightDir: U.uLightDir, uGlow: U.uGlow, uFog: U.uFog, uBg: U.uBg, uReveal: U.uReveal, uTime: U.uTime, uCore: U.uCore, uAmb: U.uAmb, uShock: U.uShock, uShockSpeed: U.uShockSpeed, ...extra },
   });
   { // the plain around it: same stone, same light, a hole where the mountain's footprint sits
     const g = new THREE.PlaneGeometry(460, 460, 340, 340); g.rotateX(-Math.PI / 2);

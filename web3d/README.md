@@ -5,14 +5,20 @@ Uma porta de entrada em three.js para o portfólio, em dois mundos no mesmo scro
 
 - **Mundo azul, automobilismo (24 projetos):** a câmera desce de cima da cabeça da figura até o lado dela, entre três
   anéis de oito telas: Fórmula 1; telemetria, Porsche Cup e MLOps; veículos e frota.
-- **A virada:** rolando depois do fim, o horizonte gira 180°. As telas azuis afundam, o mundo escurece no meio da volta,
-  o azul vira vermelho e a câmera sobe sobre o outro mundo, onde as telas voltam à superfície como no começo. Com
-  "reduzir movimento" ligado no sistema, a virada vira um fade, sem o giro.
+- **Fim do mundo azul:** ao chegar ao fim do scroll, uma onda de choque sai dos pés da figura, corre pela rocha e
+  ergue os anéis ao passar, de baixo para cima. Dispara uma vez e rearma se você voltar a rolar para cima.
+- **A virada:** rolando depois do fim, o horizonte gira 180° com um dolly zoom (o campo de visão abre enquanto a câmera
+  se aproxima) e se rasga ao longo da própria linha, com luz vermelha atrás. A fenda cobre a tela no corte, o azul vira
+  vermelho e a câmera sobe sobre o outro mundo, onde as telas voltam à superfície como no começo. Com "reduzir
+  movimento" ligado no sistema não há giro, dolly nem tremor: a virada vira um fade com a fenda.
 - **Mundo vermelho, indústria (24 projetos):** a mesma coreografia, com energia e física de processo; manutenção,
   materiais e vendas; operações e logística.
 
-O indicador no topo mostra em qual mundo você está, "Todos os projetos" abre a grade no mundo atual e ← → percorrem
-os projetos do mundo do caso aberto.
+Clicar numa tela faz a câmera girar por dentro dos anéis até ela e entrar na tela; o caso abre no caminho e, ao
+fechar, a câmera sai de volta. A imagem do caso surge como uma matriz de pontos (cor e tamanho de cada ponto vêm do
+pixel embaixo) antes de a captura aparecer. O indicador no topo mostra em qual mundo você está, "Todos os projetos"
+abre a grade no mundo atual e ← → percorrem os projetos do mundo do caso aberto. Enquanto um caso ou a grade cobre a
+tela, a cena para de ser desenhada.
 
 Cada tela é uma captura da página do próprio projeto. O caso aberto no 3D tem um link para essa página, onde ficam os
 dados, o método e os limites.
@@ -43,7 +49,9 @@ public/fonts/             Geist e Instrument Serif Italic (OFL)
 
 Para trocar uma tela, capture a página em 16:10, salve em `public/works/` com 960 × 600 e edite `works.ts`. Cada mundo
 tem `rings × perRing` (3 × 8) telas de `src/scene/config.ts`; as telas do mundo vermelho só carregam quando a virada se
-aproxima. As fases do scroll ficam em `PHASE` e as cores de cada mundo em `PALETTE`, no mesmo arquivo.
+aproxima. As fases do scroll ficam em `PHASE`, as cores de cada mundo em `PALETTE` e os tempos dos efeitos em `FX`, no
+mesmo arquivo. A onda de choque é desenhada pelo shader da pedra (`MOUNT_FS`), a fenda por `src/scene/fx.ts` e a
+matriz de pontos por `src/scene/dotmatrix.ts`.
 
 Não rode `tsc -b` aqui: ele grava `.js` ao lado dos `.ts`, e o Vite resolve o `.js` primeiro. O `npm run build` usa
 `tsc --noEmit`.

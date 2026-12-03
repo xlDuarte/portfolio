@@ -35,7 +35,7 @@ void main(){
   gl_Position = projectionMatrix * viewMatrix * w;
 }`;
 export const PANEL_FS = /*glsl:panel_fs*/`
-uniform sampler2D map; uniform float uOpacity; uniform float uAspect; uniform float uReveal; uniform float uHover; uniform float uDim;
+uniform sampler2D map; uniform float uOpacity; uniform float uAspect; uniform float uReveal; uniform float uHover; uniform float uDim; uniform float uFlash;
 uniform vec3 uGlow; uniform vec3 uFog;
 varying vec2 vUv; varying vec3 vW;
 void main(){
@@ -47,6 +47,7 @@ void main(){
   vec3 col = texture2D(map, vUv).rgb;
   float dist = length(cameraPosition - vW);
   col *= mix(1.0, 0.86, uReveal) * mix(1.0, 0.42, uDim) * (1.0 + 0.16 * uHover);
+  col = col * (1.0 + 0.25 * uFlash) + uGlow * 0.30 * uFlash;    // the shockwave passing under the ring
   float f = (1.0 - exp(-dist * 0.011)) * uReveal * 0.75;
   col = mix(col, uFog + uGlow * 0.10, f);
   a *= smoothstep(0.25, 1.6, dist);
@@ -79,7 +80,7 @@ void main(){ vW = position; vN = normal; gl_Position = projectionMatrix * viewMa
 export const MOUNT_FS = /*glsl:mount_fs*/`
 uniform sampler2D uRock; uniform vec4 uHole;
 uniform vec3 uLightDir; uniform vec3 uGlow; uniform vec3 uFog; uniform vec3 uBg; uniform float uReveal; uniform float uTime;
-uniform vec3 uCore; uniform vec3 uAmb;
+uniform vec3 uCore; uniform vec3 uAmb; uniform float uShock; uniform float uShockSpeed;
 varying vec3 vW; varying vec3 vN;
 ${NOISE}
 ${SKY}
@@ -129,6 +130,15 @@ void main(){
   float sw = 0.34 + 0.10 * max(g.y, 0.0);
   float sh = (1.0 - smoothstep(sw * 0.45, sw, abs(g.x))) * smoothstep(-0.05, 0.3, g.y) * exp(-max(g.y, 0.0) * 0.3);
   col *= 1.0 - 0.6 * sh;
+
+  // the end of the blue world: one pulse runs out over the stone from under his feet, following the relief.
+  // A bright front with a short trail, and a flash at the stand as it leaves. uShock < 0 means no pulse.
+  if (uShock >= 0.0) {
+    float x = (d - uShock * uShockSpeed) / (0.7 + uShock * 0.9);
+    float ring = exp(-x * x * 3.0) + (x < 0.0 ? exp(x * 0.8) * 0.35 : 0.0);
+    float s = ring * exp(-uShock * 0.9) * smoothstep(0.0, 0.06, uShock) * 2.2 + exp(-d * 0.3) * exp(-uShock * 4.0) * 1.1;
+    col += mix(uGlow, vec3(1.0), 0.3) * s;
+  }
 
   float dist = length(cameraPosition - vW);
   col = mix(col, sky(-V), 1.0 - exp(-dist * 0.013));
@@ -193,4 +203,32 @@ void main(){
   float r = length(gl_PointCoord - 0.5);
   float a = 1.0 - smoothstep(0.0, 0.5, r);
   gl_FragColor = vec4((uGlow + uTint) * a * a * vA * uReveal * 0.5, 1.0);
+}`;
+
+// The turn: the horizon tears along its own line. Drawn straight in clip space over everything. Behind the tear lies the
+// dark of the world to come, lit red near the lips; the lips burn white-hot; red light leaks out around them. It is
+// premultiplied: inside the tear it covers, outside it only adds light.
+export const RIFT_VS = /*glsl:rift_vs*/`
+void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }`;
+export const RIFT_FS = /*glsl:rift_fs*/`
+uniform vec2 uRes; uniform float uOpen; uniform float uFade; uniform float uAngle; uniform float uTime;
+uniform vec3 uA; uniform vec3 uB; uniform vec3 uBg;
+${NOISE}
+void main(){
+  vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+  float c = cos(uAngle), s = sin(uAngle);
+  vec2 q = vec2(c * p.x + s * p.y, -s * p.x + c * p.y);     // q.x runs along the tear, q.y across it
+  float jag = (fbm(vec2(q.x * 2.2 + 4.0, uTime * 0.25)) - 0.5) * 0.28 + (fbm(vec2(q.x * 14.0, 7.0)) - 0.5) * 0.03;
+  float d = abs(q.y - jag * (1.0 - 0.7 * uOpen));
+  float w = uOpen * uOpen * 1.15;                            // half-width: past every corner of the screen at 1
+  float lip = 0.004 + 0.018 * uOpen;
+  float inside = 1.0 - smoothstep(w - 0.003, w + 0.003, d);
+  float edge = exp(-pow((d - w) / lip, 2.0)) * smoothstep(0.0, 0.03, uOpen);
+  float leak = exp(-max(d - w, 0.0) * 7.0) * smoothstep(0.0, 0.15, uOpen);
+  // the other world's glow, strongest at the lips and breathing slowly in the middle, so the cut is red, not black
+  float deep = exp(-max(w - d, 0.0) * 4.0);
+  vec3 beyond = uBg + uB * (0.10 + 0.06 * fbm(p * 3.0 + uTime * 0.1) + 0.32 * deep);
+  vec3 rim = mix(uB, vec3(1.0, 0.93, 0.86), 0.6);
+  vec3 col = beyond * inside + rim * edge * 1.3 + (uB * 0.30 + uA * 0.06) * leak * (1.0 - inside);
+  gl_FragColor = vec4(col, inside) * uFade;
 }`;

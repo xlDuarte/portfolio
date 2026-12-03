@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { CASES, PER_WORLD } from '../content/works';
-import { CAM_TOP, CFG, PALETTE, PHASE, TAN } from './config';
+import { CAM_TOP, CFG, FX, PALETTE, PANEL_H, PHASE, TAN } from './config';
 import { buildDesigner, updateIdle } from './designer';
+import { buildFx } from './fx';
 import { buildOverlays } from './overlays';
 import { buildWorld, panelUniforms, type Panel, type Shared } from './world';
 
@@ -10,10 +11,14 @@ import { buildWorld, panelUniforms, type Panel, type Shared } from './world';
 // revealed and the camera descends from straight above the designer's head to his side, inside the rings. Between
 // them the horizon rolls 180°: the automotive screens sink, the world goes dark at the half turn, blue turns red, and
 // the camera rises over the industrial world, whose screens surface the way the first ones did.
+// On top of that: a shockwave closes the blue world, the turn is a dolly zoom with the horizon tearing open, and a
+// click flies the camera into a screen before its case opens.
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const sstep = (a: number, b: number, v: number) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
+const easeIO = (t: number) => t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
 
 export function startScene() {
   /* ───────────── renderer ───────────── */
@@ -33,6 +38,7 @@ export function startScene() {
     uBg: { value: new THREE.Vector3() },
     uLightDir: { value: new THREE.Vector3(0, 0.10, -1).normalize() },
     uCore: { value: v3(PALETTE.core[0]) }, uAmb: { value: v3(PALETTE.amb[0]) }, uTint: { value: v3(PALETTE.tint[0]) },
+    uShock: { value: -1 }, uShockSpeed: { value: FX.shock.speed },
   };
   // blend one palette entry between the worlds into a uniform
   const blend = (u: THREE.Vector3, k: keyof typeof PALETTE, mix: number) => {
@@ -45,7 +51,21 @@ export function startScene() {
   const texLoader = new THREE.TextureLoader();
   const { rings, panels, dome, ripple, dust, maxAniso, grey, loadWorld } = buildWorld(scene, renderer, U, texLoader);
   const designer = buildDesigner(scene, texLoader, maxAniso);
-  const { anyOpen, openCase, setWorld } = buildOverlays();
+  const fx = buildFx(scene, U);
+
+  /* ───────────── walkthrough: fly into a screen, open its case, fly back out on close ───────────── */
+  // k runs 0 → 1 on the way in and back to 0 on the way out; dir is +1, −1 or 0 (resting)
+  const fly = { k: 0, dir: 0, dur: 1, panel: null as Panel | null, index: -1, opened: false };
+  const P = new THREE.Vector3(), T = new THREE.Vector3();
+  const panelCentre = (m: Panel, out: THREE.Vector3) => m.localToWorld(out.set(0, PANEL_H / 2, -CFG.R));
+  const { anyOpen, openCase, setWorld } = buildOverlays(() => { if (fly.panel) fly.dir = -1; });
+  function flyTo(m: Panel, index: number) {
+    if (still) { openCase(index); return; }
+    panelCentre(m, P);
+    const turn = Math.abs(wrap(Math.atan2(P.x, P.z) - Math.atan2(camera.position.x, camera.position.z)));
+    Object.assign(fly, { panel: m, index, dir: 1, opened: false, dur: FX.fly.base + FX.fly.perTurn * turn / Math.PI });
+    document.body.classList.add('locked');
+  }
 
   /* ───────────── scroll + pointer + hover ───────────── */
   const hero = $('hero'), hero2 = $('hero2'), hint = $('hint'), hint2 = $('hint2'), hintFlip = $('hintFlip'), tip = $('tip');
@@ -113,14 +133,18 @@ export function startScene() {
   canvas.addEventListener('pointerup', endDrag); canvas.addEventListener('pointercancel', endDrag);
   canvas.addEventListener('click', e => {
     if (skipClick) { skipClick = false; return; }
-    setPtr(e); const hit = pick(); if (hit >= 0) openCase(hit);
+    if (fly.panel) return;
+    setPtr(e); const m = pickMesh(); if (m) flyTo(m, wTex * PER_WORLD + m.userData.index);
   });
 
+  let baseTan = TAN;   // tan(fov/2) before the dolly zoom widens it
   function resize() {
     const w = innerWidth, h = innerHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.fov = 2 * Math.atan(TAN * Math.max(1, 1.02 / camera.aspect)) * 180 / Math.PI;   // keep the whole ring in frame on narrow screens
+    baseTan = TAN * Math.max(1, 1.02 / camera.aspect);   // keep the whole ring in frame on narrow screens
+    camera.fov = 2 * Math.atan(baseTan) * 180 / Math.PI;
+    fx.resize(w, h, renderer.getPixelRatio());
     camera.updateProjectionMatrix();
     dust.material.uniforms.uPx.value = h / 900 * renderer.getPixelRatio();
     readScroll();
@@ -131,6 +155,8 @@ export function startScene() {
   const clock = new THREE.Clock();
   const look = new THREE.Vector3(), UP0 = new THREE.Vector3(0, 0, -1), UP1 = new THREE.Vector3(0, 1, 0);
   let spin = 2.2, lastP = 0;
+  let shockAt = -1, shockArmed = true;   // clock time the pulse started
+  let covered = 0;                       // seconds a case or the grid has fully covered the scene
   requestAnimationFrame(() => document.body.classList.add('ready'));
   const rippleU = ripple.material.uniforms;
 
@@ -151,6 +177,20 @@ export function startScene() {
     const w = f >= 0.5 ? 1 : 0;
     if (w !== wTex) { wTex = w; spin = 2.2; setWorld(w); worldTags.forEach((el, k) => el.classList.toggle('on', k === w)); }
     const mix = sstep(0.42, 0.58, f);
+
+    // the walkthrough's progress; the case opens on the way in, so its fade lands as the camera arrives
+    if (fly.dir) {
+      fly.k = clamp(fly.k + fly.dir * dt / fly.dur, 0, 1);
+      if (fly.dir > 0 && !fly.opened && fly.k >= FX.fly.openAt) { fly.opened = true; openCase(fly.index, true); }
+      if (fly.dir > 0 && fly.k >= 1) fly.dir = 0;
+      if (fly.dir < 0 && fly.k <= 0) { fly.dir = 0; fly.panel = null; if (!anyOpen()) document.body.classList.remove('locked'); }
+    }
+    const fk = easeIO(fly.k), par = 1 - fk;
+    // the shockwave fires once as the blue world ends, and re-arms when you scroll back up
+    if (shockArmed && q >= FX.shock.at && f <= 0) { shockArmed = false; shockAt = t; }
+    if (q < FX.shock.rearm) shockArmed = true;
+    const ts = shockAt >= 0 ? t - shockAt : -1;
+    fx.setShock(ts);
 
     const heroA = 1 - sstep(0.012, 0.11, q);
     const hero2A = sstep(0.78, 1, f) * (1 - sstep(0.012, 0.11, r));
@@ -177,20 +217,50 @@ export function startScene() {
     // camera: straight above the crown of his head, then down inside the rings
     const down = 1 - Math.pow(1 - e, 2), out = e * e;
     const lift = f > 0 ? Math.sin(Math.PI * Math.min(f, 1)) : 0;    // rises during the turn (staying inside the rings) to show the horizon
+    const pmx = mx * par, pmy = my * par;
     camera.position.set(
-      mx * lerp(0.9, 0.4, e),
-      lerp(CAM_TOP, CFG.camEnd.y, down) + my * 0.22 * e + lift * 4.5,
-      CFG.camEnd.z * out - my * 0.6 * (1 - e));
-    look.set(mx * 0.05, lerp(2.0, CFG.camEnd.lookY, out) + lift * 3.5, 0);
+      pmx * lerp(0.9, 0.4, e),
+      lerp(CAM_TOP, CFG.camEnd.y, down) + pmy * 0.22 * e + lift * 4.5,
+      CFG.camEnd.z * out - pmy * 0.6 * (1 - e));
+    look.set(pmx * 0.05, lerp(2.0, CFG.camEnd.lookY, out) + lift * 3.5, 0);
     camera.up.copy(UP0).lerp(UP1, sstep(0.0, 0.6, e)).normalize();
+
+    // dolly zoom through the turn: the view widens while the camera closes in, so what it looks at keeps its size
+    // and the world around it stretches away
+    const dz = still || f <= 0 || f >= 1 ? 0 : f < 0.5 ? sstep(FX.dolly.in[0], FX.dolly.in[1], f) : 1 - sstep(FX.dolly.out[0], FX.dolly.out[1], f);
+    const zoom = 1 + (FX.dolly.max - 1) * dz;
+    camera.position.sub(look).divideScalar(zoom).add(look);
+    const fov = 2 * Math.atan(baseTan * zoom) * 180 / Math.PI;
+    if (Math.abs(fov - camera.fov) > 1e-3) { camera.fov = fov; camera.updateProjectionMatrix(); }
+
+    // walkthrough: swing round the inside of the rings (never through the designer) to face the screen, then close in
+    if (fk > 0 && fly.panel) {
+      panelCentre(fly.panel, P);
+      T.set(-P.x, 0, -P.z).normalize().multiplyScalar(FX.fly.dist).add(P);   // in front of the screen, on its axis
+      const r0 = Math.hypot(camera.position.x, camera.position.z), r1 = Math.hypot(T.x, T.z);
+      const a1 = Math.atan2(T.x, T.z);
+      const da = wrap(a1 - Math.atan2(camera.position.x, camera.position.z)) * sstep(0.3, 2.0, r0);   // from straight above there is no angle to swing
+      const a = a1 - da * (1 - fk), r = lerp(r0, r1, fk);
+      camera.position.set(Math.sin(a) * r, lerp(camera.position.y, T.y, fk), Math.cos(a) * r);
+      look.lerp(P, fk);
+      camera.up.lerp(UP1, fk).normalize();
+    }
     camera.lookAt(look);
     // the roll: +90° into the dark, then −90° → 0 in the other world, with the same speed on both sides of the cut
-    if (!still && f > 0 && f < 1) camera.rotateZ(f < 0.5 ? Math.PI / 2 * (f / 0.5) ** 2 : -Math.PI / 2 * (1 - (f - 0.5) / 0.5) ** 2);
+    const roll = still || f <= 0 || f >= 1 ? 0 : f < 0.5 ? Math.PI / 2 * (f / 0.5) ** 2 : -Math.PI / 2 * (1 - (f - 0.5) / 0.5) ** 2;
+    if (roll) camera.rotateZ(roll * par);
+    // the tear runs along the horizon as you see it, so it turns against the roll
+    fx.setRift(f > 0 && f < 1 ? sstep(FX.rift.open[0], FX.rift.open[1], f) : 0, 1 - sstep(FX.rift.fade[0], FX.rift.fade[1], f), -roll);
+    // the pulse's kick: a short tremor while it leaves the stand
+    if (!still && ts >= 0 && ts < 0.6) {
+      const amp = 0.07 * Math.exp(-ts * 6);
+      camera.position.x += Math.sin(t * 71) * amp; camera.position.y += Math.sin(t * 53 + 1.3) * amp;
+    }
     camera.updateMatrixWorld();
     dome.position.copy(camera.position);
 
     // hover: find the canvas under the cursor
-    const now = (ptrOn && !anyOpen() && !(drag && drag.moved > 6)) ? pick() : -1;
+    const now = (ptrOn && !anyOpen() && !fly.panel && !(drag && drag.moved > 6)) ? pick() : -1;
     if (now !== hovered) {
       hovered = now;
       canvas.classList.toggle('hot', hovered >= 0); tip.classList.toggle('on', hovered >= 0);
@@ -206,6 +276,7 @@ export function startScene() {
     // canvases surface from the dark, then turn slowly; neighbouring rings turn opposite ways
     spin = lerp(spin, 0, 1 - Math.exp(-dt * 1.3));
     rings.forEach((ring, i) => {
+      if (fly.panel && fly.panel.parent === ring) { extra[i] = 0; return; }   // hold still the ring the camera is flying at
       if (!(drag && drag.i === i)) ring.rotation.y += (CFG.speeds[i] * (1 + spin * 9 + vel * 65) * slow + extra[i]) * dt;
       extra[i] *= Math.exp(-dt * 1.6);
     });
@@ -217,7 +288,11 @@ export function startScene() {
       const ring = Math.floor(d.index / CFG.perRing), a0 = 0.5 + ring * 0.05 + d.jitter * 0.1;
       const turn = f < 0.5 ? 1 - sstep(0.2 + d.jitter * 0.08, 0.45, f) : sstep(a0, a0 + 0.18, f);
       const ez = (1 - Math.pow(1 - k, 3)) * turn;
-      u.uOpacity.value = ez; m.position.y = -(1 - ez) * 3.2;
+      // the shockwave reaches the rings, bottom ring first, and lifts each one as it passes
+      const sx = ts >= 0 ? (ts - CFG.R / FX.shock.speed - (CFG.rings - 1 - ring) * 0.07) / 0.16 : 9;
+      const bump = Math.exp(-sx * sx);
+      u.uOpacity.value = ez; m.position.y = -(1 - ez) * 3.2 + (still ? 0 : bump * FX.shock.bump);
+      u.uFlash.value = bump;
       u.map.value = d.tex[wTex] ?? grey;
       const id = wTex * PER_WORLD + d.index;
       u.uHover.value = lerp(u.uHover.value, id === hovered ? 1 : 0, hk);
@@ -238,6 +313,8 @@ export function startScene() {
     designer.update(reveal, mix);
     updateIdle(t, dt);
 
-    renderer.render(scene, camera);
+    // behind an open case or the grid the scene is blurred out: stop drawing it once the overlay has faded in
+    covered = anyOpen() && !fly.dir ? covered + dt : 0;
+    if (covered < 0.6) renderer.render(scene, camera);
   });
 }
