@@ -1,0 +1,25 @@
+{
+  "repo_id": "allenai/srtm-global-void-filled",
+  "title": "SRTM 3″ void-filled (USGS srtm_v2) — tiles S23W046 e S24W046, Vale do Paraíba (Taubaté)",
+  "projects": [
+    69
+  ],
+  "license": "public-domain",
+  "license_note": "USGS: 'The data is attributed to the U.S. Geological Survey and is not copyrighted.' Espelho do Hub mantido por AllenAI; procedência original: USGS EROS, EarthExplorer, coleção SRTM Void Filled.",
+  "redistribute": true,
+  "source": {
+    "original": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-void",
+    "citation": "U.S. Geological Survey EROS Center. Shuttle Radar Topography Mission (SRTM) Void Filled. doi:10.5066/F7F76B1X"
+  },
+  "expected": {
+    "files": 2
+  },
+  "include": [
+    "S23/SRTM3S23W046V2.tif",
+    "S24/SRTM3S24W046V2.tif"
+  ],
+  "revision": "9c80d07686df0853b6ea65266511eef4ee3945f5",
+  "tree_sha256": "86657024d96d8acfd9392d118ca755394cf0e1e6470138f57fce636a451744d3",
+  "n_files": 2,
+  "bytes": 5779200
+}

@@ -28,6 +28,7 @@ Datasets públicos não precisam de token. Para datasets com acesso restrito, ca
 | `gc10-det` | [imaadd05/gc10-det](https://huggingface.co/datasets/imaadd05/gc10-det) | #076, #073 | CC BY 4.0 pela Roboflow; original sem licença declarada | Baixar no build, não versionar |
 | `mvtec-ad` | [foersben/mvtec-ad](https://huggingface.co/datasets/foersben/mvtec-ad) (metal_nut e screw) | #076, #104 | CC BY-NC-SA 4.0 | Uso não comercial; não versionar |
 | `gtsrb` | [tanganke/gtsrb](https://huggingface.co/datasets/tanganke/gtsrb) | #077 | Não declarada no cartão | Conferir os termos do INI antes de publicar imagens; só métricas agregadas até lá |
+| `srtm-vale` | [allenai/srtm-global-void-filled](https://huggingface.co/datasets/allenai/srtm-global-void-filled) (tiles S23W046 e S24W046) | #069 | Domínio público (USGS) | Baixar no build; elevações conferidas contra a estação A728 (581 m no DEM, 582,26 m no cabeçalho do INMET) |
 
 O cartão do `tanganke/gtsrb` declara 26.640 imagens de treino, menos que as 39.209 do treino oficial do GTSRB; a divisão precisa ser conferida antes de comparar com resultados publicados.
 

@@ -22,3 +22,6 @@ reports/integrated_portfolio_audit.json
 
 # phase 4: verified CWRU cache (scripts/fetch_cwru.py)
 data/external/
+
+# AERMOD sources and binaries built by tools/build_aermod.sh
+tools/aermod/
