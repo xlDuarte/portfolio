@@ -112,15 +112,19 @@ class TestDesignSystem(unittest.TestCase):
     def test_every_page_uses_the_shell(self):
         for page in PAGES:
             s = page.read_text(encoding="utf-8")
-            with self.subTest(page=str(page.relative_to(SITE))):
-                if True:
+            rel = str(page.relative_to(SITE))
+            # /3d/ is a standalone three.js page (web3d/): no site shell, its markup is rendered by the bundle
+            standalone = rel.startswith("3d/")
+            with self.subTest(page=rel):
+                if not standalone:
                     self.assertIn('href="/assets/ds.css"', s)
                     self.assertIn("<!-- ds:header -->", s)
+                    self.assertEqual(s.count("<h1"), 1)
+                if True:
                     self.assertIn('<html lang="pt-BR">', s.replace("<html lang=\"pt-BR\">\n", "<html lang=\"pt-BR\">"))
                     self.assertRegex(s, r'<meta name="description" content="[^"]{20,}"')
                     self.assertIn('<link rel="canonical" href="' + D.SITE_URL, s)
                     self.assertIn('property="og:image"', s)
-                    self.assertEqual(s.count("<h1"), 1)
                 self.assertNotIn("fonts.googleapis.com", s)
 
     def test_fonts_self_hosted_and_licensed(self):
