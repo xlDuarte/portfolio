@@ -1,13 +1,15 @@
 import * as THREE from 'three';
-import { CASES } from '../content/works';
-import { CAM_TOP, CFG, TAN } from './config';
+import { CASES, PER_WORLD } from '../content/works';
+import { CAM_TOP, CFG, PALETTE, PHASE, TAN } from './config';
 import { buildDesigner, updateIdle } from './designer';
 import { buildOverlays } from './overlays';
 import { buildWorld, panelUniforms, type Panel, type Shared } from './world';
 
 // The whole scene: renderer, world, designer, overlays, scroll / pointer / drag input and the frame loop.
-// Scroll drives one value p (0 → 1 over the 560vh track): the hero fades, the world is revealed, and the camera
-// descends from straight above the designer's head to his side, inside the rings.
+// Scroll drives one value p (0 → 1 over the 1400vh track) through two worlds. In each, the hero fades, the world is
+// revealed and the camera descends from straight above the designer's head to his side, inside the rings. Between
+// them the horizon rolls 180°: the automotive screens sink, the world goes dark at the half turn, blue turns red, and
+// the camera rises over the industrial world, whose screens surface the way the first ones did.
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const sstep = (a: number, b: number, v: number) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -21,24 +23,34 @@ export function startScene() {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 800);
 
-  const BG0 = new THREE.Color(0x191919), FOG = new THREE.Color(0x05080f), bg = new THREE.Color(), bgOut = new THREE.Color();
+  const BG0 = new THREE.Color(0x191919), bg = new THREE.Color(), bgOut = new THREE.Color();
+  const FOGS = PALETTE.fog.map(c => new THREE.Color(c)), FOG = FOGS[0].clone();
+  const v3 = (a: number[]) => new THREE.Vector3(a[0], a[1], a[2]);
   const U: Shared = {   // custom shaders work in display space
     uTime: { value: 0 }, uReveal: { value: 0 },
-    uGlow: { value: new THREE.Vector3(0.18, 0.30, 0.91) },   // #2e4de8, the brand blue
+    uGlow: { value: v3(PALETTE.glow[0]) },   // #2e4de8, the brand blue; red in the industrial world
     uFog: { value: new THREE.Vector3(...FOG.clone().convertLinearToSRGB().toArray()) },
     uBg: { value: new THREE.Vector3() },
     uLightDir: { value: new THREE.Vector3(0, 0.10, -1).normalize() },
+    uCore: { value: v3(PALETTE.core[0]) }, uAmb: { value: v3(PALETTE.amb[0]) }, uTint: { value: v3(PALETTE.tint[0]) },
   };
+  // blend one palette entry between the worlds into a uniform
+  const blend = (u: THREE.Vector3, k: keyof typeof PALETTE, mix: number) => {
+    const [a, b] = PALETTE[k] as number[][]; u.set(lerp(a[0], b[0], mix), lerp(a[1], b[1], mix), lerp(a[2], b[2], mix));
+  };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;   // no roll: the flip becomes a crossfade
   const fog = new THREE.FogExp2(0x000000, 0.011);
   scene.fog = fog;
 
   const texLoader = new THREE.TextureLoader();
-  const { rings, panels, dome, ripple, dust, maxAniso } = buildWorld(scene, renderer, U, texLoader);
+  const { rings, panels, dome, ripple, dust, maxAniso, grey, loadWorld } = buildWorld(scene, renderer, U, texLoader);
   const designer = buildDesigner(scene, texLoader, maxAniso);
-  const { anyOpen, openCase } = buildOverlays();
+  const { anyOpen, openCase, setWorld } = buildOverlays();
 
   /* ───────────── scroll + pointer + hover ───────────── */
-  const hero = $('hero'), hint = $('hint'), hint2 = $('hint2'), tip = $('tip');
+  const hero = $('hero'), hero2 = $('hero2'), hint = $('hint'), hint2 = $('hint2'), hintFlip = $('hintFlip'), tip = $('tip');
+  const worldTags = [$('w0'), $('w1')];
+  let wTex = 0;   // whose screens the rings show: 0 automotive, 1 industrial
   const tipImg = tip.querySelector('img')!, tipN = tip.querySelector<HTMLElement>('.n')!, tipB = tip.querySelector('b')!, tipT = tip.querySelector<HTMLElement>('.t')!;
   let target = 0, p = 0, mx = 0, my = 0, tmx = 0, tmy = 0;
   const ptr = new THREE.Vector2(9, 9); let ptrOn = false, px = 0, py = 0, hovered = -1, slow = 1;
@@ -56,7 +68,7 @@ export function startScene() {
     const hit = ray.intersectObjects<Panel>(panels, false).find(h => panelUniforms(h.object).uOpacity.value > 0.6);
     return hit ? hit.object : null;
   }
-  const pick = () => { const m = pickMesh(); return m ? m.userData.index : -1; };
+  const pick = () => { const m = pickMesh(); return m ? wTex * PER_WORLD + m.userData.index : -1; };   // index into CASES
 
   // Each ring can be grabbed and spun on its own. The pointer is projected onto the rings' cylinder,
   // so the same drag works from above (circular) and from inside (sideways).
@@ -122,30 +134,58 @@ export function startScene() {
   requestAnimationFrame(() => document.body.classList.add('ready'));
   const rippleU = ripple.material.uniforms;
 
+  let accent = -1;
+  const hexMix = (a: string, b: string, t: number) => '#' + [1, 3, 5].map(k => Math.round(lerp(parseInt(a.substr(k, 2), 16), parseInt(b.substr(k, 2), 16), t)).toString(16).padStart(2, '0')).join('');
+
   renderer.setAnimationLoop(() => {
     const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
     p = lerp(p, target, 1 - Math.exp(-dt * 4.5));
     mx = lerp(mx, tmx, 1 - Math.exp(-dt * 3)); my = lerp(my, tmy, 1 - Math.exp(-dt * 3));
     const vel = Math.abs(p - lastP) / Math.max(dt, 1e-4); lastP = p;
 
-    const heroA = 1 - sstep(0.012, 0.11, p);
-    const reveal = sstep(0.04, 0.36, p);
-    const e = sstep(0.16, 1.0, p);                 // the descent from above his head to his side
+    // the three stretches of the scroll
+    const q = clamp(p / PHASE.blueEnd, 0, 1);                                    // automotive world
+    const f = clamp((p - PHASE.blueEnd) / (PHASE.flipEnd - PHASE.blueEnd), 0, 1);  // the turn
+    const r = clamp((p - PHASE.flipEnd) / (1 - PHASE.flipEnd), 0, 1);           // industrial world
+    if (p > PHASE.blueEnd * 0.6) loadWorld(1);
+    const w = f >= 0.5 ? 1 : 0;
+    if (w !== wTex) { wTex = w; spin = 2.2; setWorld(w); worldTags.forEach((el, k) => el.classList.toggle('on', k === w)); }
+    const mix = sstep(0.42, 0.58, f);
+
+    const heroA = 1 - sstep(0.012, 0.11, q);
+    const hero2A = sstep(0.78, 1, f) * (1 - sstep(0.012, 0.11, r));
+    let reveal: number, e: number;
+    if (f <= 0) { reveal = sstep(0.04, 0.36, q); e = sstep(0.16, 1.0, q); }        // descend into the blue world
+    else if (f < 0.5) { reveal = 1 - sstep(0.25, 0.5, f); e = 1; }               // the horizon tilts, the world goes dark
+    else if (r <= 0) { reveal = 0; e = 1 - sstep(0.5, 1, f); }                    // rise above the red world
+    else { reveal = sstep(0.04, 0.36, r); e = sstep(0.16, 1.0, r); }             // descend into it
 
     hero.style.opacity = String(heroA); hero.style.visibility = heroA < 0.01 ? 'hidden' : 'visible';
     hero.style.transform = `scale(${1 + (1 - heroA) * 0.06})`;
-    hint.style.opacity = String(heroA); hint2.style.opacity = String(sstep(0.9, 0.99, p));
+    hero2.style.opacity = String(hero2A); hero2.style.visibility = hero2A < 0.01 ? 'hidden' : 'visible';
+    hero2.style.transform = `scale(${1 + (1 - hero2A) * 0.06 * (r > 0 ? 1 : 0)})`;
+    hint.style.opacity = String(heroA);
+    hintFlip.style.opacity = String(sstep(0.9, 0.99, q) * (1 - sstep(0, 0.08, f)));
+    hint2.style.opacity = String(sstep(0.9, 0.99, r));
     document.documentElement.style.setProperty('--vig', reveal.toFixed(3));
+    if (Math.abs(mix - accent) > 0.01) {
+      accent = mix;
+      document.documentElement.style.setProperty('--blue', hexMix(PALETTE.css[0][0], PALETTE.css[1][0], mix));
+      document.documentElement.style.setProperty('--blue-hover', hexMix(PALETTE.css[0][1], PALETTE.css[1][1], mix));
+    }
 
     // camera: straight above the crown of his head, then down inside the rings
     const down = 1 - Math.pow(1 - e, 2), out = e * e;
+    const lift = f > 0 ? Math.sin(Math.PI * Math.min(f, 1)) : 0;    // rises during the turn (staying inside the rings) to show the horizon
     camera.position.set(
       mx * lerp(0.9, 0.4, e),
-      lerp(CAM_TOP, CFG.camEnd.y, down) + my * 0.22 * e,
+      lerp(CAM_TOP, CFG.camEnd.y, down) + my * 0.22 * e + lift * 4.5,
       CFG.camEnd.z * out - my * 0.6 * (1 - e));
-    look.set(mx * 0.05, lerp(2.0, CFG.camEnd.lookY, out), 0);
+    look.set(mx * 0.05, lerp(2.0, CFG.camEnd.lookY, out) + lift * 3.5, 0);
     camera.up.copy(UP0).lerp(UP1, sstep(0.0, 0.6, e)).normalize();
     camera.lookAt(look);
+    // the roll: +90° into the dark, then −90° → 0 in the other world, with the same speed on both sides of the cut
+    if (!still && f > 0 && f < 1) camera.rotateZ(f < 0.5 ? Math.PI / 2 * (f / 0.5) ** 2 : -Math.PI / 2 * (1 - (f - 0.5) / 0.5) ** 2);
     camera.updateMatrixWorld();
     dome.position.copy(camera.position);
 
@@ -154,7 +194,7 @@ export function startScene() {
     if (now !== hovered) {
       hovered = now;
       canvas.classList.toggle('hot', hovered >= 0); tip.classList.toggle('on', hovered >= 0);
-      if (hovered >= 0) { const c = CASES[hovered]; tipImg.src = c.src; tipN.textContent = `${c.n} / ${CASES.length}`; tipB.textContent = c.title; tipT.textContent = c.tag; }
+      if (hovered >= 0) { const c = CASES[hovered]; tipImg.src = c.src; tipN.textContent = `${c.n} / ${PER_WORLD}`; tipB.textContent = c.title; tipT.textContent = c.tag; }
     }
     if (hovered >= 0) {
       const tw = tip.offsetWidth, th = tip.offsetHeight;
@@ -163,30 +203,39 @@ export function startScene() {
     }
     slow = lerp(slow, hovered >= 0 ? 0.08 : 1, 1 - Math.exp(-dt * 5));
 
-    // canvases surface from the dark, then turn slowly; two rings each way
+    // canvases surface from the dark, then turn slowly; neighbouring rings turn opposite ways
     spin = lerp(spin, 0, 1 - Math.exp(-dt * 1.3));
     rings.forEach((ring, i) => {
-      if (!(drag && drag.i === i)) ring.rotation.y += (CFG.speeds[i] * (1 + spin * 9 + vel * 26) * slow + extra[i]) * dt;
+      if (!(drag && drag.i === i)) ring.rotation.y += (CFG.speeds[i] * (1 + spin * 9 + vel * 65) * slow + extra[i]) * dt;
       extra[i] *= Math.exp(-dt * 1.6);
     });
     const hk = 1 - Math.exp(-dt * 9);
     for (const m of panels) {
-      const u = panelUniforms(m);
-      const k = clamp((t - m.userData.delay) / 1.5, 0, 1), ez = 1 - Math.pow(1 - k, 3);
+      const u = panelUniforms(m), d = m.userData;
+      const k = clamp((t - d.delay) / 1.5, 0, 1);
+      // through the turn: the blue screens sink before the cut, the red ones surface after it, ring by ring
+      const ring = Math.floor(d.index / CFG.perRing), a0 = 0.5 + ring * 0.05 + d.jitter * 0.1;
+      const turn = f < 0.5 ? 1 - sstep(0.2 + d.jitter * 0.08, 0.45, f) : sstep(a0, a0 + 0.18, f);
+      const ez = (1 - Math.pow(1 - k, 3)) * turn;
       u.uOpacity.value = ez; m.position.y = -(1 - ez) * 3.2;
-      u.uHover.value = lerp(u.uHover.value, m.userData.index === hovered ? 1 : 0, hk);
-      u.uDim.value = lerp(u.uDim.value, hovered >= 0 && m.userData.index !== hovered ? 1 : 0, hk);
+      u.map.value = d.tex[wTex] ?? grey;
+      const id = wTex * PER_WORLD + d.index;
+      u.uHover.value = lerp(u.uHover.value, id === hovered ? 1 : 0, hk);
+      u.uDim.value = lerp(u.uDim.value, hovered >= 0 && id !== hovered ? 1 : 0, hk);
     }
 
     // world
     U.uTime.value = t; U.uReveal.value = reveal;
-    const rip = (1 - sstep(0.03, 0.3, p)) * sstep(1.2, 3.6, t);
+    blend(U.uGlow.value, 'glow', mix); blend(U.uCore.value, 'core', mix); blend(U.uAmb.value, 'amb', mix); blend(U.uTint.value, 'tint', mix);
+    FOG.copy(FOGS[0]).lerp(FOGS[1], mix);
+    const fogOut = FOG.clone().convertLinearToSRGB(); U.uFog.value.set(fogOut.r, fogOut.g, fogOut.b);
+    const rip = Math.max((1 - sstep(0.03, 0.3, q)) * sstep(1.2, 3.6, t), sstep(0.52, 0.8, f) * (1 - sstep(0.03, 0.3, r)));
     rippleU.uAmt.value = rip; ripple.visible = rip > 0.002;
     bg.copy(BG0).lerp(FOG, reveal);
     bgOut.copy(bg).convertLinearToSRGB(); U.uBg.value.set(bgOut.r, bgOut.g, bgOut.b);
     renderer.setClearColor(bg, 1);
     fog.color.copy(FOG).multiplyScalar(reveal);
-    designer.update(reveal);
+    designer.update(reveal, mix);
     updateIdle(t, dt);
 
     renderer.render(scene, camera);

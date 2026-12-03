@@ -17,16 +17,26 @@ export function App() {
         </header>
 
         <section className="hero" id="hero">
-          <p className="side l">Dados, física e software para operações industriais e para o automobilismo de desempenho.</p>
+          <p className="side l">Primeiro, o automobilismo: Fórmula 1 e Porsche Cup, com telemetria pública e física de pista.</p>
           <h1><span>Sou <em>Gabriel.</em></span><span>Analista de <em>dados</em>.</span></h1>
-          <p className="side r">Dado real quando existe, rótulo claro quando não. Cada projeto mostra a origem e o limite.</p>
+          <p className="side r">Role até o fim e o mundo vira: do outro lado fica a indústria.</p>
         </section>
+
+        {/* the industrial world's hero, shown at the top of the red world after the flip */}
+        <section className="hero alt" id="hero2" style={{ opacity: 0, visibility: 'hidden' }}>
+          <p className="side l">Energia, física de processo, manutenção e operações, com dados reais do Vale do Paraíba sempre que existem.</p>
+          <h1><span>Do outro lado,</span><span>a <em>indústria.</em></span></h1>
+          <p className="side r">A mesma régua dos dois lados: origem do dado, método e limite em cada projeto.</p>
+        </section>
+
+        <p className="worlds" aria-live="polite"><span id="w0" className="on">Automobilismo</span><span id="w1">Indústria</span></p>
 
         <div className="bl">
           <div id="hint">
             <svg width="10" height="12" viewBox="0 0 10 12" fill="none" stroke="#fff" strokeOpacity=".5" strokeWidth="1.1"><path d="M5 0v11M.8 6.8 5 11l4.2-4.2" /></svg>
             <span>Role para entrar no laboratório</span>
           </div>
+          <div id="hintFlip" style={{ opacity: 0 }}><span>Continue rolando para virar o mundo</span></div>
           <div id="hint2" style={{ opacity: 0 }}><span>Arraste um anel para girar · toque num projeto para abrir</span></div>
         </div>
         <div className="br">
@@ -53,7 +63,7 @@ export function App() {
             Voltar ao 3D
           </button>
         </div>
-        <div className="cards" id="cards" />
+        <div id="cards" />
         <p className="credit">Personagem 3D: <a href="https://sketchfab.com/3d-models/rp-nathan-animated-003-walking-6a557f8156ce4dff9427b23fcd79c2b2" rel="noopener">“Rp_nathan_animated_003_walking”</a>, de raguilerar8980, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> (textura recolorida, animação de respiração da Mixamo). Cena baseada no modelo marlen-portfolio do uberdesigner.ai.</p>
       </div>
 

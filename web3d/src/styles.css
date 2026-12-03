@@ -23,7 +23,7 @@ body {
   -webkit-font-smoothing: antialiased; overflow-x: hidden;
 }
 body.locked { overflow: hidden; }
-#track { height: 560vh; }
+#track { height: 1400vh; }   /* blue world, the flip, red world */
 #gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
 #gl { touch-action: pan-y; }
 #gl.hot { cursor: pointer; }
@@ -39,6 +39,13 @@ body.dragging { user-select: none; -webkit-user-select: none; }
 .ui { position: fixed; inset: 0; pointer-events: none; }
 .ui a, .ui button { pointer-events: auto; }
 .ui > :not(.hero) { opacity: 0; transition: opacity 1.4s ease .9s; }
+/* which world you are in: a quiet two-word switch under the header */
+.worlds { position: absolute; top: 72px; left: 50%; transform: translateX(-50%); display: flex; gap: 18px; font-size: 14px; letter-spacing: -0.02em; }
+.worlds span { opacity: .35; transition: opacity .6s; display: inline-flex; align-items: center; gap: 7px; }
+.worlds span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #2e4de8; }
+.worlds #w1::before { background: #e8402e; }
+.worlds span.on { opacity: .9; }
+#case[data-world="1"] .num { color: #f2a196; }
 .ready .ui > :not(.hero) { opacity: 1; }
 
 header { position: absolute; top: 20px; left: 20px; right: 20px; display: flex; align-items: center; justify-content: space-between; }
@@ -54,7 +61,7 @@ nav { display: flex; align-items: center; }
 }
 .pill:focus-visible, .logo:focus-visible, .card:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .pill.blue { background: var(--blue); }
-.pill.blue:hover { background: #5069f2; }
+.pill.blue:hover { background: var(--blue-hover, #5069f2); }
 .pill.white { background: #fff; color: #181818; }
 .pill.white:hover { background: #d9dde8; }
 .pill.line { border: 1px solid #fff; background: transparent; }
@@ -112,6 +119,11 @@ h1 span { display: block; }
 .ov-head h2 { font-weight: 400; font-size: 28px; line-height: 30px; letter-spacing: -0.06em; }
 .ov-head h2 sup { font-size: 13px; opacity: .5; letter-spacing: 0; margin-left: 4px; font-weight: 300; }
 #grid { overflow-y: auto; overscroll-behavior: contain; }
+.sec { padding-top: 8px; }
+.sec h3 { display: flex; align-items: center; gap: 10px; padding: 12px 20px 16px; font-weight: 400; font-size: 22px; letter-spacing: -0.05em; }
+.sec h3 sup { font-size: 13px; opacity: .5; letter-spacing: 0; font-weight: 300; }
+.sec .dot { width: 10px; height: 10px; border-radius: 50%; background: #2e4de8; }
+.sec.w1 .dot { background: #e8402e; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 28px 20px; padding: 8px 20px 60px; }
 .card { background: none; border: 0; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; display: block;
         opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
@@ -169,7 +181,7 @@ h1 span { display: block; }
   .side.l { width: 42%; } .side.r { left: auto; right: 20px; width: 42%; text-align: right; }
 }
 @media (max-width: 560px) {
-  .side.r, .br p { display: none; }
+  .side.r, .br p, .worlds { display: none; }
   .side.l { width: auto; right: 20px; bottom: 170px; }
   .bl { bottom: 128px; }
   .br { left: 20px; align-items: flex-start; }
