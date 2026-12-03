@@ -108,7 +108,38 @@ Tarifas: dados abertos da ANEEL, EDP SP, REH nº 3.541/2025 (vigência de 23/10/
 
 **Resultado (por g/s de MP10).** Máxima média anual de 0.397 µg/m³ a 662 m na direção 220°; pior média de 24 h de 1.67 µg/m³ a 588 m. As duas hipóteses noturnas dão máximas praticamente iguais, porque os máximos vêm do dia instável perto da fonte. Com os valores-guia da OMS de 2021 para MP10 (45 µg/m³ em 24 h, 15 µg/m³ no ano), que a CONAMA 506/2024 adota como padrão final, a emissão máxima sem concentração de fundo é 27 g/s, limitada pela média de 24 h.
 
-**Limites.** Triagem: sem camada de mistura, relevo, edificações, deposição nem fundo. O Vale do Paraíba tem relevo e inversões térmicas que exigiriam AERMOD ou CALPUFF.
+**Limites.** Triagem: sem camada de mistura, relevo, edificações, deposição nem fundo. O relevo e as inversões estão na seção 6, com o AERMOD.
+
+## 6. #069 — AERMOD com relevo e inversões (EPA)
+
+**Por quê.** A triagem da seção 5 ignora o relevo e reduz a noite a uma classe de estabilidade. O Vale do Paraíba fica entre a Mantiqueira e a Serra do Mar, e as noites calmas formam inversões de superfície. Aqui a mesma chaminé passa pela cadeia regulatória da EPA.
+
+**Binários.** AERMOD 26135, AERMET 24142 e AERMAP 24142, compilados com gfortran 13 a partir de espelhos do código da EPA fixados por commit (`tools/build_aermod.sh`). O blob git de cada arquivo-fonte é conferido contra `tools/aermod_sources.json`, que foi cruzado com espelhos independentes. No caso-exemplo da própria EPA (Martin's Creek 1992–93, pacote v24142), os arquivos .sfc (9217 linhas) e .pfl (119808 linhas) saem idênticos aos de referência. Os receptores do AERMAP também, e os 1274 valores do relatório do AERMOD são iguais (`tools/validate_aermod.sh`). A referência do caso foi gerada com o AERMOD 24142; o 26135 reproduz os mesmos números.
+
+**Superfície (AERMET, ONSITE).** INMET A728 hora a hora em hora local (UTC − 3, convenção 1–24): temperatura a 2 m, vento a 10 m, umidade, pressão e radiação global convertida em insolação (kJ/m² ÷ 3,6). A estação não mede nebulosidade, que vem da ERA5 (Open-Meteo com `models=era5`), em décimos. Duas requisições independentes deram valores idênticos nas 26304 horas em comum. Checagem física cruzada contra a radiação medida: índice de claridade de Haurwitz versus nebulosidade da ERA5, r = -0.574 em 3539 horas de dia; mediana de 0.94 com menos de 20 % de nuvens e de 0.464 com mais de 80 %. Limiar de calmaria de 0,5 m/s. Superfície do terreno como hipótese: albedo 0,18, Bowen 0,4 (out–mar) e 1,0 (abr–set), z₀ = 0,10 m. Não há AERSURFACE porque ele exige o NLCD dos EUA.
+
+**Altitude.** Sondagem das 12 UTC de Campo de Marte (WMO 83779), da Universidade de Wyoming, escolhida por `UASELECT SUNRISE` (janela de ±6 h). Para UTC−3, a tabela de fusos do AERMET escolheria a de 00 UTC, que não foi baixada; ver limites. Cada perfil passa por um teste hipsométrico antes do FSL: alturas crescentes e espessura de cada camada dentro de 50 m + 2 % da equação hipsométrica com temperatura virtual. Em 2023 havia 357 sondagens disponíveis; 356 passaram, e foi reprovada a de 16/01, com a pressão de superfície 60 hPa fora. O AERMET acusava essa mesma sondagem no seu próprio QA (Q21).
+
+**Ano.** 2023: 100 % das horas válidas na A728 em todos os trimestres e 356 sondagens. As alternativas foram descartadas: 2022 tem 69 % das horas no 1.º trimestre, 2024 perde metade do 2.º semestre na A728, e 2025 não tem sondagens de 83779 até março. Um ano de estação local é o mínimo da EPA para dado próprio.
+
+**Relevo (AERMAP).** SRTM 3″ void-filled do USGS, tiles S23W046 e S24W046, vindo do espelho do Hugging Face fixado por commit com SHA-256 por arquivo (`data/hf/srtm-vale.json`). O DEM dá 581 m na estação, que declara 582,26 m. UTM 23S (zona negativa no AERMAP, falso norte de 10 000 km) por série de Krüger. A conversão foi testada contra o arco de meridiano integrado numericamente (erro abaixo de 1 mm) e por ida e volta. Domínio de 90 km × 90 km para as escalas de altura dos morros. 1584 receptores polares (36 direções, 100 m a 25 km). As cotas do AERMAP coincidem com uma leitura bilinear independente do mesmo SRTM, com diferença máxima de 0.005 m. Cotas dos receptores de 531 a 1483 m; escalas de morro até 1993 m.
+
+**Camada limite (2023).** Camada estável (L > 0) em 48 % das horas, e muito estável (0 < L < 50 m) em 41 %. Em 52 % das horas estáveis, a altura mecânica fica abaixo do topo da chaminé (40 m). Calmaria ou falta de vento em 7.4 %. Na sondagem das 9 h, só 1.4 % dos perfis ainda têm inversão colada ao solo: a de superfície já se desfez. Já 86 % têm inversão elevada nos primeiros 3 km, com base mediana a 546 m (quartis 338–910 m). É essa camada que o AERMET usa para limitar a camada convectiva.
+
+**Resultados por g/s (2023, DFAULT, rural).**
+
+| Cenário | Máx. anual | Máx. 24 h | 4.ª maior de 24 h (p99) | Máx. 1 h |
+|---|---|---|---|---|
+| Regulatório (relevo) | 0.539 | 3.58 | 2.42 | 38.9 |
+| Terreno plano (FLAT, não-DFAULT) | 0.531 | 1.71 | 1.40 | 5.6 |
+| z₀ = 0,03 m | 0.605 | 4.34 | 3.03 | 50.0 |
+| z₀ = 0,30 m | 0.584 | 2.95 | 1.88 | 29.7 |
+| Bowen 1,5 | 0.571 | 3.58 | 2.42 | 38.9 |
+| Triagem gaussiana (seção 5) | 0.397 | 1.67 | 1.19 (p98) | — |
+
+O relevo quase não muda a média anual, cujo máximo fica a ~260 m da fonte, no fundo plano. Muda as curtas: o p99 de 24 h vai a 1.7× e se desloca de 370 m para 3,5 km a 160°, num receptor a 670 m, acima da boca da chaminé (622 m). A máxima de 1 h vai a 7×. O pior dia (2023-05-24) teve 13 horas estáveis com vento mediano de 0.8 m/s vindo de 253°, L ≈ 3.3 m e camada mecânica de 16 m. É a pluma noturna presa sob a inversão, abaixo da altura de corrente divisória, encostando na elevação. Com os valores-guia da OMS de 2021 (p99 de 24 h ≤ 45 µg/m³, anual ≤ 15 µg/m³), a emissão máxima sem fundo é **18.58 g/s**, limitada pelo 24 h. A triagem dava 27 g/s; pela máxima absoluta de 24 h, como na triagem, seriam 12.57 g/s.
+
+**Limites.** Chaminé hipotética, MP10 inerte, sem fundo, sem deposição, sem edificações (PRIME) e em opção rural (URBANOPT não testado). A sonda fica a 125 km, em São Paulo: representa o perfil regional de cima, não o fundo do vale. A sondagem de 00 UTC, escolha padrão do AERMET para UTC−3, não foi baixada, porque o servidor da Wyoming respondia 503 na maior parte das tentativas; o build roda esse cenário automaticamente quando as sondagens de 00 UTC estiverem no CSV. O AERMOD é de regime estacionário: fumigação matinal, acúmulo noturno e brisas de vale e montanha pedem um modelo lagrangiano (CALPUFF).
 
 ---
 
@@ -116,4 +147,10 @@ Tarifas: dados abertos da ANEEL, EDP SP, REH nº 3.541/2025 (vigência de 23/10/
 
     python scripts/build_thermal_data.py
     python scripts/build_tariff_plume_data.py
-    python -m unittest tests.test_thermal tests.test_tariff_plume
+    python -m unittest tests.test_thermal tests.test_tariff_plume tests.test_aermod
+
+    # seção 6 (precisa de gfortran e git)
+    bash tools/build_aermod.sh
+    bash tools/validate_aermod.sh
+    python scripts/fetch_hf.py fetch srtm-vale
+    python scripts/build_aermod_vale.py run
