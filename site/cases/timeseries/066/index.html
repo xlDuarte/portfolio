@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/timeseries/">Séries temporais</a></li><li aria-current="page">#066</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,21 +26,70 @@
   <p class="kicker">Industrial · Séries temporais · Projeto #066</p>
   <h1>Previsão de Consumo de Ferramentaria e ICS Críticos</h1>
   <p class="lede">Projeção de ponto de pedido dinâmico para evitar ruptura de itens críticos no SAP.</p>
-  <div class="note"><strong>Limite:</strong> série e alvos 100% sintéticos. Nenhuma métrica industrial ou benefício financeiro foi observado. Intervalos não calibrados em dados reais.</div>
+  <div class="note"><strong>Desgaste real, plano hipotético.</strong> A vida das ferramentas vem do desgaste medido em 16 ensaios reais de fresamento (NASA/UC Berkeley); a carga semanal e o prazo de reposição são hipóteses. A previsão original, mais abaixo, usa DADOS 100% SINTÉTICOS.</div>
 </section>
+<div class="wrap"><div class="ls" id="tl" data-state="loading">
+<section class="ls-section" aria-labelledby="tl-title">
+  <h2 id="tl-title">Consumo de ferramentas a partir do desgaste medido</h2>
+  <p class="ls-lede">Quantos insertos um centro de usinagem vai consumir no próximo mês? Em vez de extrapolar o histórico de saídas do almoxarifado, a conta pode partir da física: a vida da ferramenta em função dos parâmetros de corte, medida em 16 ensaios reais de fresamento da NASA e da UC Berkeley, e o plano de produção. A página ajusta a equação de Taylor estendida, mostra quanto ela sabe e quanto não sabe, e leva essa incerteza até o ponto de pedido.</p>
+  <div class="ls-actions" role="group" aria-label="Critério de fim de vida">
+    <button type="button" data-crit="0.3" aria-pressed="true">Fim de vida em VB = 0,30 mm</button>
+    <button type="button" data-crit="0.45" aria-pressed="false">Fim de vida em VB = 0,45 mm</button>
+  </div>
+  <dl class="ls-kpis">
+    <div><dt>Expoente da profundidade de corte, b</dt><dd data-k="b">—</dd></div>
+    <div><dt>Expoente do avanço, a</dt><dd data-k="a">—</dd></div>
+    <div><dt>Vida no material 2 ÷ vida no material 1</dt><dd data-k="mat">—</dd></div>
+    <div><dt>Ponto de pedido no alto giro: regra Poisson × com toda a incerteza</dt><dd data-k="rop">—</dd></div>
+  </dl>
+  <p class="ls-note">T = K · f<sup>−a</sup> · d<sup>−b</sup>, com K próprio de cada material: dobrar a profundidade divide a vida por 2<sup>b</sup>. Intervalos de 95 % entre colchetes.</p>
+  <p class="ls-note" id="tl-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="tl-wear-title">
+  <h2 id="tl-wear-title">As curvas de desgaste</h2>
+  <figure class="ls-chart"><svg id="tl-wear" viewBox="0 0 760 320" role="img" aria-labelledby="tl-wear-cap"></svg>
+    <figcaption id="tl-wear-cap">Pontos: desgaste de flanco medido ao microscópio entre passes. Linhas: a mesma série forçada a não diminuir (regressão isotônica), porque o desgaste real não volta; as medidas que descem são erro de leitura. A linha tracejada é o critério de fim de vida.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Vida por ensaio"><table class="ls-table" id="tl-lives"><caption>Tempo de corte até o critério, interpolado na curva isotônica</caption></table></div>
+</section>
+
+<section class="ls-section" aria-labelledby="tl-cons-title">
+  <h2 id="tl-cons-title">Do desgaste ao ponto de pedido</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Consumo no prazo de reposição"><table class="ls-table" id="tl-cons"><caption>Ferramentas consumidas no prazo de reposição: média, desvio e quantil de 95 % (o ponto de pedido), somando uma fonte de incerteza por linha. 4.000 simulações de renovação por linha</caption></table></div>
+  <p class="ls-note" id="tl-cons-note"></p>
+  <p class="ls-note">Com a carga conhecida, o consumo é muito mais previsível que um Poisson: a vida de cada inserto varia cerca de 25 %, e somar dezenas deles cancela quase tudo. O risco grande está em outro lugar. Se a equação de Taylor erra a vida em 12 %, erra todas as semanas juntas, para o mesmo lado; esse erro não se dilui com volume e, no caso de alto giro, multiplica o desvio por oito. Quem dimensiona o estoque por uma fórmula que supõe erros independentes subestima esse risco.</p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="tl-method-title">
+  <h2 id="tl-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: 16 ensaios de fresamento de face com insertos de metal duro (Agogino e Goebel, 2007; repositório de prognóstico da NASA), 167 passes, desgaste medido em 146 deles. O caso 6 tem um passe só, sem leitura, e fica fora.</li>
+    <li>Os materiais vêm como códigos 1 e 2; a descrição do ensaio cita ferro fundido e aço inoxidável J45, e a vida quatro vezes menor do código 2 é coerente com o aço. O tempo é tratado em minutos, como na literatura do conjunto; a documentação não traz a unidade.</li>
+    <li>Ajuste em log da vida, com expoentes comuns aos dois materiais (o fatorial da página #096 não encontra interação significativa com o material). Desvio residual de 0,24 no log com 11 graus de liberdade.</li>
+    <li>Velocidade de corte não variou no ensaio, então o expoente clássico de Taylor para a velocidade não pode ser estimado aqui; os expoentes valem na faixa testada.</li>
+    <li>Consumo: processo de renovação com vidas lognormais; a incerteza da equação entra sorteando a vida mediana pela matriz de covariância do ajuste; a carga semanal varia 20 % (hipótese). Critério de 0,30 mm para o consumo.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/build_operations_7b.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/operations/machining.py">Código em operations/machining.py</a> · <a href="https://github.com/xlDuarte/portfolio/blob/main/data/milling/manifest.json">Manifesto dos dados</a> · <a href="/data/operations-7b.json">Resultados em JSON</a></details>
+</section>
+<section class="ls-section" aria-labelledby="tl-old-title">
+  <h2 id="tl-old-title">Sistema original com dados sintéticos</h2>
+  <p class="ls-note">Abaixo fica a primeira versão, uma previsão sobre 240 semanas artificiais, mantida como teste do pipeline.</p>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><h2>Treino e validação</h2><p>240 semanas artificiais; três janelas walk-forward, 8 semanas por origem. Baseline sazonal e Statsmodels ETS com seleção apenas por validação; Prophet treinado de fato como diagnóstico separado no teste. Gráficos em Plotly exportados localmente. Métricas MAE, RMSE, sMAPE, MAPE e WAPE.</p><h2>Execução reproduzível</h2><pre tabindex="0">python -m pip install -r requirements/timeseries.txt
 python projetos/07-timeseries/066-critical-ics-tooling-demand-forecast/main.py --save
 python projetos/07-timeseries/066-critical-ics-tooling-demand-forecast/main.py --future --save</pre><footer>Sem generalização validada para dados não sintéticos; seleção de modelos usa validação temporal, nunca o teste final.</footer></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #066</li><li>Séries temporais</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #066</li><li>Séries temporais</li><li>Exercício técnico</li><li>Desgaste real (NASA) + plano hipotético + pipeline sintético</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/07-timeseries/066-critical-ics-tooling-demand-forecast">Pasta do projeto no GitHub</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/projetos/07-timeseries/066-critical-ics-tooling-demand-forecast/main.py">Código Python</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/projetos/07-timeseries/066-critical-ics-tooling-demand-forecast/README.md">Metodologia e limitações</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><a href="/cases/timeseries/065/"><span class="small muted">Anterior</span>#065 Previsão de Tráfego de Mensagens IIoT e APIs Corporativas</a><a class="next" href="/cases/timeseries/067/"><span class="small muted">Próximo</span>#067 Previsão de Ocupação de Centros de Usinagem e Docas</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>

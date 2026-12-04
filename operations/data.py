@@ -84,3 +84,43 @@ def load_orders() -> tuple[pd.DataFrame, dict]:
     report["negative_marked_missing"] = neg
     report["delivered_without_date"] = int(((o.order_status == "delivered") & o.order_delivered_customer_date.isna()).sum())
     return o, report
+
+
+# ------------------------------------------------------------------------------------------------ milling (#066, #096)
+MILLING = ROOT / "data" / "milling"
+
+
+def load_milling(verify: bool = True) -> pd.DataFrame:
+    """Per-run metadata of the NASA milling set (167 runs, 16 cases); sensor columns dropped."""
+    man = json.loads((MILLING / "manifest.json").read_text(encoding="utf-8"))
+    raw = (MILLING / "mill.csv").read_bytes()
+    if verify and hashlib.sha256(raw).hexdigest() != man["files"]["mill.csv"]["sha256"]:
+        raise ValueError("mill.csv does not match its manifest")
+    df = pd.read_csv(io.BytesIO(raw), usecols=["case", "run", "VB", "time", "DOC", "feed", "material"])
+    exp = man["expected"]
+    if (len(df), df.case.nunique(), int(df.VB.notna().sum())) != (exp["runs"], exp["cases"], exp["vb_measured"]):
+        raise ValueError("mill.csv counts differ from the manifest")
+    return df
+
+
+# ------------------------------------------------------------------------------------------------ Willems (#010)
+WILLEMS = ROOT / "data" / "external" / "willems"
+WILLEMS_MANIFEST = ROOT / "data" / "willems" / "manifest.json"
+
+
+def willems_files(verify: bool = True) -> list[Path]:
+    """The 38 chain files, checked against the manifest (`python scripts/fetch_willems.py` downloads them)."""
+    man = json.loads(WILLEMS_MANIFEST.read_text(encoding="utf-8"))
+    out = []
+    for name, meta in man["files"].items():
+        p = _need_willems(WILLEMS / name)
+        if verify and hashlib.sha256(p.read_bytes()).hexdigest() != meta["sha256"]:
+            raise ValueError(f"{name} does not match its manifest")
+        out.append(p)
+    return out
+
+
+def _need_willems(path: Path) -> Path:
+    if not path.is_file():
+        raise FileNotFoundError(f"{path.relative_to(ROOT)} missing: run `python scripts/fetch_willems.py`")
+    return path

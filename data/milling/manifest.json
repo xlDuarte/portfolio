@@ -1,0 +1,21 @@
+{
+  "source": "A. Agogino e K. Goebel (2007). Milling Data Set. BEST Lab, UC Berkeley; NASA Prognostics Data Repository, NASA Ames Research Center",
+  "description": "Desgaste de flanco VB (mm) de insertos de metal duro em fresamento de face, 16 casos (profundidade de corte × avanço × material), 167 corridas. Só os metadados por corrida; as séries dos sensores ficam fora.",
+  "canonical_url": "https://data.nasa.gov/dataset/milling-wear",
+  "license": "Obra do governo dos EUA (https://www.usa.gov/government-works), sem restrição de redistribuição",
+  "mirror": "https://huggingface.co/datasets/Weich24/nasa_milling_dataset (mill.csv)",
+  "mirror_commit": "aaf714631a8ec753fa1f68bdc0cea36c63ab2e68",
+  "cross_check": "Colunas case, run, VB, time, DOC, feed e material idênticas, corrida a corrida, às do espelho independente jonasmaltebecker/nasa_milling (data.parquet, commit 386c47697daa8ea1609db0f6372b5c9ddb5bd5f7), que cita data.nasa.gov como origem. O arquivo da NASA (mill.zip) não responde deste ambiente.",
+  "files": {
+    "mill.csv": {
+      "sha256": "4ac536624d0b0614f51b22c30276286b014082329030f22c6e361af871849966",
+      "bytes": 18910
+    }
+  },
+  "expected": {
+    "runs": 167,
+    "cases": 16,
+    "vb_measured": 146
+  },
+  "notes": "Material: códigos 1 e 2; a descrição do experimento cita ferro fundido e aço inoxidável J45, e a vida muito mais curta do código 2 é coerente com o aço. 'time' é a duração acumulada do corte em cada caso; a documentação não dá a unidade, que a literatura do conjunto trata como minutos. O caso 6 tem uma só corrida, sem desgaste medido."
+}

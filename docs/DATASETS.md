@@ -40,6 +40,15 @@ O cartão do `tanganke/gtsrb` declara 26.640 imagens de treino, menos que as 39.
 
 Na fase 7a, o ambiente do Claude alcançou o Hub diretamente: a fixação e o download rodaram ali, e o workflow continua valendo para o CI. As vendas de peças da mesma fase (`carparts`, pacote R expsmooth) não vêm do Hub: ficam versionadas em `data/carparts/`, com manifesto próprio ([método](physics/OPERATIONS.md)).
 
+## Fase 7b, rede, kits e ferramenta
+
+| Manifesto | Origem | Projetos | Licença | Situação |
+|---|---|---|---|---|
+| `data/willems/manifest.json` | GitHub `scmopt/scmopt_data` @ `9530235` (38 XML de Willems, 2008) | #010 | Uso com citação; redistribuição não tratada | Não versionar; `scripts/fetch_willems.py` baixa e confere o SHA-256 de cada arquivo |
+| `data/milling/manifest.json` | Hugging Face `Weich24/nasa_milling_dataset` @ `aaf7146` (`mill.csv`) | #066, #096 | Obra do governo dos EUA | Versionado (19 kB, só metadados por passe); igual ao espelho `jonasmaltebecker/nasa_milling` |
+
+As cadeias de Willems e o ensaio de fresamento não têm segunda fonte original alcançável deste ambiente; as conferências são de integridade e de contagem ([método](physics/NETWORKS-PROCESS.md)).
+
 **Avaliados e não adotados**
 
 | Repositório | Motivo |

@@ -1,0 +1,70 @@
+<div class="ls" id="dr" data-state="loading">
+<section class="ls-section" aria-labelledby="dr-title">
+  <h2 id="dr-title">Quanto uma parada custa, estágio por estágio, em 38 cadeias reais</h2>
+  <p class="ls-lede">Quando um fornecedor, uma fábrica ou um transporte para, o cliente só sente se o estoque entre os dois acabar antes da volta. Simchi-Levi e colegas chamaram isso de tempo de sobrevivência contra tempo de recuperação. Aqui a conta é feita nas 38 cadeias reais publicadas por Willems (2008), com a estrutura, os prazos, os custos e a demanda de cada empresa, conferida por simulação dia a dia e usada para decidir onde pôr o estoque.</p>
+  <dl class="ls-kpis">
+    <div><dt>Perda esperada a menos com o estoque bem colocado, mesmo orçamento (mediana de 30 cadeias)</dt><dd data-k="red">—</dd></div>
+    <div><dt>Estágios mais expostos que estão na metade de menor gasto</dt><dd data-k="hidden">—</dd></div>
+    <div><dt>Correlação mediana entre gasto e exposição</dt><dd data-k="rho">—</dd></div>
+    <div><dt>Fórmula igual à simulação</dt><dd data-k="check">—</dd></div>
+  </dl>
+  <p class="ls-note" id="dr-kpi-note">Carregando a análise…</p>
+  <p class="ls-note" id="dr-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="dr-map-title">
+  <h2 id="dr-map-title">O mapa de uma cadeia</h2>
+  <div class="ls-actions" role="group" aria-label="Cadeia">
+    <button type="button" data-chain="08" aria-pressed="true">Cadeia 08: 40 estágios</button>
+    <button type="button" data-chain="13" aria-pressed="false">Cadeia 13: 108 fábricas</button>
+    <button type="button" data-chain="20" aria-pressed="false">Cadeia 20: 156 estágios</button>
+  </div>
+  <div class="ls-actions" role="group" aria-label="Onde está o estoque">
+    <button type="button" data-policy="uniform" aria-pressed="true">Estoque uniforme</button>
+    <button type="button" data-policy="demand_only" aria-pressed="false">Só nos estágios de demanda</button>
+    <button type="button" data-policy="lp" aria-pressed="false">Estoque ótimo</button>
+  </div>
+  <figure class="ls-chart"><svg id="dr-net" viewBox="0 0 760 420" role="img" aria-labelledby="dr-net-cap"></svg>
+    <figcaption id="dr-net-cap">Cada círculo é um estágio, na posição desenhada pelo autor dos dados; os clientes ficam à direita. O tamanho mostra quanto da demanda da cadeia depende do estágio; a cor, quanto se perde, em média, se ele parar. Passe o mouse sobre um estágio para ver os números.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Estágios com maior perda esperada"><table class="ls-table" id="dr-top"><caption>Os seis estágios com maior perda esperada sob estoque uniforme, em dias de demanda da cadeia inteira, e a mesma perda com o estoque nos outros dois arranjos</caption></table></div>
+</section>
+
+<section class="ls-section" aria-labelledby="dr-rho-title">
+  <h2 id="dr-rho-title">Gasto e exposição andam juntos, mas não sempre</h2>
+  <figure class="ls-chart"><svg id="dr-rho" viewBox="0 0 760 260" role="img" aria-labelledby="dr-rho-cap"></svg>
+    <figcaption id="dr-rho-cap">Correlação de postos entre o gasto anual de cada estágio e sua exposição, uma bolinha por cadeia (só estágios de suprimento; cadeias com menos de cinco ficam fora).</figcaption></figure>
+  <p class="ls-note" id="dr-rho-note"></p>
+  <p class="ls-note">Exposição é a fração da demanda da cadeia, em valor, que depende do estágio: se ele para, tudo o que passa por ele para junto. Uma peça barata que entra em todos os produtos tem exposição perto de 100 % e quase nenhum peso na conta de compras.</p>
+</section>
+
+<section class="ls-section" aria-labelledby="dr-alloc-title">
+  <h2 id="dr-alloc-title">O mesmo estoque, em lugares diferentes</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Perda esperada por arranjo de estoque"><table class="ls-table" id="dr-alloc"><caption>Perda esperada por parada, em dias de demanda da cadeia, na média dos estágios que podem parar. Os três arranjos custam o mesmo: o valor de 5 dias do fluxo de cada estágio</caption></table></div>
+  <p class="ls-note" id="dr-alloc-note"></p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Sensibilidade ao tempo de recuperação"><table class="ls-table" id="dr-sens"><caption>Redução mediana nas cadeias de até 260 estágios para três medianas do tempo de recuperação</caption></table></div>
+  <p class="ls-note">Estoque no estágio de demanda está em todos os caminhos e protege contra qualquer parada a montante, por isso já ganha muito do uniforme. O ótimo vai além quando há um estágio de pouco valor no caminho de muita demanda, como um transporte ou uma fabricação intermediária que alimenta vários produtos: um dia de estoque ali custa pouco e protege muitos clientes de uma vez, enquanto o mesmo dia no produto acabado custa o valor de tudo o que veio antes. Em três das 30 cadeias, o ótimo põe a maior parte do orçamento fora dos estágios de demanda. Quanto mais longa a parada típica, menor o ganho de qualquer arranjo: estoque de poucos dias não cobre uma parada de um mês.</p>
+</section>
+
+<section class="ls-section" aria-labelledby="dr-ver-title">
+  <h2 id="dr-ver-title">A fórmula, conferida dia a dia</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Fórmula contra simulação"><table class="ls-table" id="dr-verify"><caption>Dias de falta de cada estágio de demanda quando um estágio sorteado para 5 ou 20 dias, com estoques sorteados entre 2 e 8 dias; a última coluna confere que a simulação não falta nada sem parada</caption></table></div>
+  <p class="ls-note">A simulação puxa a produção dia a dia: cada estágio pede o que repõe sua posição, começa o que suas entradas permitem e entrega primeiro o ritmo normal de cada cliente, depois o atraso. Ela confirma uma consequência que surpreende: o tempo de processo não protege. O que está em processo segura a queda por alguns dias, mas na volta esses mesmos dias são gastos refazendo o processo. Só o estoque pronto conta, somado pelo caminho mais fino até o cliente.</p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="dr-method-title">
+  <h2 id="dr-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: 38 cadeias de empresas americanas publicadas por Willems (2008), com estágios, ligações, tempo de processo, custo agregado e demanda média diária nos estágios de demanda. Como no modelo de serviço garantido de onde vêm, cada estágio precisa de uma unidade de cada entrada por unidade feita.</li>
+    <li>Hipóteses: o tempo de recuperação R é lognormal com mediana de 14 dias e desvio de 0,8 no log; cada estágio de suprimento tem a mesma chance de parar; durante a parada os fornecedores do estágio parado seguem entregando; venda não atendida é perdida.</li>
+    <li>Perda de uma parada no estágio i: Σ<sub>j</sub> demanda em valor de j × E[(R − TTS<sub>ij</sub>)⁺], com TTS<sub>ij</sub> = menor soma de dias de estoque num caminho de i até j. Com R lognormal essa esperança tem fórmula fechada.</li>
+    <li>Estoque ótimo: a perda é convexa nos dias de estoque, e um programa linear (HiGHS) com tangentes da esperança acha o ótimo. O valor do LP é um limite inferior; a perda exata da solução, um superior; os dois ficam a menos de 3 % um do outro. As 8 cadeias com mais de 700 estágios ficam fora dessa parte, pelo tamanho do LP.</li>
+    <li>Fora do modelo: capacidade (a recuperação é instantânea depois de R dias), estoque de segurança para variação de demanda e paradas simultâneas.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_willems.py
+python scripts/build_operations_7b.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/operations/networks.py">Código em operations/networks.py</a> · <a href="https://github.com/xlDuarte/portfolio/blob/main/data/willems/manifest.json">Manifesto dos dados</a> · <a href="/data/operations-7b.json">Resultados em JSON</a></details>
+</section>
+<section class="ls-section" aria-labelledby="dr-old-title">
+  <h2 id="dr-old-title">Sistema original com dados sintéticos</h2>
+  <p class="ls-note">Abaixo fica a primeira versão, uma DEMONSTRAÇÃO SINTÉTICA: painel de OTIF e ruptura com pedidos gerados por algoritmo, mantido como teste do pipeline.</p>
+</section>
+</div>

@@ -1,6 +1,6 @@
 # Estoque e filas com dados reais: demanda intermitente, política (s, S), lead time e escala de atendimento
 
-Fase 7a do [plano científico](../PLANO-CIENTIFICO.md). Projetos #002, #094, #019, #013 e #067. A fase 7b (#010, #059, #016, #020, #066, #096: rede de fornecedores, rotas, PERT, sobrevivência, desgaste de ferramenta e DOE) fica para um PR próprio.
+Fase 7a do [plano científico](../PLANO-CIENTIFICO.md). Projetos #002, #094, #019, #013 e #067. A fase 7b (#010, #060, #066, #096) está em [NETWORKS-PROCESS.md](NETWORKS-PROCESS.md); a 7c (#059, #016, #020) fica para um PR próprio.
 
 | Projeto | Dados | Página |
 |---|---|---|

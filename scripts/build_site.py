@@ -1042,6 +1042,25 @@ REAL_SECTIONS = {
          "note": "<strong>Dados reais e sintéticos, separados.</strong> A previsão usa os pedidos diários reais da Olist; o hub "
                  "e o tempo de serviço são hipotéticos. A previsão original, mais abaixo, usa série e alvos 100% sintéticos.",
          "fact": "Pedidos reais (Olist) + hub hipotético + pipeline sintético"},
+    10: {"fragment": ROOT / "scripts" / "fragments" / "010-disruption.html",
+         "note": "<strong>Cadeias reais, parada hipotética.</strong> A estrutura, os tempos, os custos e a demanda vêm de 38 "
+                 "cadeias reais de empresas (Willems, 2008); o tempo de recuperação e o orçamento de estoque são hipóteses "
+                 "declaradas. A análise original, mais abaixo, usa DADOS 100% SINTÉTICOS.",
+         "fact": "Cadeias reais (Willems) + parada hipotética + pipeline sintético"},
+    60: {"fragment": ROOT / "scripts" / "fragments" / "060-kit.html",
+         "note": "<strong>Demanda real, kit hipotético.</strong> O kit é montado e julgado na demanda mensal real de 2.404 "
+                 "peças automotivas; a capacidade do kit é a variável de decisão. O recomendador original, mais abaixo, usa "
+                 "DADOS 100% SINTÉTICOS.",
+         "fact": "Demanda real de peças + pipeline sintético"},
+    66: {"fragment": ROOT / "scripts" / "fragments" / "066-tools.html",
+         "note": "<strong>Desgaste real, plano hipotético.</strong> A vida das ferramentas vem do desgaste medido em 16 "
+                 "ensaios reais de fresamento (NASA/UC Berkeley); a carga semanal e o prazo de reposição são hipóteses. "
+                 "A previsão original, mais abaixo, usa DADOS 100% SINTÉTICOS.",
+         "fact": "Desgaste real (NASA) + plano hipotético + pipeline sintético"},
+    96: {"fragment": ROOT / "scripts" / "fragments" / "096-setup.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> A recomendação de parâmetros sai de um fatorial 2³ "
+                 "real de fresamento (NASA/UC Berkeley). O motor original, mais abaixo, usa DADOS 100% SINTÉTICOS.",
+         "fact": "Fatorial real (NASA) + pipeline sintético"},
 }
 SCIENCE_SCRIPT = '<script type="module" src="/assets/js/science.js"></script>'
 LAPSIM_CSS = '<link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css">'
@@ -1054,7 +1073,7 @@ def case_page(file: Path, rec: dict | None, special: dict | None, kind: str) -> 
     url = "/" + str(file.parent.relative_to(SITE)).replace("\\", "/") + "/"
     scripts = [s for s in soup.find_all("script") if (s.get("src") or (s.string and s.string.strip()))
                and "science.js" not in (s.get("src") or "")]
-    real = (REAL_SECTIONS.get(rec["id"]) if kind == "industrial" and rec else
+    real = (REAL_SECTIONS.get(rec["id"]) if kind in ("industrial", "study") and rec else
             REAL_SECTIONS.get(int(special["id"])) if kind == "shared" and special else None)
     # Module scripts used by #104/#106 must keep their relative paths.
     extra_links = [l for l in soup.find_all("link", rel="stylesheet") if "strategy.css" not in l.get("href", "")]
@@ -1091,6 +1110,9 @@ def case_page(file: Path, rec: dict | None, special: dict | None, kind: str) -> 
         facts = (["Projeto #%03d" % rec["id"]] if rec else []) + ["Estudo de caso completo", "Dados sintéticos com semente fixa", ", ".join(special["tags"])]
         section, niche = "industrial", "industrial"
         title = special["title"]
+        if real:
+            note = real["note"]
+            facts[facts.index("Dados sintéticos com semente fixa")] = real["fact"]
     else:  # shared lab project
         crumbs = [("Início", "/"), ("Laboratório", "/laboratorio/"), (f"#{special['id']}", url)]
         kicker = f"Laboratório comum · Projeto #{special['id']}"
