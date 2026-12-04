@@ -1,0 +1,28 @@
+{
+  "repo_id": "hsanchezp/us-dot-flight-delays-2015",
+  "title": "US DOT Flight Delays 2015 — 5,8 milhões de voos domésticos com causas de atraso, cancelamentos e matrícula da aeronave",
+  "projects": [
+    20,
+    59
+  ],
+  "license": "Public Domain (U.S. Government Work)",
+  "license_note": "Original: U.S. Department of Transportation, Bureau of Transportation Statistics, Airline On-Time Performance 2015 (obra do governo dos EUA, domínio público). O cartão do espelho diz que os dados vieram da BTS pelo frontend da Maven Analytics; as contagens (5.819.079 voos, 89.884 cancelados, 15.187 desviados) e as colunas são as do conjunto publicado no Kaggle como usdot/flight-delays. flights.parquet tem o mesmo SHA-256 (4aaf9b41c05eee111cde9dac2c2c0bd08c921fc57e089d145171976925907a14) na cópia binayak777/us-dot-flight-delays-2015, que tem o mesmo cartão: a conferência é de integridade, não de origem.",
+  "redistribute": true,
+  "source": {
+    "original": "https://www.transtats.bts.gov/",
+    "citation": "U.S. Department of Transportation, Bureau of Transportation Statistics. Airline On-Time Performance, 2015."
+  },
+  "expected": {
+    "files": 4
+  },
+  "include": [
+    "flights.parquet",
+    "airlines.parquet",
+    "airports.parquet",
+    "cancellation_codes.parquet"
+  ],
+  "revision": "ef23b081cc071fefb3f928dc6777cd9f325af966",
+  "tree_sha256": "d3f232f76cf85ea6d74696e1bb667db85f675354b462b9c1ccdf53789be01a32",
+  "n_files": 4,
+  "bytes": 144157499
+}

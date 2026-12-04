@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/eda/">Análise exploratória</a></li><li aria-current="page">#020</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,19 +26,71 @@
   <p class="kicker">Industrial · Análise exploratória · Projeto #020</p>
   <h1>Causas-Raiz de Atrasos em Fretes Críticos e Aéreos</h1>
   <p class="lede">Decomposição de atrasos logísticos por modal, desembaraço fiscal e gargalos de terminal.</p>
-  <div class="note"><strong>Dados integralmente sintéticos.</strong> O estudo utiliza código executado de verdade; não representa desempenho industrial observado, dados externos nem impactos causais comprovados. A visualização Plotly depende de conexão com a CDN do Plotly.</div>
+  <div class="note"><strong>Dados reais e sintéticos, separados.</strong> As causas de atraso vêm dos 5,8 milhões de voos domésticos dos EUA em 2015, com causa e matrícula da aeronave (BTS, domínio público). A EDA original, mais abaixo, usa DADOS 100% SINTÉTICOS.</div>
 </section>
+<div class="wrap"><div class="ls" id="fd" data-state="loading">
+<section class="ls-section" aria-labelledby="fd-title">
+  <h2 id="fd-title">Causa-raiz dos atrasos aéreos: 5,8 milhões de voos seguidos aeronave por aeronave</h2>
+  <p class="ls-lede">O órgão de estatística de transportes dos EUA (BTS) divide os minutos de atraso de cada voo em cinco causas. A maior delas, "aeronave atrasada", não é causa: é o atraso que o avião trouxe do voo anterior. Seguindo cada aeronave pela matrícula, voo a voo, esse atraso herdado volta até a falha que o criou. E, olhando o dia de cada aeronave como um tempo até o primeiro problema, as causas competem entre si: é um modelo de riscos competitivos.</p>
+  <dl class="ls-kpis">
+    <div><dt>Minutos de atraso registrados como "aeronave atrasada"</dt><dd data-k="late">—</dd></div>
+    <div><dt>Companhia aérea: registrado → causa-raiz</dt><dd data-k="carrier">—</dd></div>
+    <div><dt>Sistema aéreo (NAS): registrado → causa-raiz</dt><dd data-k="nas">—</dd></div>
+    <div><dt>Aeronaves com problema próprio nas primeiras 12 h do dia</dt><dd data-k="cif">—</dd></div>
+  </dl>
+  <p class="ls-note" id="fd-kpi-note">Carregando a análise…</p>
+  <p class="ls-note" id="fd-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="fd-root-title">
+  <h2 id="fd-root-title">Do registro à causa-raiz</h2>
+  <figure class="ls-chart"><svg id="fd-shares" viewBox="0 0 760 360" role="img" aria-labelledby="fd-shares-cap"></svg>
+    <figcaption id="fd-shares-cap">Fração dos minutos de atraso por causa, antes e depois de redistribuir o atraso herdado pelas causas-raiz do voo anterior da mesma aeronave.</figcaption></figure>
+  <p class="ls-note" id="fd-check-note"></p>
+  <p class="ls-note">Os minutos herdados de um voo são divididos nas proporções das causas-raiz do voo anterior, que já foram resolvidas da mesma forma; uma passada pela sequência de cada aeronave resolve a cadeia inteira. Quando o voo anterior pousou com menos de 15 min de atraso, a BTS não lhe atribui causas, e o atraso herdado fica como "sem origem registrada".</p>
+  <figure class="ls-chart"><svg id="fd-hour" viewBox="0 0 760 240" role="img" aria-labelledby="fd-hour-cap"></svg>
+    <figcaption id="fd-hour-cap">A propagação se acumula ao longo do dia: de manhã cedo quase todo atraso é próprio; à noite, metade veio de voos anteriores.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Causas-raiz por companhia"><table class="ls-table" id="fd-airlines"><caption>Causas-raiz por companhia aérea; minutos atribuídos por voo = minutos de atraso com causa registrada ÷ todos os voos da companhia</caption></table></div>
+</section>
+
+<section class="ls-section" aria-labelledby="fd-cr-title">
+  <h2 id="fd-cr-title">Causas que competem pelo dia da aeronave</h2>
+  <figure class="ls-chart"><svg id="fd-cif" viewBox="0 0 760 300" role="img" aria-labelledby="fd-cif-cap"></svg>
+    <figcaption id="fd-cif-cap">Incidência acumulada do primeiro problema próprio do dia (cancelamento, desvio ou atraso de 15 min ou mais com minutos de causa própria), pela causa dominante. Faixas: intervalo de 95 % por reamostragem de dias.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Riscos competitivos por companhia"><table class="ls-table" id="fd-cif-air"><caption>Incidência acumulada em 12 h, as dez companhias com mais dias de aeronave</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Riscos competitivos por estação"><table class="ls-table" id="fd-cif-season"><caption>Incidência acumulada em 12 h por estação</caption></table></div>
+  <p class="ls-note">Com riscos competitivos, a pergunta certa não é "qual a taxa de problemas de clima", e sim "qual a chance de o primeiro problema do dia ser de clima", porque um dia que já teve um problema de manutenção sai da conta dos demais. O estimador de Aalen–Johansen faz essa conta; trocar cada causa por uma curva de Kaplan–Meier separada superestimaria todas.</p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="fd-method-title">
+  <h2 id="fd-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: Airline On-Time Performance de 2015 da BTS (domínio público), lido de uma cópia em Parquet no Hugging Face com SHA-256 fixado, igual ao de uma segunda cópia. Contagens iguais às do conjunto publicado no Kaggle como usdot/flight-delays: 5.819.079 voos, 89.884 cancelados, 15.187 desviados.</li>
+    <li>Outubro fica fora porque o arquivo traz os aeroportos desse mês como códigos numéricos, o que quebra o encadeamento. Horários programados são locais; para ordenar os voos de uma aeronave, cada um é levado a UTC pelo fuso do estado do aeroporto (aproximação: o horário de verão desloca todos os fusos juntos, exceto Arizona e Havaí).</li>
+    <li>São voos de passageiros, não de carga. A lógica de causa-raiz vale para qualquer operação em que um recurso (aeronave, caminhão, molde) carrega atraso de uma tarefa para a seguinte.</li>
+    <li>As causas da BTS são declaradas pelas companhias com regras próprias; "NAS" junta tráfego aéreo, clima não extremo e aeroporto. A redistribuição supõe que o atraso herdado segue as proporções das causas do voo anterior.</li>
+    <li>Riscos competitivos: um dia de aeronave por matrícula e data; tempo desde a primeira partida programada; censura na última partida do dia; tempos acima de 18 h censurados.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch flights2015
+python scripts/build_operations_7c.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/operations/flights.py">Código em operations/flights.py</a> · <a href="https://github.com/xlDuarte/portfolio/blob/main/data/hf/flights2015.json">Manifesto dos dados</a> · <a href="/data/operations-7c.json">Resultados em JSON</a></details>
+</section>
+<section class="ls-section" aria-labelledby="fd-old-title">
+  <h2 id="fd-old-title">EDA original com dados sintéticos</h2>
+  <p class="ls-note">Abaixo fica a primeira versão, uma decomposição de atrasos de frete com DADOS 100% SINTÉTICOS, mantida como teste do pipeline.</p>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><h2>Problema</h2><p>Descrever e priorizar categorias de atraso de fretes críticos.</p><h2>Metodologia</h2><p>Pareto de minutos atrasados e gasto expresso associado por causa reportada.</p><h2>Resultados reproduzíveis do dataset</h2><dl class="metrics"><div><dt>shipments</dt><dd>200</dd></div><div><dt>delayed shipments</dt><dd>153</dd></div><div><dt>total delay hours</dt><dd>260,6</dd></div><div><dt>expedite cost brl</dt><dd>1.941.194</dd></div></dl><h2>Gráfico gerado por Seaborn / Matplotlib</h2><img alt="Gráfico descritivo #020 calculado a partir dos dados sintéticos" loading="lazy" src="chart.svg"/><a class="btn" href="interactive.html">Abrir gráfico interativo Plotly ↗</a><a class="btn" href="metrics.json">Métricas estruturadas (JSON) ↗</a><h2>Interpretação</h2><p>A classificação de causas já foi atribuída sinteticamente; não implica causalidade.</p><h2>Decisão possível</h2><p>Investigar evidência documental e relações contratuais antes de concluir causa-raiz.</p><h2>Código, notebook e origem dos dados</h2><footer>Gabriel Duarte · EDA industrial e Motorsport · 2026 · Dados sintéticos</footer></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #020</li><li>Análise exploratória</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #020</li><li>Análise exploratória</li><li>Exercício técnico</li><li>Voos reais (BTS 2015) + EDA sintética</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/02-eda/020-critical-freight-delay-root-cause-eda">Pasta do projeto no GitHub</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/analytics_eda/data/020.csv">Dataset sintético</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/analytics_eda/notebooks/020.ipynb">Notebook Jupyter</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><a href="/cases/019/"><span class="small muted">Anterior</span>#019 Tempos de Despacho e Logística Inbound/Outbound</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>

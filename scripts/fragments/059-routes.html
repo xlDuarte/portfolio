@@ -1,0 +1,53 @@
+<div class="ls" id="rt" data-state="loading">
+<section class="ls-section" aria-labelledby="rt-title">
+  <h2 id="rt-title">Rota mais rápida ou rota mais confiável: a fronteira de Pareto em dados reais de voo</h2>
+  <p class="ls-lede">Escolher rota e transportadora é trocar um critério por outro: o caminho mais curto raramente é o mais confiável. Em vez de juntar tudo num número com pesos arbitrários, o recomendador mostra todas as rotas que não perdem para nenhuma outra nos dois critérios ao mesmo tempo, a fronteira de Pareto, calculada pelo algoritmo de rótulos de Martins com tempos e pontualidade reais de cada trecho voado nos EUA em 2015.</p>
+  <div class="ls-actions" role="group" aria-label="Mercado" id="rt-markets"></div>
+  <div class="ls-actions" role="group" aria-label="Estação">
+    <button type="button" data-season="year" aria-pressed="true">Ano inteiro</button>
+    <button type="button" data-season="winter" aria-pressed="false">Inverno</button>
+    <button type="button" data-season="summer" aria-pressed="false">Verão</button>
+  </div>
+  <dl class="ls-kpis">
+    <div><dt>Martins = enumeração completa</dt><dd data-k="check">—</dd></div>
+    <div><dt>Conexões pontuais: previsto × observado</dt><dd data-k="pred">—</dd></div>
+    <div><dt>Trechos na rede</dt><dd data-k="legs">—</dd></div>
+    <div><dt>Mercados em que a rota mais confiável tem conexão</dt><dd data-k="conn">—</dd></div>
+  </dl>
+  <p class="ls-note" id="rt-kpi-note">Carregando a análise…</p>
+  <p class="ls-note" id="rt-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="rt-front-title">
+  <h2 id="rt-front-title">A fronteira de um mercado</h2>
+  <figure class="ls-chart"><svg id="rt-front" viewBox="0 0 760 280" role="img" aria-labelledby="rt-front-cap"></svg>
+    <figcaption id="rt-front-cap">Cada ponto é uma rota que nenhuma outra supera em tempo e pontualidade ao mesmo tempo. Mercados escolhidos entre pares de grandes aeroportos a mais de 600 milhas, com ao menos três rotas na fronteira e duas companhias.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Rotas na fronteira"><table class="ls-table" id="rt-table"><caption>Rotas da fronteira de Pareto, da mais rápida à mais confiável</caption></table></div>
+  <p class="ls-note">O resultado contraria a intuição: nos seis mercados, a rota mais confiável da fronteira tem uma conexão e chega pontual mais vezes que o melhor voo direto. A folga de conexão absorve o atraso do primeiro trecho, e só o atraso do último chega ao destino. A fronteira mostra o preço dessa confiabilidade em horas de viagem, e a escolha entre os pontos é do cliente: uma carga crítica com janela de recebimento aceita a rota longa; um passageiro, quase nunca. As tarifas não estão nos dados públicos; com elas, a fronteira ganharia um terceiro eixo, e o algoritmo não muda.</p>
+</section>
+
+<section class="ls-section" aria-labelledby="rt-ind-title">
+  <h2 id="rt-ind-title">A hipótese que a conta exige, testada</h2>
+  <figure class="ls-chart"><svg id="rt-calib" viewBox="0 0 760 260" role="img" aria-labelledby="rt-calib-cap"></svg>
+    <figcaption id="rt-calib-cap">Somar riscos ao longo da rota supõe que os trechos falham de forma independente. Conexões reais agrupadas por decil da chance prevista: os pontos sobre a diagonal confirmam a hipótese.</figcaption></figure>
+  <p class="ls-note" id="rt-calib-note"></p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Risco climático por aeroporto"><table class="ls-table" id="rt-weather"><caption>Fração dos voos que saem de cada grande aeroporto cancelados por clima ou com 15 min ou mais de atraso de clima</caption></table></div>
+  <p class="ls-note">O risco climático muda a fronteira com a estação: Chicago, Boston e Dallas sofrem no inverno; Orlando, no verão das tempestades. O recomendador recalcula a fronteira com os trechos de cada estação.</p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="rt-method-title">
+  <h2 id="rt-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: voos domésticos dos EUA em 2015 (BTS, domínio público), sem outubro. Por trecho companhia × origem × destino: tempo programado mediano, chance de completar o voo e distribuição do atraso de chegada; ao menos 200 voos no ano ou 60 na estação.</li>
+    <li>Critérios aditivos: minutos planejados e −log da chance de sucesso. Uma rota com conexão soma os dois trechos, 75 min de conexão planejada e o risco de perder a conexão (atraso do primeiro trecho acima de 40 min). Só conexões na mesma companhia, no máximo uma.</li>
+    <li>Algoritmo de Martins (1984): Dijkstra com vetores, rótulos retirados em ordem lexicográfica e descartados quando outro rótulo do mesmo estado os domina. O estado inclui o trecho de chegada, porque o risco da conexão depende dele. Conferido contra a enumeração completa em 300 mercados sorteados.</li>
+    <li>"Pontual" é relativo ao horário planejado do itinerário; uma rota com conexão chega mais tarde por construção. A recomendação não sabe de preço, frequência nem capacidade.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch flights2015
+python scripts/build_operations_7c.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/operations/routes.py">Código em operations/routes.py</a> · <a href="https://github.com/xlDuarte/portfolio/blob/main/data/hf/flights2015.json">Manifesto dos dados</a> · <a href="/data/operations-7c.json">Resultados em JSON</a></details>
+</section>
+<section class="ls-section" aria-labelledby="rt-old-title">
+  <h2 id="rt-old-title">Sistema original com dados sintéticos</h2>
+  <p class="ls-note">Abaixo fica a primeira versão, um recomendador de rotas e modais sobre DADOS 100% SINTÉTICOS, mantido como teste do pipeline.</p>
+</section>
+</div>

@@ -1,0 +1,25 @@
+{
+  "source": "F1DB — The Formula 1 Database (https://github.com/f1db/f1db), src/data/seasons/*/races/*/pit-stops.yml",
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); atribuição: F1DB",
+  "mirror": "https://github.com/f1db/f1db",
+  "mirror_commit": "39e0fdecb216a5104e3ebaa58ad51acb57509784",
+  "sources_sha256": "bd41a293d76eecf335022c26ce8095237ee3fdd6806e5ca68dff260ea9d9798b",
+  "source_files": 621,
+  "files": {
+    "pitstops.csv.gz": {
+      "sha256_uncompressed": "300ea2f14dc2cc8b905659f4d883e778c2c70d7f30433fc4e380be3a2ce833b7",
+      "bytes": 198123
+    }
+  },
+  "expected": {
+    "stops": 22831,
+    "timed": 22829,
+    "races": 621,
+    "seasons": [
+      1994,
+      2026
+    ]
+  },
+  "cross_check": "Sem segunda fonte alcançável deste ambiente; o F1DB não documenta a origem dos tempos por temporada. Contagens conferidas por teste.",
+  "notes": "'seconds' é o tempo de pit lane registrado (entrada à saída), não o tempo parado. A temporada 2026 vai até a última corrida registrada no commit."
+}

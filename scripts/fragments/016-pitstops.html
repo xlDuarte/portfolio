@@ -1,0 +1,59 @@
+<div class="ls" id="ps" data-state="loading">
+<section class="ls-section" aria-labelledby="ps-title">
+  <h2 id="ps-title">A parada de box como troca rápida: 22 mil paradas reais da Fórmula 1</h2>
+  <p class="ls-lede">Uma parada de box é o setup mais estudado do mundo: o tempo dentro do pit lane conta como tempo de corrida perdido. Separar o que é fixo (percorrer o pit lane no limite de velocidade) do que a equipe controla (o trabalho com o carro parado) é a primeira lição do SMED. Aqui ela é feita em todas as paradas cronometradas desde 1994, incluindo o efeito de uma mudança de regra que tirou o reabastecimento da parada.</p>
+  <dl class="ls-kpis">
+    <div><dt>Excesso mediano sobre o piso da corrida: com reabastecimento → sem</dt><dd data-k="era">—</dd></div>
+    <div><dt>Queda anual do excesso mediano, 2011–2025</dt><dd data-k="learn">—</dd></div>
+    <div><dt>Paradas com mais de 3 s de excesso / fatia delas no tempo perdido</dt><dd data-k="tail">—</dd></div>
+    <div><dt>Persistência ano a ano: excesso típico × paradas problemáticas</dt><dd data-k="persist">—</dd></div>
+  </dl>
+  <p class="ls-note" id="ps-kpi-note">Carregando a análise…</p>
+  <p class="ls-note" id="ps-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="ps-ext-title">
+  <h2 id="ps-ext-title">Externo: o que nenhuma equipe controla</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Piso por circuito"><table class="ls-table" id="ps-circuits"><caption>Piso mediano do tempo de pit lane por circuito, 2014–2025 (circuitos com ao menos três corridas)</caption></table></div>
+  <p class="ls-note" id="ps-circuits-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="ps-years-title">
+  <h2 id="ps-years-title">Interno: trinta anos de excesso sobre o piso</h2>
+  <figure class="ls-chart"><svg id="ps-years" viewBox="0 0 760 280" role="img" aria-labelledby="ps-years-cap"></svg>
+    <figcaption id="ps-years-cap">Excesso de cada parada sobre o piso da sua corrida, por temporada.</figcaption></figure>
+  <p class="ls-note">Até 2009 a duração da parada dependia da quantidade de combustível, uma decisão de estratégia: parte do excesso daquela época não é trabalho da equipe, e sim combustível. A proibição do reabastecimento em 2010 tirou essa atividade da parada; dali em diante sobra a troca de pneus, e o excesso mediano segue caindo ano a ano. É a curva de aprendizado de um setup que o regulamento congelou.</p>
+</section>
+
+<section class="ls-section" aria-labelledby="ps-tail-title">
+  <h2 id="ps-tail-title">Onde está o tempo perdido</h2>
+  <figure class="ls-chart"><svg id="ps-hist" viewBox="0 0 760 260" role="img" aria-labelledby="ps-hist-cap"></svg>
+    <figcaption id="ps-hist-cap">Distribuição do excesso nas paradas de 2014 a 2025.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Equipes em 2025"><table class="ls-table" id="ps-teams"><caption>Excesso por equipe na temporada 2025</caption></table></div>
+  <p class="ls-note" id="ps-persist-note"></p>
+  <p class="ls-note">A massa das paradas fica a menos de um segundo do piso, mas a cauda leva a maior parte do tempo perdido. A velocidade típica de uma equipe se repete de um ano para o outro: é habilidade. A frequência de paradas lentas quase não se repete: além de erros, ela junta carro esperando o companheiro, punições cumpridas no box e outras circunstâncias que os dados não separam. Para o SMED, o ganho grande está em eliminar a cauda, não em raspar décimos da parada boa.</p>
+</section>
+
+<section class="ls-section" aria-labelledby="ps-pert-title">
+  <h2 id="ps-pert-title">O caminho crítico da parada</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Rede PERT da parada"><table class="ls-table" id="ps-pert"><caption>Parada como rede: macacos dianteiro e traseiro em paralelo, os quatro cantos em paralelo (pistola solta, roda sai, roda entra, pistola aperta), macacos descem, liberação. Tempos de três pontos hipotéticos; 200.000 simulações</caption></table></div>
+  <p class="ls-note" id="ps-pert-note"></p>
+  <p class="ls-note">Quando quatro tarefas correm em paralelo, a parada dura o tempo da mais lenta. Por isso a média real fica acima da estimativa do PERT, e por isso reduzir a variação de todos os cantos vale mais do que o PERT diz. E a variação normal das tarefas não chega perto da cauda observada na pista: as paradas muito lentas são outro tipo de evento, uma porca que não entra, um carro que espera, e pedem prevenção, não treino de velocidade.</p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="ps-method-title">
+  <h2 id="ps-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: todas as paradas cronometradas de 1994 a 2026 do F1DB (CC BY 4.0), 22.829 com tempo. O tempo é o de pit lane, da entrada à saída, não o tempo parado, que os dados públicos não trazem.</li>
+    <li>Piso da corrida: 10º percentil das paradas daquela corrida, uma estimativa robusta de "pit lane no limite + parada bem feita". Excesso = tempo − piso. Paradas com mais de 30 s de excesso (bandeira vermelha, carro recolhido) ficam fora e são contadas.</li>
+    <li>Curva de aprendizado: inclinação do log da mediana anual de 2011 a 2025; intervalo por reamostragem de corridas.</li>
+    <li>Persistência: correlação de Spearman entre temporadas consecutivas da mesma equipe (ao menos 20 paradas por temporada). O nome da equipe muda com a venda (Toro Rosso → AlphaTauri → RB); cada nome conta como equipe distinta.</li>
+    <li>PERT: os tempos de cada tarefa são hipóteses de ordem de grandeza, distribuídos como beta-PERT. A rede mostra o efeito da junção em paralelo; ela não foi calibrada com dados de parada.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/build_operations_7c.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/operations/pitstops.py">Código em operations/pitstops.py</a> · <a href="https://github.com/xlDuarte/portfolio/blob/main/data/f1db/manifest.json">Manifesto dos dados</a> · <a href="/data/operations-7c.json">Resultados em JSON</a></details>
+</section>
+<section class="ls-section" aria-labelledby="ps-old-title">
+  <h2 id="ps-old-title">EDA original com dados sintéticos</h2>
+  <p class="ls-note">Abaixo fica a primeira versão, uma análise de micro-tempos de setup com DADOS 100% SINTÉTICOS, mantida como teste do pipeline.</p>
+</section>
+</div>
