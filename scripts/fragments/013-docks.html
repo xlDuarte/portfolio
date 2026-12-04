@@ -1,0 +1,47 @@
+<div class="ls" id="dk" data-state="loading">
+<section class="ls-section" aria-labelledby="dk-title">
+  <h2 id="dk-title">Quantas pessoas escalar em cada hora, com chegadas reais</h2>
+  <p class="ls-lede">Um centro de distribuição recebe pedidos num ritmo que muda com a hora e o dia. Escalar pela hora de pico desperdiça gente de madrugada; escalar hora a hora pela fórmula de Erlang economiza, mas a fórmula supõe chegadas de Poisson e regime estacionário. Aqui as chegadas são os horários reais de compra de pedidos da Olist, e cada escala é testada repetindo oito semanas de pedidos num simulador de fila.</p>
+  <dl class="ls-kpis">
+    <div><dt>Variância/média das chegadas por hora (Poisson = 1)</dt><dd data-k="disp">—</dd></div>
+    <div><dt>Servidor-horas economizadas pela escala hora a hora</dt><dd data-k="hours">—</dd></div>
+    <div><dt>Pedidos atendidos em até 15 min com ela</dt><dd data-k="within">—</dd></div>
+    <div><dt>Horas da semana abaixo da meta</dt><dd data-k="below">—</dd></div>
+  </dl>
+  <p class="ls-note" id="dk-kpi-note">Carregando a análise…</p>
+  <p class="ls-note" id="dk-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="dk-prof-title">
+  <h2 id="dk-prof-title">Ritmo da semana e capacidade escalada</h2>
+  <figure class="ls-chart"><svg id="dk-profile" viewBox="0 0 760 300" role="img" aria-labelledby="dk-profile-cap"></svg>
+    <figcaption id="dk-profile-cap">Pedidos por hora, média das 8 semanas anteriores ao teste, e a capacidade da escala hora a hora (SIPP): o menor número de servidores com P(espera &gt; 15 min) ≤ 20 % pela fórmula de Erlang C com a taxa daquela hora.</figcaption></figure>
+  <p class="ls-note" id="dk-disp"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="dk-ver-title">
+  <h2 id="dk-ver-title">O simulador contra a solução exata</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Verificação do simulador"><table class="ls-table" id="dk-verify"><caption>Fila M/M/c, 20 réplicas de 40 mil pedidos cada; intervalo de 95 % entre réplicas. A última coluna é a lei de Little medida nos registros simulados</caption></table></div>
+</section>
+
+<section class="ls-section" aria-labelledby="dk-st-title">
+  <h2 id="dk-st-title">As duas escalas em oito semanas reais</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Escalas comparadas"><table class="ls-table" id="dk-staff"><caption>Mesmos pedidos e mesmos tempos de manuseio sorteados para as duas escalas</caption></table></div>
+  <p class="ls-note">A escala hora a hora usa cerca de metade das horas e cumpre a meta no agregado, mas falha em algumas horas. Duas causas conhecidas, que esta análise não separa: quando o ritmo muda depressa, a fila de uma hora entra na seguinte, coisa que a fórmula estacionária não vê; e as chegadas reais vêm mais concentradas que Poisson. A correção usual é somar uma folga nas horas de subida ou escalar por uma taxa defasada. A escala constante no pico erra pelo outro lado, com gente ociosa na maior parte da semana.</p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="dk-method-title">
+  <h2 id="dk-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Chegadas reais: horários de compra da Olist (CC BY-NC-SA 4.0). Supor que todos os pedidos da plataforma passam por um único centro é uma hipótese para ter um volume plausível; a Olist não opera assim.</li>
+    <li>Manuseio de 12 min por pedido (lognormal, CV² = 0,5) e meta de 80 % dos pedidos em até 15 min são hipóteses. Planejamento nas 8 semanas anteriores (8/1 a 4/3/2018), teste nas 8 seguintes: a escala não viu os pedidos em que é avaliada.</li>
+    <li>O simulador atende em ordem de chegada; numa troca de turno o servidor termina o pedido em curso. Ele reproduz o Erlang C dentro do intervalo de confiança e a lei de Little com erro abaixo de 0,1 %.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch olist
+python scripts/build_operations_data.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/operations/queues.py">Código em operations/queues.py</a> · <a href="https://github.com/xlDuarte/portfolio/blob/main/data/hf/olist.json">Manifesto dos dados</a> · <a href="/data/operations.json">Resultados em JSON</a></details>
+</section>
+<section class="ls-section" aria-labelledby="dk-old-title">
+  <h2 id="dk-old-title">Análise original com dados sintéticos</h2>
+  <p class="ls-note">Abaixo fica a primeira versão, com ocupação por hub sobre dados 100% sintéticos, mantida como teste do pipeline.</p>
+</section>
+</div>
