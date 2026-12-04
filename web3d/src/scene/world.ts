@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { CASES } from '../content/works';
+import { CASES, PER_WORLD } from '../content/works';
 import { ARC, CFG, PANEL_H } from './config';
 import {
   DOME_FS, DOME_VS, DUST_FS, DUST_VS, GROUND_VS, MOUNT_FS, MOUNT_VS, PANEL_FS, PANEL_VS, RIPPLE_FS, RIPPLE_VS,
@@ -10,12 +10,16 @@ export type Shared = {
   uTime: THREE.IUniform<number>; uReveal: THREE.IUniform<number>;
   uGlow: THREE.IUniform<THREE.Vector3>; uFog: THREE.IUniform<THREE.Vector3>; uBg: THREE.IUniform<THREE.Vector3>;
   uLightDir: THREE.IUniform<THREE.Vector3>;
+  uCore: THREE.IUniform<THREE.Vector3>; uAmb: THREE.IUniform<THREE.Vector3>; uTint: THREE.IUniform<THREE.Vector3>;
 };
 export type PanelUniforms = {
   map: THREE.IUniform<THREE.Texture>; uOpacity: THREE.IUniform<number>; uAspect: THREE.IUniform<number>;
   uHover: THREE.IUniform<number>; uDim: THREE.IUniform<number>;
 };
-export type Panel = THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> & { userData: { index: number; delay: number } };
+// `index` is the panel's slot (0 … 23) in either world; `tex` holds its screen in each world, loaded on demand.
+export type Panel = THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> & {
+  userData: { index: number; delay: number; tex: (THREE.Texture | null)[]; jitter: number };
+};
 
 export const panelUniforms = (m: Panel) => m.material.uniforms as unknown as PanelUniforms;
 
@@ -65,10 +69,9 @@ export function buildWorld(scene: THREE.Scene, renderer: THREE.WebGLRenderer, U:
         uniforms: { map: { value: grey }, uOpacity: { value: 0 }, uAspect: { value: CFG.aspect }, uHover: { value: 0 }, uDim: { value: 0 },
           uReveal: U.uReveal, uGlow: U.uGlow, uFog: U.uFog },
       });
-      texLoader.load(CASES[n].src, t => { t.anisotropy = maxAniso; mat.uniforms.map.value = t; });
       const m = new THREE.Mesh(panelGeo, mat) as Panel;
       m.rotation.y = -i / CFG.perRing * Math.PI * 2;
-      m.userData = { index: n, delay: 0.35 + r * 0.28 + Math.random() * 1.1 };   // when it surfaces, in seconds
+      m.userData = { index: n, delay: 0.35 + r * 0.28 + Math.random() * 1.1, tex: [null, null], jitter: Math.random() };   // when it surfaces, in seconds
       ring.add(m); panels.push(m);
     }
     scene.add(ring); rings.push(ring);
@@ -80,7 +83,7 @@ export function buildWorld(scene: THREE.Scene, renderer: THREE.WebGLRenderer, U:
   texLoader.load('assets/rock.jpg', t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = maxAniso; rockTex.value = t; });
   const stone = (vs: string, hole: THREE.Vector4, extra: Record<string, THREE.IUniform> = {}) => new THREE.ShaderMaterial({
     vertexShader: vs, fragmentShader: MOUNT_FS,
-    uniforms: { uRock: rockTex, uHole: { value: hole }, uLightDir: U.uLightDir, uGlow: U.uGlow, uFog: U.uFog, uBg: U.uBg, uReveal: U.uReveal, uTime: U.uTime, ...extra },
+    uniforms: { uRock: rockTex, uHole: { value: hole }, uLightDir: U.uLightDir, uGlow: U.uGlow, uFog: U.uFog, uBg: U.uBg, uReveal: U.uReveal, uTime: U.uTime, uCore: U.uCore, uAmb: U.uAmb, ...extra },
   });
   { // the plain around it: same stone, same light, a hole where the mountain's footprint sits
     const g = new THREE.PlaneGeometry(460, 460, 340, 340); g.rotateX(-Math.PI / 2);
@@ -98,7 +101,7 @@ export function buildWorld(scene: THREE.Scene, renderer: THREE.WebGLRenderer, U:
 
   const dome = new THREE.Mesh(new THREE.SphereGeometry(500, 32, 20), new THREE.ShaderMaterial({
     vertexShader: DOME_VS, fragmentShader: DOME_FS, side: THREE.BackSide, depthWrite: false,
-    uniforms: { uLightDir: U.uLightDir, uGlow: U.uGlow, uFog: U.uFog, uBg: U.uBg, uReveal: U.uReveal, uTime: U.uTime },
+    uniforms: { uLightDir: U.uLightDir, uGlow: U.uGlow, uFog: U.uFog, uBg: U.uBg, uReveal: U.uReveal, uTime: U.uTime, uCore: U.uCore },
   }));
   dome.renderOrder = -10; dome.frustumCulled = false; scene.add(dome);
 
@@ -121,9 +124,20 @@ export function buildWorld(scene: THREE.Scene, renderer: THREE.WebGLRenderer, U:
   dustGeo.setAttribute('aSeed', new THREE.BufferAttribute(dSeed, 1));
   const dust = new THREE.Points(dustGeo, new THREE.ShaderMaterial({
     vertexShader: DUST_VS, fragmentShader: DUST_FS, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    uniforms: { uTime: U.uTime, uGlow: U.uGlow, uReveal: U.uReveal, uPx: { value: 1 } },
+    uniforms: { uTime: U.uTime, uGlow: U.uGlow, uTint: U.uTint, uReveal: U.uReveal, uPx: { value: 1 } },
   }));
   dust.frustumCulled = false; dust.renderOrder = 20; scene.add(dust);
 
-  return { rings, panels, dome, ripple, dust, grey, maxAniso };
+  // each world's screens load on demand: the automotive set at once, the industrial set when the flip comes near
+  const loaded = [false, false];
+  function loadWorld(w: number) {
+    if (loaded[w]) return; loaded[w] = true;
+    for (const m of panels) {
+      const c = CASES[w * PER_WORLD + m.userData.index];
+      texLoader.load(c.src, t => { t.anisotropy = maxAniso; m.userData.tex[w] = t; });
+    }
+  }
+  loadWorld(0);
+
+  return { rings, panels, dome, ripple, dust, grey, maxAniso, loadWorld };
 }

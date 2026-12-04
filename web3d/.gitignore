@@ -1,3 +1,7 @@
 node_modules
 dist
 .inspector
+
+# tsc -b emits JavaScript next to the sources; Vite would resolve it before the .ts
+src/**/*.js
+*.tsbuildinfo

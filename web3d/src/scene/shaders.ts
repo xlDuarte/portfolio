@@ -22,7 +22,7 @@ vec3 sky(vec3 dir){
   float band = exp(-abs(dir.y - 0.03) * 6.0) * (0.35 + 0.65 * c);
   vec3 col = uFog * (1.0 + 2.2 * band * n);
   col += uGlow * (halo * (0.45 + 0.9 * n) + band * 0.14 * n2);
-  col += vec3(0.74, 0.84, 1.0) * core * (0.45 + 0.8 * n2);
+  col += uCore * core * (0.45 + 0.8 * n2);
   return col;
 }`;
 
@@ -79,6 +79,7 @@ void main(){ vW = position; vN = normal; gl_Position = projectionMatrix * viewMa
 export const MOUNT_FS = /*glsl:mount_fs*/`
 uniform sampler2D uRock; uniform vec4 uHole;
 uniform vec3 uLightDir; uniform vec3 uGlow; uniform vec3 uFog; uniform vec3 uBg; uniform float uReveal; uniform float uTime;
+uniform vec3 uCore; uniform vec3 uAmb;
 varying vec3 vW; varying vec3 vN;
 ${NOISE}
 ${SKY}
@@ -118,7 +119,7 @@ void main(){
   float spec = pow(max(dot(n, H), 0.0), 28.0);
   float sheen = pow(1.0 - max(dot(n, V), 0.0), 4.0) * max(dot(-V, L), 0.0);
   vec3 albedo = mix(vec3(0.045, 0.05, 0.07), vec3(0.20, 0.205, 0.23), smoothstep(0.12, 0.85, h));
-  vec3 col = albedo * (vec3(0.14, 0.18, 0.32) + diff * uGlow * 7.5) + uGlow * (spec * 0.3 + sheen * 0.4);
+  vec3 col = albedo * (uAmb + diff * uGlow * 7.5) + uGlow * (spec * 0.3 + sheen * 0.4);
   col += albedo * (uGlow * 3.6 + 0.4) * exp(-d * 0.10);            // light spilling from the screens
   col += albedo * 0.5 * max(n.y, 0.0);                             // soft top light so the stone reads
   col *= mix(0.55, 1.0, smoothstep(-4.4, -1.5, vW.y));             // lower ground sits deeper in shadow
@@ -164,6 +165,7 @@ void main(){
 }`;
 export const DOME_FS = /*glsl:dome_fs*/`
 uniform vec3 uLightDir; uniform vec3 uGlow; uniform vec3 uFog; uniform vec3 uBg; uniform float uReveal; uniform float uTime;
+uniform vec3 uCore;
 varying vec3 vDir;
 ${NOISE}
 ${SKY}
@@ -185,10 +187,10 @@ void main(){
   gl_Position = projectionMatrix * mv;
 }`;
 export const DUST_FS = /*glsl:dust_fs*/`
-uniform vec3 uGlow; uniform float uReveal;
+uniform vec3 uGlow; uniform vec3 uTint; uniform float uReveal;
 varying float vA;
 void main(){
   float r = length(gl_PointCoord - 0.5);
   float a = 1.0 - smoothstep(0.0, 0.5, r);
-  gl_FragColor = vec4((uGlow + vec3(0.25, 0.3, 0.35)) * a * a * vA * uReveal * 0.5, 1.0);
+  gl_FragColor = vec4((uGlow + uTint) * a * a * vA * uReveal * 0.5, 1.0);
 }`;

@@ -91,6 +91,12 @@ export function buildDesigner(scene: THREE.Scene, texLoader: THREE.TextureLoader
   const kickL = new THREE.DirectionalLight(0x2e4de8, 0); kickL.position.set(-7, 2.5, -6); kickL.target = figure; scene.add(kickL);
   const kickR = new THREE.DirectionalLight(0x3b5cff, 0); kickR.position.set(7, 3.5, -5);  kickR.target = figure; scene.add(kickR);
   const rimU = { value: new THREE.Vector3() };
+  // each light's colour in the automotive (blue) and industrial (red) world; update() blends them
+  const tones: [THREE.Color, THREE.Color, THREE.Color][] = ([
+    [rim, 0x6f8dff, 0xff7a6a], [key, 0xdfe6ff, 0xffe6df], [top, 0xc9d4ff, 0xffd6c9], [kickL, 0x2e4de8, 0xe8402e], [kickR, 0x3b5cff, 0xff5a3b],
+  ] as [THREE.DirectionalLight, number, number][]).map(([l, a, b]) => [l.color, new THREE.Color(a), new THREE.Color(b)]);
+  const sky = [new THREE.Color(0x8fa3ff), new THREE.Color(0xffa08f)], ground = [new THREE.Color(0x10131c), new THREE.Color(0x1c1110)];
+  const RIM = [new THREE.Vector3(0.05, 0.13, 1.0), new THREE.Vector3(1.0, 0.18, 0.08)];
 
   loadModel(CFG.model).then(({ gltf, idle: clip }) => {
     const model = gltf.scene;
@@ -151,13 +157,15 @@ export function buildDesigner(scene: THREE.Scene, texLoader: THREE.TextureLoader
     });
   }).catch(err => console.warn('designer model failed to load', err));
 
-  // per frame: fade him in with the reveal and light him
-  function update(reveal: number) {
+  // per frame: fade him in with the reveal and light him; `mix` runs 0 (blue world) → 1 (red world)
+  function update(reveal: number, mix = 0) {
+    for (const [c, a, b] of tones) c.copy(a).lerp(b, mix);
+    amb.color.copy(sky[0]).lerp(sky[1], mix); amb.groundColor.copy(ground[0]).lerp(ground[1], mix);
     figure.visible = reveal > 0.01;
     const fa = sstep(0.05, 0.6, reveal);
     for (const m of figureMats) { m.opacity = fa; m.transparent = fa < 0.999; }
     rim.intensity = 2.6 * reveal; key.intensity = 1.5 * reveal; top.intensity = 0.8 * reveal; amb.intensity = 1.25 * reveal;
-    kickL.intensity = 2.0 * reveal; kickR.intensity = 1.6 * reveal; rimU.value.set(0.05, 0.13, 1.0).multiplyScalar(0.42 * reveal);
+    kickL.intensity = 2.0 * reveal; kickR.intensity = 1.6 * reveal; rimU.value.copy(RIM[0]).lerp(RIM[1], mix).multiplyScalar(0.42 * reveal);
   }
   return { update };
 }
