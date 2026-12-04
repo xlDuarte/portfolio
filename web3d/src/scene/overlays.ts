@@ -1,11 +1,13 @@
 import { CASES, PER_WORLD, WORLDS } from '../content/works';
+import { buildDotMatrix } from './dotmatrix';
 
 // "All projects" (the flat grid, one section per world) and the case view: the title rises word by word, the description
-// line by line. ← → step through the projects of the case's own world.
+// line by line, and the image comes up as a matrix of dots. ← → step through the projects of the case's own world.
+// onCaseClose lets the scene fly the camera back out of the screen it entered.
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-export function buildOverlays() {
+export function buildOverlays(onCaseClose: () => void = () => {}) {
   const gridEl = $('grid'), caseEl = $('case'), cards = $('cards');
   $('count').textContent = String(CASES.length);
   const sections = WORLDS.map((w, wi) => {
@@ -29,6 +31,7 @@ export function buildOverlays() {
     gridEl.scrollTop = world === 0 ? 0 : sections[world].offsetTop - 70;   // open on the world you are in
   }
   const caseTitle = $('caseTitle'), caseTag = $('caseTag'), caseDesc = $('caseDesc'), caseImg = $<HTMLImageElement>('caseImg'); const caseLink = $<HTMLAnchorElement>('caseLink');
+  const dots = buildDotMatrix(caseEl.querySelector<HTMLElement>('.shot')!);
   // Split each paragraph into the lines the browser actually wraps it into, so the lines can rise one by one.
   function layoutLines() {
     const c = CASES[current]; let k = 0;
@@ -45,10 +48,12 @@ export function buildOverlays() {
       p.innerHTML = lines.map(l => `<span class="ln"><span style="--d:${(0.5 + k++ * 0.055).toFixed(3)}s">${esc(l.join(' '))}</span></span>`).join('');
     }
   }
-  function openCase(i: number) {
+  // via3d: the camera flew into the screen, so the shot settles from slightly larger instead of rising from below
+  function openCase(i: number, via3d = false) {
     current = (i + CASES.length) % CASES.length; const c = CASES[current];
     caseEl.dataset.world = String(c.world);
     caseEl.classList.remove('play');
+    caseEl.classList.toggle('fly', via3d);
     caseImg.src = c.src; caseImg.alt = c.title;
     $('caseNum').textContent = `${WORLDS[c.world].name} · ${c.n} / ${PER_WORLD}`;
     const words = c.title.split(' ');
@@ -60,15 +65,20 @@ export function buildOverlays() {
     layoutLines();
     void caseEl.offsetWidth;
     requestAnimationFrame(() => requestAnimationFrame(() => caseEl.classList.add('play')));
+    void dots.play(c.src);
   }
   let relayout = 0;
   addEventListener('resize', () => { if (!caseEl.classList.contains('on')) return; clearTimeout(relayout); relayout = setTimeout(layoutLines, 120); });
   document.fonts?.ready.then(() => { if (caseEl.classList.contains('on')) layoutLines(); });
-  function closeTop() { (caseEl.classList.contains('on') ? caseEl : gridEl).classList.remove('on'); sync(); }
+  function closeTop() {
+    const wasCase = caseEl.classList.contains('on');
+    (wasCase ? caseEl : gridEl).classList.remove('on'); sync();
+    if (wasCase) onCaseClose();
+  }
   $('gridBtn').addEventListener('click', openGrid);
   document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeTop));
   // stepping wraps around inside the case's own world
-  const step = (d: number) => { const c = CASES[current]; openCase(c.world * PER_WORLD + (c.local + d + PER_WORLD) % PER_WORLD); };
+  const step = (d: number) => { const c = CASES[current]; openCase(c.world * PER_WORLD + (c.local + d + PER_WORLD) % PER_WORLD, caseEl.classList.contains('fly')); };
   $('prev').addEventListener('click', () => step(-1));
   $('next').addEventListener('click', () => step(1));
   addEventListener('keydown', e => {
