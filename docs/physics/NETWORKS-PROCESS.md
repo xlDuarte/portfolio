@@ -1,6 +1,6 @@
 # Rede de suprimento, kits e vida de ferramenta com dados reais
 
-Fase 7b do [plano científico](../PLANO-CIENTIFICO.md). Projetos #010, #060, #066 e #096. A fase 7c (#016, #020, #059: PERT de setup, riscos competitivos e rotas multicritério) fica para um PR próprio.
+Fase 7b do [plano científico](../PLANO-CIENTIFICO.md). Projetos #010, #060, #066 e #096. A fase 7c (#016, #020, #059) está em [ROUTES-PROCESS.md](ROUTES-PROCESS.md).
 
 | Projeto | Dados | Página |
 |---|---|---|

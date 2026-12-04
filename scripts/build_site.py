@@ -1057,6 +1057,21 @@ REAL_SECTIONS = {
                  "ensaios reais de fresamento (NASA/UC Berkeley); a carga semanal e o prazo de reposição são hipóteses. "
                  "A previsão original, mais abaixo, usa DADOS 100% SINTÉTICOS.",
          "fact": "Desgaste real (NASA) + plano hipotético + pipeline sintético"},
+    16: {"fragment": ROOT / "scripts" / "fragments" / "016-pitstops.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> A análise principal usa todas as paradas de box "
+                 "cronometradas da Fórmula 1 desde 1994 (F1DB, CC BY 4.0). Os tempos das tarefas da rede PERT são "
+                 "hipotéticos. A EDA original, mais abaixo, usa DADOS 100% SINTÉTICOS.",
+         "fact": "Paradas reais (F1DB) + PERT hipotético + EDA sintética"},
+    20: {"fragment": ROOT / "scripts" / "fragments" / "020-delays.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> As causas de atraso vêm dos 5,8 milhões de voos "
+                 "domésticos dos EUA em 2015, com causa e matrícula da aeronave (BTS, domínio público). A EDA original, "
+                 "mais abaixo, usa DADOS 100% SINTÉTICOS.",
+         "fact": "Voos reais (BTS 2015) + EDA sintética"},
+    59: {"fragment": ROOT / "scripts" / "fragments" / "059-routes.html",
+         "note": "<strong>Dados reais, conexão hipotética.</strong> Tempos e pontualidade de cada trecho vêm dos voos "
+                 "domésticos dos EUA em 2015 (BTS); o tempo de conexão planejado é hipótese. Tarifas não estão nos dados. "
+                 "O recomendador original, mais abaixo, usa DADOS 100% SINTÉTICOS.",
+         "fact": "Voos reais (BTS 2015) + conexão hipotética + pipeline sintético"},
     96: {"fragment": ROOT / "scripts" / "fragments" / "096-setup.html",
          "note": "<strong>Dados reais e sintéticos, separados.</strong> A recomendação de parâmetros sai de um fatorial 2³ "
                  "real de fresamento (NASA/UC Berkeley). O motor original, mais abaixo, usa DADOS 100% SINTÉTICOS.",

@@ -26,6 +26,9 @@ const pages = [
   ['kt', () => import('./operations7b.js').then(m => ({ init: m.initKit }))],
   ['tl', () => import('./operations7b.js').then(m => ({ init: m.initTools }))],
   ['su', () => import('./operations7b.js').then(m => ({ init: m.initSetup }))],
+  ['ps', () => import('./operations7c.js').then(m => ({ init: m.initPitstops }))],
+  ['fd', () => import('./operations7c.js').then(m => ({ init: m.initDelays }))],
+  ['rt', () => import('./operations7c.js').then(m => ({ init: m.initRoutes }))],
 ];
 for (const [id, load] of pages) {
   const root = document.getElementById(id);

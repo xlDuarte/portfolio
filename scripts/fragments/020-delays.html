@@ -1,0 +1,51 @@
+<div class="ls" id="fd" data-state="loading">
+<section class="ls-section" aria-labelledby="fd-title">
+  <h2 id="fd-title">Causa-raiz dos atrasos aéreos: 5,8 milhões de voos seguidos aeronave por aeronave</h2>
+  <p class="ls-lede">O órgão de estatística de transportes dos EUA (BTS) divide os minutos de atraso de cada voo em cinco causas. A maior delas, "aeronave atrasada", não é causa: é o atraso que o avião trouxe do voo anterior. Seguindo cada aeronave pela matrícula, voo a voo, esse atraso herdado volta até a falha que o criou. E, olhando o dia de cada aeronave como um tempo até o primeiro problema, as causas competem entre si: é um modelo de riscos competitivos.</p>
+  <dl class="ls-kpis">
+    <div><dt>Minutos de atraso registrados como "aeronave atrasada"</dt><dd data-k="late">—</dd></div>
+    <div><dt>Companhia aérea: registrado → causa-raiz</dt><dd data-k="carrier">—</dd></div>
+    <div><dt>Sistema aéreo (NAS): registrado → causa-raiz</dt><dd data-k="nas">—</dd></div>
+    <div><dt>Aeronaves com problema próprio nas primeiras 12 h do dia</dt><dd data-k="cif">—</dd></div>
+  </dl>
+  <p class="ls-note" id="fd-kpi-note">Carregando a análise…</p>
+  <p class="ls-note" id="fd-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="fd-root-title">
+  <h2 id="fd-root-title">Do registro à causa-raiz</h2>
+  <figure class="ls-chart"><svg id="fd-shares" viewBox="0 0 760 360" role="img" aria-labelledby="fd-shares-cap"></svg>
+    <figcaption id="fd-shares-cap">Fração dos minutos de atraso por causa, antes e depois de redistribuir o atraso herdado pelas causas-raiz do voo anterior da mesma aeronave.</figcaption></figure>
+  <p class="ls-note" id="fd-check-note"></p>
+  <p class="ls-note">Os minutos herdados de um voo são divididos nas proporções das causas-raiz do voo anterior, que já foram resolvidas da mesma forma; uma passada pela sequência de cada aeronave resolve a cadeia inteira. Quando o voo anterior pousou com menos de 15 min de atraso, a BTS não lhe atribui causas, e o atraso herdado fica como "sem origem registrada".</p>
+  <figure class="ls-chart"><svg id="fd-hour" viewBox="0 0 760 240" role="img" aria-labelledby="fd-hour-cap"></svg>
+    <figcaption id="fd-hour-cap">A propagação se acumula ao longo do dia: de manhã cedo quase todo atraso é próprio; à noite, metade veio de voos anteriores.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Causas-raiz por companhia"><table class="ls-table" id="fd-airlines"><caption>Causas-raiz por companhia aérea; minutos atribuídos por voo = minutos de atraso com causa registrada ÷ todos os voos da companhia</caption></table></div>
+</section>
+
+<section class="ls-section" aria-labelledby="fd-cr-title">
+  <h2 id="fd-cr-title">Causas que competem pelo dia da aeronave</h2>
+  <figure class="ls-chart"><svg id="fd-cif" viewBox="0 0 760 300" role="img" aria-labelledby="fd-cif-cap"></svg>
+    <figcaption id="fd-cif-cap">Incidência acumulada do primeiro problema próprio do dia (cancelamento, desvio ou atraso de 15 min ou mais com minutos de causa própria), pela causa dominante. Faixas: intervalo de 95 % por reamostragem de dias.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Riscos competitivos por companhia"><table class="ls-table" id="fd-cif-air"><caption>Incidência acumulada em 12 h, as dez companhias com mais dias de aeronave</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Riscos competitivos por estação"><table class="ls-table" id="fd-cif-season"><caption>Incidência acumulada em 12 h por estação</caption></table></div>
+  <p class="ls-note">Com riscos competitivos, a pergunta certa não é "qual a taxa de problemas de clima", e sim "qual a chance de o primeiro problema do dia ser de clima", porque um dia que já teve um problema de manutenção sai da conta dos demais. O estimador de Aalen–Johansen faz essa conta; trocar cada causa por uma curva de Kaplan–Meier separada superestimaria todas.</p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="fd-method-title">
+  <h2 id="fd-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: Airline On-Time Performance de 2015 da BTS (domínio público), lido de uma cópia em Parquet no Hugging Face com SHA-256 fixado, igual ao de uma segunda cópia. Contagens iguais às do conjunto publicado no Kaggle como usdot/flight-delays: 5.819.079 voos, 89.884 cancelados, 15.187 desviados.</li>
+    <li>Outubro fica fora porque o arquivo traz os aeroportos desse mês como códigos numéricos, o que quebra o encadeamento. Horários programados são locais; para ordenar os voos de uma aeronave, cada um é levado a UTC pelo fuso do estado do aeroporto (aproximação: o horário de verão desloca todos os fusos juntos, exceto Arizona e Havaí).</li>
+    <li>São voos de passageiros, não de carga. A lógica de causa-raiz vale para qualquer operação em que um recurso (aeronave, caminhão, molde) carrega atraso de uma tarefa para a seguinte.</li>
+    <li>As causas da BTS são declaradas pelas companhias com regras próprias; "NAS" junta tráfego aéreo, clima não extremo e aeroporto. A redistribuição supõe que o atraso herdado segue as proporções das causas do voo anterior.</li>
+    <li>Riscos competitivos: um dia de aeronave por matrícula e data; tempo desde a primeira partida programada; censura na última partida do dia; tempos acima de 18 h censurados.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch flights2015
+python scripts/build_operations_7c.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/operations/flights.py">Código em operations/flights.py</a> · <a href="https://github.com/xlDuarte/portfolio/blob/main/data/hf/flights2015.json">Manifesto dos dados</a> · <a href="/data/operations-7c.json">Resultados em JSON</a></details>
+</section>
+<section class="ls-section" aria-labelledby="fd-old-title">
+  <h2 id="fd-old-title">EDA original com dados sintéticos</h2>
+  <p class="ls-note">Abaixo fica a primeira versão, uma decomposição de atrasos de frete com DADOS 100% SINTÉTICOS, mantida como teste do pipeline.</p>
+</section>
+</div>

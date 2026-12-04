@@ -49,6 +49,13 @@ Na fase 7a, o ambiente do Claude alcançou o Hub diretamente: a fixação e o do
 
 As cadeias de Willems e o ensaio de fresamento não têm segunda fonte original alcançável deste ambiente; as conferências são de integridade e de contagem ([método](physics/NETWORKS-PROCESS.md)).
 
+## Fase 7c, setup, atrasos e rotas
+
+| Manifesto | Origem | Projetos | Licença | Situação |
+|---|---|---|---|---|
+| `flights2015` | [hsanchezp/us-dot-flight-delays-2015](https://huggingface.co/datasets/hsanchezp/us-dot-flight-delays-2015) (voos, companhias, aeroportos, códigos de cancelamento) | #020, #059 | Domínio público (BTS, governo dos EUA) | Não versionado pelo tamanho (144 MB); mesmo SHA-256 em `binayak777/us-dot-flight-delays-2015`, cópia com o mesmo cartão |
+| `data/f1db/manifest.json` | GitHub `f1db/f1db` @ `39e0fde` (paradas de box) | #016 | CC BY 4.0 | Versionado (198 kB), gerado por `scripts/build_f1db_pitstops.py` |
+
 **Avaliados e não adotados**
 
 | Repositório | Motivo |
