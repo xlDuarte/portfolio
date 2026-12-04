@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/advanced/">Sistemas ponta a ponta</a></li><li aria-current="page">#094</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,21 +26,66 @@
   <p class="kicker">Industrial · Sistemas ponta a ponta · Projeto #094</p>
   <h1>Sistema Integrado de Previsão de Demanda e Estoque Crítico</h1>
   <p class="lede">Solução ponta a ponta conectando previsão estatística à geração de requisições SAP.</p>
-  <div class="note"><strong>Transparência:</strong> apenas dados sintéticos. Kafka requer broker ativo e CI separado; DAX não executado. Não existe integração SAP, controle industrial, acesso a pessoas reais, segurança de produção ou impacto econômico comprovado.</div>
+  <div class="note"><strong>Demanda real, custos hipotéticos.</strong> As políticas de estoque são testadas na demanda real de 2.404 peças automotivas, com custos de manter, faltar e pedir declarados como hipótese. O sistema original, mais abaixo, usa DADOS 100% SINTÉTICOS.</div>
 </section>
+<div class="wrap"><div class="ls" id="sq" data-state="loading">
+<section class="ls-section" aria-labelledby="sq-title">
+  <h2 id="sq-title">Política (s, S) ótima, conferida de três formas e testada em demanda real</h2>
+  <p class="ls-lede">Toda vez que a posição de estoque cai a s ou menos, pede-se até S. Scarf provou em 1960 que, com custo fixo por pedido, essa é a política ótima. A pergunta é quanto ela vale na prática contra as regras que se usam no dia a dia. Os custos são hipotéticos; a demanda é a de 2.404 peças automotivas reais.</p>
+  <dl class="ls-kpis">
+    <div><dt>Economia sobre ponto de pedido + lote econômico</dt><dd data-k="book">—</dd></div>
+    <div><dt>Economia sobre estoque-base</dt><dd data-k="base">—</dd></div>
+    <div><dt>Custo real acima do previsto pelo modelo</dt><dd data-k="gap">—</dd></div>
+    <div><dt>Renovação = programação dinâmica</dt><dd data-k="check">—</dd></div>
+  </dl>
+  <p class="ls-note" id="sq-kpi-note">Carregando a análise…</p>
+  <p class="ls-note" id="sq-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="sq-ver-title">
+  <h2 id="sq-ver-title">O ótimo, três vezes</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Verificação da política ótima"><table class="ls-table" id="sq-verify"><caption>Demanda binomial negativa com média 1,5 e variância 4 por período; mesmos custos da análise</caption></table></div>
+  <figure class="ls-chart"><svg id="sq-heat" viewBox="0 0 760 300" role="img" aria-labelledby="sq-heat-cap"></svg>
+    <figcaption id="sq-heat-cap">Custo exato de cada par (s, S) pela fórmula de renovação. O fundo é largo e raso: errar S em duas unidades custa de 2 % a 3 %; baixar s em duas unidades custa 8 %, e em três, 18 %, porque cada falta vale nove meses de estoque parado.</figcaption></figure>
+  <p class="ls-note">A busca exaustiva usa o custo médio exato de cada (s, S) (Veinott e Wagner, 1965; Zheng e Federgruen, 1991). A iteração de valor resolve o problema sem supor a forma da política e chega à mesma regra e ao mesmo custo, o que confirma Scarf neste caso. A simulação confere as duas contas com dados sorteados.</p>
+</section>
+
+<section class="ls-section" aria-labelledby="sq-real-title">
+  <h2 id="sq-real-title">Nos 12 meses de demanda real</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Políticas na demanda real"><table class="ls-table" id="sq-policies"><caption>Custo médio por peça e mês com K = 10. Cada política foi calculada só com os 39 meses de treino; o custo realizado vem da simulação na demanda real do teste, começando com estoque em S</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Sensibilidade ao custo do pedido"><table class="ls-table" id="sq-k"><caption>Custo realizado por peça e mês para três custos de pedido</caption></table></div>
+  <p class="ls-note">Com pedido barato (K = 2), o estoque-base, que pede todo mês, fica a poucos por cento do ótimo, como a teoria prevê. Quando o pedido encarece, ele desperdiça; a regra de livro erra pelo outro lado, com estoque demais. O custo realizado passa do previsto porque a demanda do teste não é a do treino: o modelo supõe estacionariedade que os dados não têm.</p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="sq-method-title">
+  <h2 id="sq-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Demanda mensal de cada peça modelada como binomial negativa pelos momentos do treino (Poisson quando a variância não passa da média); a versão empírica usa a distribuição observada no treino.</li>
+    <li>Revisão mensal, prazo de 1 mês, faltas viram pedido em atraso. Custos h = 1, b = 9 e K = 2, 10 ou 50 por unidade e mês são hipóteses de ordem de grandeza, não custos de uma empresa.</li>
+    <li>Regra de livro: lote econômico √(2Kλ/h) e ponto de pedido normal com o mesmo quantil b/(b+h) = 90 %. Estoque-base: pede até o quantil de 90 % todo mês.</li>
+    <li>Doze meses por peça são pouco para julgar uma peça isolada; a comparação vale no agregado, com intervalo de bootstrap pareado sobre as peças.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/build_operations_data.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/operations/inventory.py">Código em operations/inventory.py</a> · <a href="https://github.com/xlDuarte/portfolio/blob/main/data/carparts/manifest.json">Manifesto dos dados</a> · <a href="/data/operations.json">Resultados em JSON</a></details>
+</section>
+<section class="ls-section" aria-labelledby="sq-old-title">
+  <h2 id="sq-old-title">Sistema original com dados sintéticos</h2>
+  <p class="ls-note">Abaixo fica a primeira versão, com previsão e ponto de reposição sobre dados 100% sintéticos, mantida como teste do pipeline.</p>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><h2>Executar o pipeline</h2><pre tabindex="0">python -m pip install -r requirements/advanced.txt
 python projetos/10-advanced/094-integrated-s-op-ics-demand-system/main.py --save
 uvicorn advanced_batch.api:app --host 127.0.0.1 --port 8000</pre><footer>Validação apenas para métricas sobre fixtures geradas localmente. É necessária homologação externa antes de aplicações empresariais.</footer></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #094</li><li>Sistemas ponta a ponta</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #094</li><li>Sistemas ponta a ponta</li><li>Exercício técnico</li><li>Demanda real de peças + custos hipotéticos + pipeline sintético</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/10-advanced/094-integrated-s-op-ics-demand-system">Pasta do projeto no GitHub</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/projetos/10-advanced/094-integrated-s-op-ics-demand-system/main.py">Código Python</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/projetos/10-advanced/094-integrated-s-op-ics-demand-system/README.md">Documentação</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><a href="/cases/advanced/093/"><span class="small muted">Anterior</span>#093 Plataforma IA de Mapeamento de Competências Técnicas</a><a class="next" href="/cases/advanced/095/"><span class="small muted">Próximo</span>#095 Plataforma de Retenção e Saúde de Contratos B2B</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>

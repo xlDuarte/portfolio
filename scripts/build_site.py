@@ -1018,6 +1018,30 @@ REAL_SECTIONS = {
          "note": "<strong>Dados reais e sintéticos, separados.</strong> A previsão principal usa a carga horária real do ONS e a "
                  "temperatura real do INMET. A previsão original, mais abaixo, usa série e alvos 100% sintéticos.",
          "fact": "Dados reais (ONS + INMET) + pipeline sintético"},
+    2: {"fragment": ROOT / "scripts" / "fragments" / "002-intermittent.html",
+        "note": "<strong>Dados reais e sintéticos, separados.</strong> A análise principal usa as vendas mensais reais de 2.674 "
+                "peças automotivas (Hyndman et al., 2008). A curva ABC original, mais abaixo, usa DADOS 100% SINTÉTICOS e "
+                "serve de teste do pipeline.",
+        "fact": "Demanda real de peças + pipeline sintético"},
+    94: {"fragment": ROOT / "scripts" / "fragments" / "094-sS.html",
+         "note": "<strong>Demanda real, custos hipotéticos.</strong> As políticas de estoque são testadas na demanda real de "
+                 "2.404 peças automotivas, com custos de manter, faltar e pedir declarados como hipótese. O sistema original, "
+                 "mais abaixo, usa DADOS 100% SINTÉTICOS.",
+         "fact": "Demanda real de peças + custos hipotéticos + pipeline sintético"},
+    19: {"fragment": ROOT / "scripts" / "fragments" / "019-leadtime.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> Os prazos de entrega são reais: pedidos de e-commerce "
+                 "brasileiro da Olist (CC BY-NC-SA 4.0), com destaque para peças automotivas. A análise original, mais abaixo, "
+                 "usa DADOS 100% SINTÉTICOS.",
+         "fact": "Prazos reais (Olist) + pipeline sintético"},
+    13: {"fragment": ROOT / "scripts" / "fragments" / "013-docks.html",
+         "note": "<strong>Chegadas reais, centro hipotético.</strong> Os horários de chegada são pedidos reais da Olist; o centro "
+                 "de distribuição e o tempo de manuseio são hipóteses declaradas. A análise original, mais abaixo, usa DADOS "
+                 "100% SINTÉTICOS.",
+         "fact": "Chegadas reais (Olist) + centro hipotético + pipeline sintético"},
+    67: {"fragment": ROOT / "scripts" / "fragments" / "067-occupancy.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> A previsão usa os pedidos diários reais da Olist; o hub "
+                 "e o tempo de serviço são hipotéticos. A previsão original, mais abaixo, usa série e alvos 100% sintéticos.",
+         "fact": "Pedidos reais (Olist) + hub hipotético + pipeline sintético"},
 }
 SCIENCE_SCRIPT = '<script type="module" src="/assets/js/science.js"></script>'
 LAPSIM_CSS = '<link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css">'

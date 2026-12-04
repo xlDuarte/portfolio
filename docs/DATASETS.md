@@ -32,6 +32,14 @@ Datasets públicos não precisam de token. Para datasets com acesso restrito, ca
 
 O cartão do `tanganke/gtsrb` declara 26.640 imagens de treino, menos que as 39.209 do treino oficial do GTSRB; a divisão precisa ser conferida antes de comparar com resultados publicados.
 
+## Fase 7a, estoque e filas
+
+| Manifesto | Repositório no Hub | Projetos | Licença | Situação |
+|---|---|---|---|---|
+| `olist` | [bulutttt/olist-raw-data](https://huggingface.co/datasets/bulutttt/olist-raw-data) (pedidos, clientes, vendedores, itens, produtos) | #019, #013, #067 | CC BY-NC-SA 4.0 (original: Olist no Kaggle) | Não versionar; o site publica só agregados. Mesmo SHA-256 dos cinco arquivos em `aviahYadler/Olist_Ecommerce_Dataset`, outra cópia do original |
+
+Na fase 7a, o ambiente do Claude alcançou o Hub diretamente: a fixação e o download rodaram ali, e o workflow continua valendo para o CI. As vendas de peças da mesma fase (`carparts`, pacote R expsmooth) não vêm do Hub: ficam versionadas em `data/carparts/`, com manifesto próprio ([método](physics/OPERATIONS.md)).
+
 **Avaliados e não adotados**
 
 | Repositório | Motivo |

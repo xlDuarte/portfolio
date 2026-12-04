@@ -1,0 +1,27 @@
+{
+  "source": "Hyndman, Koehler, Ord e Snyder (2008), Forecasting with exponential smoothing: the state space approach, Springer, doi:10.1007/978-3-540-71918-2; pacote R expsmooth, objeto carparts",
+  "description": "Vendas mensais de 2.674 peças automotivas, jan/1998 a mar/2002 (51 meses). Algumas séries têm meses faltantes.",
+  "canonical_url": "https://CRAN.R-project.org/package=expsmooth",
+  "mirror": "https://github.com/robjhyndman/expsmooth",
+  "mirror_commit": "e7f8f6e8252aeece315c55f3fec78db03f64038f",
+  "cross_check": "data/carparts.rda tem o mesmo blob git 111eac2462186f6794bf100b5308ec09fd33b617 (48.423 bytes) no repositório do autor e no espelho do CRAN cran/expsmooth (commit 8447a9d83308b20be5e489a2c6184cc9c2f02fa7). O espelho do CRAN é gerado a partir do pacote publicado pelo autor: a conferência é de integridade.",
+  "license": "GPL-3.0 (licença do pacote expsmooth; o arquivo de dados é redistribuído sob a mesma licença, sem alteração)",
+  "files": {
+    "carparts.rda": {
+      "sha256": "81f1d1f1785278e376651ff447b6b0e0a2cf763373f01d61fe04fad0b7f20b0c",
+      "bytes": 48423,
+      "origin": "data/carparts.rda do pacote, sem alteração"
+    },
+    "carparts.csv.gz": {
+      "sha256_uncompressed": "66e5452f8f8c6025090f264c6aca72fcb739c1bab0f3a77faebf8493042a04ab",
+      "origin": "derivado de carparts.rda por pyreadr: linhas = meses, colunas = peças, vazio = faltante",
+      "rows": 51,
+      "series": 2674
+    }
+  },
+  "expected": {
+    "months": 51,
+    "series": 2674,
+    "missing_cells": 6122
+  }
+}

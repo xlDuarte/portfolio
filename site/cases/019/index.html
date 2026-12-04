@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/eda/">Análise exploratória</a></li><li aria-current="page">#019</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,19 +26,72 @@
   <p class="kicker">Industrial · Análise exploratória · Projeto #019</p>
   <h1>Tempos de Despacho e Logística Inbound/Outbound</h1>
   <p class="lede">Identificação de outliers em rotas de entrega, janelas de coleta e impacto climático no frete.</p>
-  <div class="note"><strong>Dados integralmente sintéticos.</strong> O estudo utiliza código executado de verdade; não representa desempenho industrial observado, dados externos nem impactos causais comprovados. A visualização Plotly depende de conexão com a CDN do Plotly.</div>
+  <div class="note"><strong>Dados reais e sintéticos, separados.</strong> Os prazos de entrega são reais: pedidos de e-commerce brasileiro da Olist (CC BY-NC-SA 4.0), com destaque para peças automotivas. A análise original, mais abaixo, usa DADOS 100% SINTÉTICOS.</div>
 </section>
+<div class="wrap"><div class="ls" id="lt" data-state="loading">
+<section class="ls-section" aria-labelledby="lt-title">
+  <h2 id="lt-title">Lead time real de entrega de peças no Brasil</h2>
+  <p class="ls-lede">Prometer um prazo de entrega é escolher um quantil da distribuição do lead time. Com quase 100 mil pedidos reais de e-commerce brasileiro, quase 4 mil deles com peças automotivas, a análise compara distribuições candidatas, mede quanto um SLA fixado num ano vale no ano seguinte e mostra o que os pedidos que nunca chegaram fazem com a cauda.</p>
+  <dl class="ls-kpis">
+    <div><dt>Quantil de 95 % das peças automotivas</dt><dd data-k="q95">—</dd></div>
+    <div><dt>Peças entregues até a data prometida</dt><dd data-k="ontime">—</dd></div>
+    <div><dt>Cobertura em 2018 do SLA de 95 % fixado em 2017</dt><dd data-k="oot">—</dd></div>
+    <div><dt>Efeito da censura no quantil de 95 %</dt><dd data-k="cens">—</dd></div>
+  </dl>
+  <p class="ls-note" id="lt-kpi-note">Carregando a análise…</p>
+  <p class="ls-note" id="lt-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="lt-dist-title">
+  <h2 id="lt-dist-title">Que distribuição descreve o prazo</h2>
+  <figure class="ls-chart"><svg id="lt-cdf" viewBox="0 0 760 300" role="img" aria-labelledby="lt-cdf-cap"></svg>
+    <figcaption id="lt-cdf-cap">Distribuição acumulada real do prazo das peças e as curvas lognormal e gama ajustadas por máxima verossimilhança. A lognormal acompanha o corpo e engorda a cauda; a gama afina a cauda.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Distribuições por segmento"><table class="ls-table" id="lt-seg"><caption>Prazo em dias. ΔAIC: quanto pior que a melhor candidata (diferenças acima de 10 são decisivas). Quantil real com intervalo de 95 % sem supor distribuição</caption></table></div>
+  <p class="ls-note">A lognormal vence pelo AIC em todos os segmentos e mesmo assim erra o quantil de 95 % em até um dia e meio, quase sempre para mais; a gama erra para menos. Com dezenas de milhares de pedidos, qualquer teste de aderência rejeita as três; o que importa para um SLA é o erro no quantil que se vai prometer, e ali o quantil empírico, com o intervalo ao lado, é mais confiável que qualquer curva.</p>
+</section>
+
+<section class="ls-section" aria-labelledby="lt-oot-title">
+  <h2 id="lt-oot-title">Um SLA de 2017 aplicado a 2018</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="SLA fora do tempo"><table class="ls-table" id="lt-oot"><caption>Quantil de 95 % estimado só com os pedidos de 2017 e a fração dos pedidos de jan–ago/2018 entregue dentro dele</caption></table></div>
+  <p class="ls-note">Um SLA nominal de 95 %, tirado do quantil empírico de 2017, cobre entre 89 % e 95 % dos pedidos de 2018, conforme a região. No Norte, poucos pedidos em 2017 e prazos piores em 2018 derrubam a cobertura; nos segmentos grandes o desvio é de cerca de um ponto. Prometer pelo quantil exige revisar a promessa conforme os dados mudam.</p>
+</section>
+
+<section class="ls-section" aria-labelledby="lt-st-title">
+  <h2 id="lt-st-title">Onde o prazo se forma</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Etapas do prazo"><table class="ls-table" id="lt-stages"><caption>Dias por etapa</caption></table></div>
+  <p class="ls-note" id="lt-stages-note"></p>
+  <p class="ls-note" id="lt-cens"></p>
+  <p class="ls-note" id="lt-quality"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="lt-method-title">
+  <h2 id="lt-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: Brazilian E-Commerce Public Dataset by Olist (Kaggle, CC BY-NC-SA 4.0), por um espelho no Hugging Face fixado por commit, com SHA-256 de cada arquivo idêntico em um segundo espelho. Os arquivos não ficam no repositório; o site publica só agregados.</li>
+    <li>Contagens conferidas com a documentação: 99.441 pedidos, 112.650 itens, 32.951 produtos, 3.095 vendedores. Janela jan/2017 a ago/2018; fora dela há poucos pedidos por mês.</li>
+    <li>Lognormal, gama e Weibull com locação 0, por máxima verossimilhança. Intervalo do quantil pela distribuição binomial das estatísticas de ordem. Censura por Kaplan–Meier, supondo que os pedidos despachados e não entregues ainda chegariam.</li>
+    <li>São pedidos de marketplace, não despachos de um centro de peças: a forma da distribuição e o método se transferem, os prazos não.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch olist
+python scripts/build_operations_data.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/operations/leadtime.py">Código em operations/leadtime.py</a> · <a href="https://github.com/xlDuarte/portfolio/blob/main/data/hf/olist.json">Manifesto dos dados</a> · <a href="/data/operations.json">Resultados em JSON</a></details>
+</section>
+<section class="ls-section" aria-labelledby="lt-old-title">
+  <h2 id="lt-old-title">Análise original com dados sintéticos</h2>
+  <p class="ls-note">Abaixo fica a primeira versão, com lead times 100% sintéticos, mantida como teste do pipeline.</p>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><h2>Problema</h2><p>Auditar prazos de despacho e entrega de peças em rotas industriais.</p><h2>Metodologia</h2><p>Lead time total e p90 em horas, intervalo até despacho e pontualidade por SLA.</p><h2>Resultados reproduzíveis do dataset</h2><dl class="metrics"><div><dt>orders</dt><dd>190</dd></div><div><dt>median dispatch hours</dt><dd>8,00</dd></div><div><dt>p90 total lead hours</dt><dd>89,00</dd></div><div><dt>on time pct</dt><dd>66,32</dd></div></dl><h2>Gráfico gerado por Seaborn / Matplotlib</h2><img alt="Gráfico descritivo #019 calculado a partir dos dados sintéticos" loading="lazy" src="chart.svg"/><a class="btn" href="interactive.html">Abrir gráfico interativo Plotly ↗</a><a class="btn" href="metrics.json">Métricas estruturadas (JSON) ↗</a><h2>Interpretação</h2><p>Cronologia UTC validada, diferenças de datas calculadas com fusos coerentes.</p><h2>Decisão possível</h2><p>Investigar gargalos por modal e rota antes de renegociar SLA.</p><h2>Código, notebook e origem dos dados</h2><footer>Gabriel Duarte · EDA industrial e Motorsport · 2026 · Dados sintéticos</footer></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #019</li><li>Análise exploratória</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #019</li><li>Análise exploratória</li><li>Exercício técnico</li><li>Prazos reais (Olist) + pipeline sintético</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/02-eda/019-parts-dispatch-lead-time-eda">Pasta do projeto no GitHub</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/analytics_eda/data/019.csv">Dataset sintético</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/analytics_eda/notebooks/019.ipynb">Notebook Jupyter</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><a href="/cases/018/"><span class="small muted">Anterior</span>#018 Volatilidade de Ações Siderúrgicas e Automotivas</a><a class="next" href="/cases/020/"><span class="small muted">Próximo</span>#020 Causas-Raiz de Atrasos em Fretes Críticos e Aéreos</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>

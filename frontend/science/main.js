@@ -17,6 +17,11 @@ const pages = [
   ['bh', () => import('./thermal.js').then(m => ({ init: m.initBath }))],
   ['tf', () => import('./thermal.js').then(m => ({ init: m.initTariff }))],
   ['pl', () => import('./thermal.js').then(m => ({ init: m.initPlume }))],
+  ['ip', () => import('./operations.js').then(m => ({ init: m.initIntermittent }))],
+  ['sq', () => import('./operations.js').then(m => ({ init: m.initSS }))],
+  ['lt', () => import('./operations.js').then(m => ({ init: m.initLeadTime }))],
+  ['dk', () => import('./operations.js').then(m => ({ init: m.initDocks }))],
+  ['oc', () => import('./operations.js').then(m => ({ init: m.initOccupancy }))],
 ];
 for (const [id, load] of pages) {
   const root = document.getElementById(id);

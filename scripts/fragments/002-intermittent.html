@@ -1,0 +1,51 @@
+<div class="ls" id="ip" data-state="loading">
+<section class="ls-section" aria-labelledby="ip-title">
+  <h2 id="ip-title">Reposição de peças com demanda intermitente real</h2>
+  <p class="ls-lede">A maioria das peças de reposição vende pouco e de forma irregular: meses sem nenhuma venda, depois uma ou duas unidades. Aqui estão 2.674 séries mensais reais de vendas de peças automotivas, usadas como referência na literatura de previsão. A pergunta é dupla: qual método prevê melhor esse tipo de demanda, e que regra de estoque entrega o nível de serviço pedido sem estoque sobrando.</p>
+  <dl class="ls-kpis">
+    <div><dt>Peças analisadas</dt><dd data-k="n">—</dd></div>
+    <div><dt>Intermitentes ou irregulares (classes SBC)</dt><dd data-k="slow">—</dd></div>
+    <div><dt>Meses sem venda no período de teste</dt><dd data-k="zero">—</dd></div>
+    <div><dt>Serviço entregue pela fórmula normal</dt><dd data-k="csl">—</dd></div>
+  </dl>
+  <p class="ls-note" id="ip-kpi-note">Carregando a análise…</p>
+  <p class="ls-note" id="ip-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="ip-class-title">
+  <h2 id="ip-class-title">Que tipo de demanda é essa</h2>
+  <figure class="ls-chart"><svg id="ip-scatter" viewBox="0 0 760 300" role="img" aria-labelledby="ip-scatter-cap"></svg>
+    <figcaption id="ip-scatter-cap">Classificação de Syntetos, Boylan e Croston: ADI ≥ 1,32 meses entre vendas e CV² ≥ 0,49 no tamanho delas separam demanda suave, errática, intermitente e irregular. Quase todas as peças ficam à direita da linha vertical.</figcaption></figure>
+  <figure class="ls-chart"><svg id="ip-example" viewBox="0 0 760 280" role="img" aria-labelledby="ip-example-cap"></svg>
+    <figcaption id="ip-example-cap">A peça irregular com mais vendas no treino e a previsão de um passo à frente de cada método. Croston e SBA só se atualizam quando há venda; TSB também reduz a probabilidade de venda nos meses vazios.</figcaption></figure>
+</section>
+
+<section class="ls-section" aria-labelledby="ip-acc-title">
+  <h2 id="ip-acc-title">Precisão da previsão</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Precisão por método"><table class="ls-table" id="ip-acc"><caption>Previsão plana a partir do mês 39 contra os 12 meses de teste; erros divididos pela média de treino de cada peça e promediados entre as peças. sME positivo = previsão baixa demais</caption></table></div>
+  <p class="ls-note">A previsão "zero" tem o menor erro absoluto e mesmo assim é inútil: ela nunca manda repor. O erro absoluto é minimizado pela mediana, e a mediana de uma demanda intermitente é zero. Por isso a comparação usa também o erro quadrático (sMSE), minimizado pela média, e o viés. Nelas, SES e TSB ficam à frente; Croston quase não tem viés e SBA corrige um viés que neste período quase não existe.</p>
+</section>
+
+<section class="ls-section" aria-labelledby="ip-lev-title">
+  <h2 id="ip-lev-title">Do número previsto ao estoque</h2>
+  <figure class="ls-chart"><svg id="ip-frontier" viewBox="0 0 760 300" role="img" aria-labelledby="ip-frontier-cap"></svg>
+    <figcaption id="ip-frontier-cap">Cada ponto de uma curva é um alvo de serviço, de 50 % a 99,5 %. Reposição periódica mensal com prazo de 1 mês (hipótese): o nível de reposição é o quantil da demanda em 2 meses. Mais à esquerda e mais alto é melhor: mais demanda atendida com menos estoque.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Serviço pedido e entregue"><table class="ls-table" id="ip-levels"><caption>Serviço por ciclo (meses sem falta), fill rate (demanda atendida da prateleira) e estoque médio em mão por peça, na demanda real do teste</caption></table></div>
+  <p class="ls-note" id="ip-levels-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="ip-method-title">
+  <h2 id="ip-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: objeto <code>carparts</code> do pacote R expsmooth (Hyndman, Koehler, Ord e Snyder, 2008), jan/1998 a mar/2002, versionado com SHA-256 e conferido contra o espelho do CRAN. Ficam as 2.404 séries completas com ao menos duas vendas no treino.</li>
+    <li>Croston, SBA e TSB com α = β = 0,1, valor usual para demanda intermitente, sem otimizar por série. Verificados em teste: com 4 unidades a cada 2 meses, Croston converge para 2 por mês e SBA para 1,9.</li>
+    <li>Fórmula normal: S = 2f + z·√2·σ, com σ o erro quadrático de um passo. Binomial negativa: média 2f e variância 2σ². Empírica: quantil das somas de 2 meses consecutivos do treino.</li>
+    <li>O prazo de 1 mês e a revisão mensal são hipóteses; os números mudam com eles. Uma única origem de previsão: a diferença entre métodos não tem teste formal.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/build_operations_data.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/operations/intermittent.py">Código em operations/intermittent.py</a> · <a href="https://github.com/xlDuarte/portfolio/blob/main/data/carparts/manifest.json">Manifesto dos dados</a> · <a href="/data/operations.json">Resultados em JSON</a></details>
+</section>
+<section class="ls-section" aria-labelledby="ip-old-title">
+  <h2 id="ip-old-title">Análise original com dados sintéticos</h2>
+  <p class="ls-note">Abaixo fica a curva ABC da primeira versão, com dados 100% sintéticos, mantida como teste do pipeline.</p>
+</section>
+</div>

@@ -112,6 +112,9 @@ class TestEDA(unittest.TestCase):
             if i==14:   # phase 3: real OpenF1 benchmark on top, synthetic EDA kept below and labelled as such
                 self.assertIn('Dados reais e sintéticos, separados',t)
                 self.assertIn('dados sintéticos de semente fixa',t)
+            elif i in (13,19):   # phase 7a: real Olist orders on top, synthetic EDA kept below and labelled as such
+                self.assertIn('Olist',t)
+                self.assertIn('DADOS 100% SINTÉTICOS',t)
             else:
                 self.assertIn('Dados integralmente sintéticos',t)
             self.assertIn('interactive.html',t)

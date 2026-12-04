@@ -1,0 +1,44 @@
+<div class="ls" id="sq" data-state="loading">
+<section class="ls-section" aria-labelledby="sq-title">
+  <h2 id="sq-title">Política (s, S) ótima, conferida de três formas e testada em demanda real</h2>
+  <p class="ls-lede">Toda vez que a posição de estoque cai a s ou menos, pede-se até S. Scarf provou em 1960 que, com custo fixo por pedido, essa é a política ótima. A pergunta é quanto ela vale na prática contra as regras que se usam no dia a dia. Os custos são hipotéticos; a demanda é a de 2.404 peças automotivas reais.</p>
+  <dl class="ls-kpis">
+    <div><dt>Economia sobre ponto de pedido + lote econômico</dt><dd data-k="book">—</dd></div>
+    <div><dt>Economia sobre estoque-base</dt><dd data-k="base">—</dd></div>
+    <div><dt>Custo real acima do previsto pelo modelo</dt><dd data-k="gap">—</dd></div>
+    <div><dt>Renovação = programação dinâmica</dt><dd data-k="check">—</dd></div>
+  </dl>
+  <p class="ls-note" id="sq-kpi-note">Carregando a análise…</p>
+  <p class="ls-note" id="sq-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="sq-ver-title">
+  <h2 id="sq-ver-title">O ótimo, três vezes</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Verificação da política ótima"><table class="ls-table" id="sq-verify"><caption>Demanda binomial negativa com média 1,5 e variância 4 por período; mesmos custos da análise</caption></table></div>
+  <figure class="ls-chart"><svg id="sq-heat" viewBox="0 0 760 300" role="img" aria-labelledby="sq-heat-cap"></svg>
+    <figcaption id="sq-heat-cap">Custo exato de cada par (s, S) pela fórmula de renovação. O fundo é largo e raso: errar S em duas unidades custa de 2 % a 3 %; baixar s em duas unidades custa 8 %, e em três, 18 %, porque cada falta vale nove meses de estoque parado.</figcaption></figure>
+  <p class="ls-note">A busca exaustiva usa o custo médio exato de cada (s, S) (Veinott e Wagner, 1965; Zheng e Federgruen, 1991). A iteração de valor resolve o problema sem supor a forma da política e chega à mesma regra e ao mesmo custo, o que confirma Scarf neste caso. A simulação confere as duas contas com dados sorteados.</p>
+</section>
+
+<section class="ls-section" aria-labelledby="sq-real-title">
+  <h2 id="sq-real-title">Nos 12 meses de demanda real</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Políticas na demanda real"><table class="ls-table" id="sq-policies"><caption>Custo médio por peça e mês com K = 10. Cada política foi calculada só com os 39 meses de treino; o custo realizado vem da simulação na demanda real do teste, começando com estoque em S</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Sensibilidade ao custo do pedido"><table class="ls-table" id="sq-k"><caption>Custo realizado por peça e mês para três custos de pedido</caption></table></div>
+  <p class="ls-note">Com pedido barato (K = 2), o estoque-base, que pede todo mês, fica a poucos por cento do ótimo, como a teoria prevê. Quando o pedido encarece, ele desperdiça; a regra de livro erra pelo outro lado, com estoque demais. O custo realizado passa do previsto porque a demanda do teste não é a do treino: o modelo supõe estacionariedade que os dados não têm.</p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="sq-method-title">
+  <h2 id="sq-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Demanda mensal de cada peça modelada como binomial negativa pelos momentos do treino (Poisson quando a variância não passa da média); a versão empírica usa a distribuição observada no treino.</li>
+    <li>Revisão mensal, prazo de 1 mês, faltas viram pedido em atraso. Custos h = 1, b = 9 e K = 2, 10 ou 50 por unidade e mês são hipóteses de ordem de grandeza, não custos de uma empresa.</li>
+    <li>Regra de livro: lote econômico √(2Kλ/h) e ponto de pedido normal com o mesmo quantil b/(b+h) = 90 %. Estoque-base: pede até o quantil de 90 % todo mês.</li>
+    <li>Doze meses por peça são pouco para julgar uma peça isolada; a comparação vale no agregado, com intervalo de bootstrap pareado sobre as peças.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/build_operations_data.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/operations/inventory.py">Código em operations/inventory.py</a> · <a href="https://github.com/xlDuarte/portfolio/blob/main/data/carparts/manifest.json">Manifesto dos dados</a> · <a href="/data/operations.json">Resultados em JSON</a></details>
+</section>
+<section class="ls-section" aria-labelledby="sq-old-title">
+  <h2 id="sq-old-title">Sistema original com dados sintéticos</h2>
+  <p class="ls-note">Abaixo fica a primeira versão, com previsão e ponto de reposição sobre dados 100% sintéticos, mantida como teste do pipeline.</p>
+</section>
+</div>

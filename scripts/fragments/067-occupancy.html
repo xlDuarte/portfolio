@@ -1,0 +1,49 @@
+<div class="ls" id="oc" data-state="loading">
+<section class="ls-section" aria-labelledby="oc-title">
+  <h2 id="oc-title">Ocupação de um centro: previsão com faixa e fila G/G/c</h2>
+  <p class="ls-lede">Para decidir a capacidade de amanhã é preciso uma previsão com incerteza e um modelo de como a espera cresce com a ocupação. A previsão aqui é dos pedidos diários reais da Olist, avaliada pela cobertura das faixas e não só pelo erro médio. A espera vem da aproximação de Allen–Cunneen, medida contra simulação numa grade de casos.</p>
+  <dl class="ls-kpis">
+    <div><dt>Erro percentual médio da previsão</dt><dd data-k="mape">—</dd></div>
+    <div><dt>Repetindo a semana anterior</dt><dd data-k="naive">—</dd></div>
+    <div><dt>Cobertura real da faixa de 80 %</dt><dd data-k="cov">—</dd></div>
+    <div><dt>Dias dentro da meta de ocupação, planejando pelo quantil de 90 %</dt><dd data-k="cap">—</dd></div>
+  </dl>
+  <p class="ls-note" id="oc-kpi-note">Carregando a análise…</p>
+  <p class="ls-note" id="oc-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="oc-fc-title">
+  <h2 id="oc-fc-title">Previsão dos pedidos</h2>
+  <figure class="ls-chart"><svg id="oc-fc" viewBox="0 0 760 300" role="img" aria-labelledby="oc-fc-cap"></svg>
+    <figcaption id="oc-fc-cap">Os primeiros 7 dias de cada origem semanal, emendados: mediana prevista, faixa de 80 % e pedidos reais.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Métricas de previsão"><table class="ls-table" id="oc-metrics"><caption>Horizontes de 1 a 14 dias. CRPS avalia a distribuição inteira; menor é melhor</caption></table></div>
+  <p class="ls-note">As faixas cobrem menos que o nominal: 70 % em vez de 80 %. Elas vêm dos erros de um período anterior que incluiu o crescimento de 2017 e a Black Friday, e o teste de 2018 teve outra dinâmica. Faixas sempre são calibradas no passado; medir a cobertura fora da amostra é a única forma de saber quanto confiar nelas. A queda mais funda, no fim de maio de 2018, coincide com a greve dos caminhoneiros (21 a 31/5); a coincidência é uma hipótese plausível, não testada aqui.</p>
+</section>
+
+<section class="ls-section" aria-labelledby="oc-ac-title">
+  <h2 id="oc-ac-title">Quanto a fórmula de fila erra</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Allen–Cunneen contra simulação"><table class="ls-table" id="oc-ac"><caption>Espera média em fila com 12 min de serviço médio: 1 milhão de clientes por caso, intervalo de 95 % por lotes. Chegadas gama e serviço lognormal com os CV² indicados</caption></table></div>
+  <p class="ls-note">Allen–Cunneen multiplica a espera exata da M/M/c por (c<sub>a</sub>² + c<sub>s</sub>²)/2. Ela acerta bem em ocupação alta (90 %) e erra em ocupação moderada: superestima a espera quando a variabilidade é baixa e subestima quando as chegadas vêm em rajadas, justamente o caso das chegadas reais. As linhas com c<sub>s</sub>² = 1 também se afastam um pouco do exato, porque um serviço lognormal com essa variância não é exponencial: a fórmula só enxerga dois momentos.</p>
+</section>
+
+<section class="ls-section" aria-labelledby="oc-cap-title">
+  <h2 id="oc-cap-title">Da previsão à capacidade</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Planejamento de capacidade"><table class="ls-table" id="oc-cap"><caption>Servidores por dia escolhidos para ocupação prevista ≤ 85 %, avaliados com os pedidos reais</caption></table></div>
+  <p class="ls-note" id="oc-cap-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="oc-method-title">
+  <h2 id="oc-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Previsão em log: efeitos de dia da semana do ano anterior à origem e nível igual à média dessazonalizada dos últimos 28 dias. Faixas e CRPS pelos erros empíricos de cada horizonte nas origens de jun/2017 a mar/2018.</li>
+    <li>Treino e teste separados no tempo; 20 origens de teste. Um modelo só, sem busca de hiperparâmetros no teste.</li>
+    <li>Hub hipotético de 16 h por dia e 12 min por pedido. A ocupação diária ignora a variação dentro do dia, que a #013 trata hora a hora.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch olist
+python scripts/build_operations_data.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/operations/queues.py">Código em operations/queues.py</a> · <a href="https://github.com/xlDuarte/portfolio/blob/main/data/hf/olist.json">Manifesto dos dados</a> · <a href="/data/operations.json">Resultados em JSON</a></details>
+</section>
+<section class="ls-section" aria-labelledby="oc-old-title">
+  <h2 id="oc-old-title">Previsão original com dados sintéticos</h2>
+  <p class="ls-note">Abaixo fica a previsão Holt-Winters da primeira versão, com série 100% sintética, mantida como teste do pipeline.</p>
+</section>
+</div>
