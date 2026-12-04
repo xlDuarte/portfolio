@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/recommendation/">Recomendação</a></li><li aria-current="page">#060</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,21 +26,65 @@
   <p class="kicker">Industrial · Recomendação · Projeto #060</p>
   <h1>Otimizador de Lotes de Compra e Kits de Manutenção</h1>
   <p class="lede">Geração automática de listas de materiais (BOM) completas para paradas programadas.</p>
-  <div class="note"><strong>Limitação:</strong> dados e identificadores sintéticos, sem validação em produção, integração corporativa ou impacto econômico comprovado. As saídas são sugestões para revisão humana.</div>
+  <div class="note"><strong>Demanda real, kit hipotético.</strong> O kit é montado e julgado na demanda mensal real de 2.404 peças automotivas; a capacidade do kit é a variável de decisão. O recomendador original, mais abaixo, usa DADOS 100% SINTÉTICOS.</div>
 </section>
+<div class="wrap"><div class="ls" id="kt" data-state="loading">
+<section class="ls-section" aria-labelledby="kt-title">
+  <h2 id="kt-title">Kit de peças com espaço limitado, montado e julgado em demanda real</h2>
+  <p class="ls-lede">Uma van de assistência ou o carrinho de uma parada programada leva um número fixo de peças. Quais peças, e quantas de cada, atendem mais pedidos? Com a demanda de cada peça como distribuição, a resposta tem uma regra simples e comprovadamente ótima. A pergunta prática é se ela continua ótima quando a demanda do ano seguinte não é a do passado.</p>
+  <dl class="ls-kpis">
+    <div><dt>Fill rate com 1.000 unidades: regra marginal × mais vendidas</dt><dd data-k="fill">—</dd></div>
+    <div><dt>Ganho da regra marginal, intervalo de 95 %</dt><dd data-k="diff">—</dd></div>
+    <div><dt>Demanda do conjunto por mês, treino → teste</dt><dd data-k="drift">—</dd></div>
+    <div><dt>Regra marginal = programação dinâmica</dt><dd data-k="dp">—</dd></div>
+  </dl>
+  <p class="ls-note" id="kt-kpi-note">Carregando a análise…</p>
+  <p class="ls-note" id="kt-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="kt-rule-title">
+  <h2 id="kt-rule-title">A regra</h2>
+  <p class="ls-note">Com s unidades de uma peça no kit e demanda D no mês, o kit atende E[min(D, s)]. A unidade de número k acrescenta P(D ≥ k), que só diminui com k. Somar unidades uma a uma, sempre na peça com a maior P(D ≥ s + 1), dá o kit ótimo para qualquer capacidade: é a alocação marginal de Fox (1966), válida porque o problema é uma mochila côncava e separável com pesos iguais. A página confere a regra contra a programação dinâmica exata em 60 instâncias sorteadas.</p>
+</section>
+
+<section class="ls-section" aria-labelledby="kt-test-title">
+  <h2 id="kt-test-title">Nos 12 meses seguintes</h2>
+  <figure class="ls-chart"><svg id="kt-curve" viewBox="0 0 760 300" role="img" aria-labelledby="kt-curve-cap"></svg>
+    <figcaption id="kt-curve-cap">Fração da demanda real do teste atendida pelo kit, por capacidade. A linha tracejada é o que o modelo prometia com os últimos 12 meses de treino.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Fill rate por capacidade"><table class="ls-table" id="kt-table"><caption>Fill rate realizado no teste e número de peças diferentes no kit</caption></table></div>
+  <p class="ls-note">A regra ótima depende da distribuição que recebe. Com os 39 meses de treino inteiros, ela otimiza para uma demanda que já não existe: o volume vinha caindo, e ela perde para a regra simples quando o kit é grande. Com os últimos 12 meses, a mesma regra passa a ganhar em todas as capacidades. A distância entre o previsto e o realizado que resta é a queda de demanda que continuou no ano de teste. A regra simples para de subir em 2.500 unidades porque já pôs no kit todas as peças vendidas nos últimos 12 meses.</p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="kt-method-title">
+  <h2 id="kt-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: vendas mensais de 2.404 peças automotivas com histórico completo (Hyndman et al., 2008), jan/1998 a mar/2002; treino nos 39 primeiros meses, teste nos 12 seguintes, nunca usados para montar o kit.</li>
+    <li>Distribuição de cada peça: binomial negativa pelos momentos da janela de treino (Poisson quando a variância não passa da média).</li>
+    <li>Regra simples de comparação: as peças de maior média primeiro, cada uma com a média arredondada para cima, até encher o kit, com a mesma janela de 12 meses.</li>
+    <li>O kit é reposto ao mês; fill rate = unidades atendidas ÷ demanda. O intervalo vem de bootstrap pareado sobre as peças.</li>
+    <li>Todas as peças ocupam o mesmo espaço e valem o mesmo para o cliente. Com tamanhos ou criticidades diferentes, a regra vira razão ganho ÷ espaço, que é ótima nos pontos da fronteira e quase ótima entre eles.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/build_operations_7b.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/operations/kits.py">Código em operations/kits.py</a> · <a href="https://github.com/xlDuarte/portfolio/blob/main/data/carparts/manifest.json">Manifesto dos dados</a> · <a href="/data/operations-7b.json">Resultados em JSON</a></details>
+</section>
+<section class="ls-section" aria-labelledby="kt-old-title">
+  <h2 id="kt-old-title">Sistema original com dados sintéticos</h2>
+  <p class="ls-note">Abaixo fica a primeira versão, um recomendador de listas de materiais sobre fixtures 100% sintéticas, mantida como teste do pipeline.</p>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><h2>Motor real</h2><p>Consulta reproduzível sobre fixtures locais com regras de negócio do domínio.</p><h2>Reprodução local</h2><pre class="mono" tabindex="0">python -m pip install -r requirements/recommendation.txt
 python projetos/06-recommendation/060-automated-bom-maintenance-kit-engine/main.py --query "PUMP-100"
 python -m streamlit run projetos/06-recommendation/060-automated-bom-maintenance-kit-engine/streamlit_app.py</pre><div class="footer">Os resultados de dados sintéticos não são avaliações independentes de relevância ou confiabilidade.</div></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #060</li><li>Recomendação</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #060</li><li>Recomendação</li><li>Exercício técnico</li><li>Demanda real de peças + pipeline sintético</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/06-recommendation/060-automated-bom-maintenance-kit-engine">Pasta do projeto no GitHub</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/projetos/06-recommendation/060-automated-bom-maintenance-kit-engine/main.py">Código Python</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/projetos/06-recommendation/060-automated-bom-maintenance-kit-engine/README.md">Método e limites</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><a href="/cases/recommendation/059/"><span class="small muted">Anterior</span>#059 Recomendador de Rotas e Modais Logísticos</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>

@@ -22,6 +22,10 @@ const pages = [
   ['lt', () => import('./operations.js').then(m => ({ init: m.initLeadTime }))],
   ['dk', () => import('./operations.js').then(m => ({ init: m.initDocks }))],
   ['oc', () => import('./operations.js').then(m => ({ init: m.initOccupancy }))],
+  ['dr', () => import('./operations7b.js').then(m => ({ init: m.initDisruption }))],
+  ['kt', () => import('./operations7b.js').then(m => ({ init: m.initKit }))],
+  ['tl', () => import('./operations7b.js').then(m => ({ init: m.initTools }))],
+  ['su', () => import('./operations7b.js').then(m => ({ init: m.initSetup }))],
 ];
 for (const [id, load] of pages) {
   const root = document.getElementById(id);

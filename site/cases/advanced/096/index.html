@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/advanced/">Sistemas ponta a ponta</a></li><li aria-current="page">#096</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,21 +26,74 @@
   <p class="kicker">Industrial · Sistemas ponta a ponta · Projeto #096</p>
   <h1>Motor de Recomendação de Parâmetros de Setup (MES)</h1>
   <p class="lede">Sugestão em tempo real de parâmetros ótimos de máquina para maximizar OEE na troca de lote.</p>
-  <div class="note"><strong>Transparência:</strong> apenas dados sintéticos. Kafka requer broker ativo e CI separado; DAX não executado. Não existe integração SAP, controle industrial, acesso a pessoas reais, segurança de produção ou impacto econômico comprovado.</div>
+  <div class="note"><strong>Dados reais e sintéticos, separados.</strong> A recomendação de parâmetros sai de um fatorial 2³ real de fresamento (NASA/UC Berkeley). O motor original, mais abaixo, usa DADOS 100% SINTÉTICOS.</div>
 </section>
+<div class="wrap"><div class="ls" id="su" data-state="loading">
+<section class="ls-section" aria-labelledby="su-title">
+  <h2 id="su-title">Parâmetros de corte recomendados por um experimento fatorial real</h2>
+  <p class="ls-lede">Recomendar um setup é responder com dados quais fatores mexem no resultado, quanto, e com que certeza. O ensaio de fresamento da NASA e da UC Berkeley é um fatorial 2³ completo, com réplicas: profundidade de corte, avanço e material, cada combinação repetida. Isso permite separar efeito de ruído sem supor nada sobre as interações, e dizer qual combinação remove mais metal por aresta de inserto.</p>
+  <div class="ls-actions" role="group" aria-label="Critério de fim de vida">
+    <button type="button" data-crit="0.3" aria-pressed="true">Fim de vida em VB = 0,30 mm</button>
+    <button type="button" data-crit="0.45" aria-pressed="false">Fim de vida em VB = 0,45 mm</button>
+  </div>
+  <dl class="ls-kpis">
+    <div><dt>Setup que mais remove metal por aresta, material 1</dt><dd data-k="best">—</dd></div>
+    <div><dt>Chance de ser o melhor, materiais 1 e 2</dt><dd data-k="pbest">—</dd></div>
+    <div><dt>Valor p do efeito do avanço na vida</dt><dd data-k="feed">—</dd></div>
+    <div><dt>Ensaios para medir b com ± 0,1</dt><dd data-k="runs">—</dd></div>
+  </dl>
+  <p class="ls-note" id="su-kpi-note">Carregando a análise…</p>
+  <p class="ls-note" id="su-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="su-eff-title">
+  <h2 id="su-eff-title">O que mexe na vida da ferramenta</h2>
+  <figure class="ls-chart"><svg id="su-effects" viewBox="0 0 760 220" role="img" aria-labelledby="su-effects-cap"></svg>
+    <figcaption id="su-effects-cap">Efeito de passar cada fator do nível baixo ao alto, no log da vida, com intervalo de 95 % pelo erro puro das réplicas. Em vermelho, os efeitos com p &lt; 0,05.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Efeitos do fatorial"><table class="ls-table" id="su-anova"><caption>Efeitos do modelo completo; "vida multiplicada por" é o fator sobre a vida ao passar do nível baixo ao alto</caption></table></div>
+  <p class="ls-note">O material domina: o código 2 dura cerca de um quarto. A profundidade vem depois, com efeito claro. O avanço tem efeito menor, e nenhuma interação se distingue do ruído com estas réplicas. Como a vida cai menos que proporcionalmente quando o avanço dobra, avançar mais rende mais metal por aresta.</p>
+</section>
+
+<section class="ls-section" aria-labelledby="su-cells-title">
+  <h2 id="su-cells-title">A recomendação, com a incerteza</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Vida e volume por setup"><table class="ls-table" id="su-cells"><caption>Volume removido por aresta, proporcional a profundidade × avanço × vida (velocidade e largura de corte fixas no ensaio), em unidades relativas. Chance de ser o melhor dentro do material por 20.000 sorteios da distribuição t dos efeitos</caption></table></div>
+  <p class="ls-note">Volume por aresta mede o custo de ferramenta por peça; a taxa de remoção, que cresce com profundidade e avanço, mede a produtividade. No material 1 as duas apontam para o mesmo canto, profundidade e avanço altos. No material 2 o mesmo canto lidera, com chance um pouco menor; a célula profunda e lenta desse material tem uma réplica só, o que alarga o intervalo dela. A recomendação é condicional à faixa testada: sem variar a velocidade, o ótimo econômico de Gilbert não pode ser calculado.</p>
+</section>
+
+<section class="ls-section" aria-labelledby="su-next-title">
+  <h2 id="su-next-title">O próximo experimento</h2>
+  <p class="ls-note">O intervalo do expoente da profundidade inclui 1. Se b passa de 1, aprofundar o corte reduz o metal por aresta e a recomendação muda; se fica abaixo, aprofundar ganha nas duas frentes. Com o ruído medido aqui, estreitar o intervalo de b para ± 0,25 pede cerca de 30 ensaios até o fim de vida, e para ± 0,1, cerca de 190. Antes de gastar isso, vale incluir a velocidade de corte como quarto fator: é ela que mais mexe na vida e que define o ótimo econômico.</p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="su-method-title">
+  <h2 id="su-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: 16 ensaios de fresamento de face (Agogino e Goebel, 2007), profundidade 0,75 ou 1,5 mm, avanço 0,25 ou 0,5, materiais de código 1 e 2. Vida até o critério de desgaste, interpolada na curva isotônica de cada ensaio (página #066).</li>
+    <li>Modelo completo 2³ no log da vida, com oito parâmetros para 15 vidas: os resíduos são o erro puro das réplicas, com 7 graus de liberdade, e os testes não dependem de supor interações nulas.</li>
+    <li>Ensaios necessários: meia largura do IC de b = t<sub>0,975</sub> · 2σ / (ln 2 · √N), com σ do erro puro, num fatorial balanceado.</li>
+    <li>O critério de fim de vida é uma escolha; a página mostra 0,30 e 0,45 mm, e as conclusões principais valem para os dois.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/build_operations_7b.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/operations/machining.py">Código em operations/machining.py</a> · <a href="https://github.com/xlDuarte/portfolio/blob/main/data/milling/manifest.json">Manifesto dos dados</a> · <a href="/data/operations-7b.json">Resultados em JSON</a></details>
+</section>
+<section class="ls-section" aria-labelledby="su-old-title">
+  <h2 id="su-old-title">Sistema original com dados sintéticos</h2>
+  <p class="ls-note">Abaixo fica a primeira versão, um motor de recomendação sobre dados 100% sintéticos, mantido como teste do pipeline.</p>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><h2>Executar o pipeline</h2><pre tabindex="0">python -m pip install -r requirements/advanced.txt
 python projetos/10-advanced/096-real-time-mes-setup-recommendation-engine/main.py --save
 uvicorn advanced_batch.api:app --host 127.0.0.1 --port 8000</pre><footer>Validação apenas para métricas sobre fixtures geradas localmente. É necessária homologação externa antes de aplicações empresariais.</footer></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #096</li><li>Sistemas ponta a ponta</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #096</li><li>Sistemas ponta a ponta</li><li>Exercício técnico</li><li>Fatorial real (NASA) + pipeline sintético</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/10-advanced/096-real-time-mes-setup-recommendation-engine">Pasta do projeto no GitHub</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/projetos/10-advanced/096-real-time-mes-setup-recommendation-engine/main.py">Código Python</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/projetos/10-advanced/096-real-time-mes-setup-recommendation-engine/README.md">Documentação</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><a href="/cases/advanced/095/"><span class="small muted">Anterior</span>#095 Plataforma de Retenção e Saúde de Contratos B2B</a><a class="next" href="/cases/advanced/097/"><span class="small muted">Próximo</span>#097 Plataforma Ciberfísica de Manutenção Preditiva (RUL)</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>

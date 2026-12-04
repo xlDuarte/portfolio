@@ -1,0 +1,168 @@
+{
+  "source": "Willems, S. P. (2008). Data Set—Real-World Multiechelon Supply Chains Used for Inventory Optimization. Manufacturing & Service Operations Management 10(1):19–23. doi:10.1287/msom.1070.0176",
+  "terms": "Cabeçalho de cada arquivo: 'The data are open to all researchers as long as the researcher is willing to cite the published M&SOM paper as the source.' Uso com citação; os termos não tratam de redistribuição, então os arquivos não são versionados aqui.",
+  "canonical_url": "https://doi.org/10.1287/msom.1070.0176",
+  "mirror": "https://github.com/scmopt/scmopt_data",
+  "mirror_commit": "9530235d76b720e3204008a7cf629e3cdd257521",
+  "raw_url": "https://raw.githubusercontent.com/scmopt/scmopt_data/9530235d76b720e3204008a7cf629e3cdd257521/{name}",
+  "cross_check": "Sem segunda fonte: o portal da INFORMS e o apêndice do autor não respondem deste ambiente, e o repositório stochasticnetworkcontrol/snc lê a planilha original sem versioná-la. Cada XML conserva o cabeçalho original de Willems; contagens conferidas por teste (38 cadeias, 15.872 estágios, 43.589 arcos).",
+  "files": {
+    "01.xml": {
+      "sha256": "773e5a77daff830bedefb7fb479fc6728972fb64c648f4423293ce60c7c5ac3a",
+      "bytes": 2795
+    },
+    "02.xml": {
+      "sha256": "db70a1529a3897c63e9b5e25e8c3a214a8122a524ee6376a218b0b46e6691ece",
+      "bytes": 3649
+    },
+    "03.xml": {
+      "sha256": "217deebfd593ef8d4b4e4ee557053a7da53afb648be20863be716df5bb22ebb9",
+      "bytes": 5677
+    },
+    "04.xml": {
+      "sha256": "c25b36bc62e7c9286a092d3fc99058391cccc4f343f9c1038daffd3f34f65c5d",
+      "bytes": 6590
+    },
+    "05.xml": {
+      "sha256": "4933a2ee8f2375cf7899287834f7f0410e0d26643e6320760a15db125a8bc6bd",
+      "bytes": 9047
+    },
+    "06.xml": {
+      "sha256": "06874b9ce9eadeb6ef36fd2d2a5dcc108ace675f2e3fd39000ddc8cf9cabd4b5",
+      "bytes": 7735
+    },
+    "07.xml": {
+      "sha256": "d067461ea0069b1c9472ef3817f88241932fbd2b1d7d04c3d4401f128709c058",
+      "bytes": 11645
+    },
+    "08.xml": {
+      "sha256": "0d1a0e58752415c3ff6fbabe6fa91348355ef266d75798e62d62125e1163d566",
+      "bytes": 12586
+    },
+    "09.xml": {
+      "sha256": "4e05f3addeee30c59d844ca3220edbb5f78cc02757927942f286f7a9ec948912",
+      "bytes": 13430
+    },
+    "10.xml": {
+      "sha256": "f8f20f1275cdc26b815926e768fe20c446e84284ac34f8c5f779e409f13e4cfa",
+      "bytes": 19284
+    },
+    "11.xml": {
+      "sha256": "45b8f495901cfb3864e676b557df42773835618cf25176d64f056998bb25a167",
+      "bytes": 20300
+    },
+    "12.xml": {
+      "sha256": "adf3599c25883b401fef8e0f331bf5d0e37d6f472a7fb06a4d35d42b6d6855a1",
+      "bytes": 26323
+    },
+    "13.xml": {
+      "sha256": "1740cff4d8ad183824d15d8ce5cb8bd84d28e472f5515781ade8c6dad2d5169e",
+      "bytes": 39178
+    },
+    "14.xml": {
+      "sha256": "e9138a319400eb853dbb1fb203bfe88c2d26193aa7c97dfa676aaf5932a84ee8",
+      "bytes": 31221
+    },
+    "15.xml": {
+      "sha256": "4f644342d3ded3ce234c495c9ac50a4cb3499152207c27347086d9da800381ef",
+      "bytes": 35681
+    },
+    "16.xml": {
+      "sha256": "b05dace849e4394480ff067d7d0bb29ece18ee4161f34503e5335c9226c997ef",
+      "bytes": 41113
+    },
+    "17.xml": {
+      "sha256": "8f1d24f705b7e7b5556833063dfebbcd0ab2c966ee7fc1ffb1b78b0f8b8b58a8",
+      "bytes": 42461
+    },
+    "18.xml": {
+      "sha256": "95c615a1e1fd6f705dbd29bf4e3f6ff1860921e02c75bf4dd097600635e3d948",
+      "bytes": 37241
+    },
+    "19.xml": {
+      "sha256": "db8b053f6aeb63e9e6f8bb53867c439093a37b741342cfb5dd6cc22e5f1807f2",
+      "bytes": 37999
+    },
+    "20.xml": {
+      "sha256": "39f7ac71f5c6109d4198151ff59b51c1c72e9910f5b4b30328e7b8d0cee1f79d",
+      "bytes": 48419
+    },
+    "21.xml": {
+      "sha256": "7d00c81d74b57ec3a47908ed6fe561a4c7a14e4c286f62aaa610ebd1673e9eac",
+      "bytes": 51229
+    },
+    "22.xml": {
+      "sha256": "5b8b5a54de19ed1760afbdaf084b884f29703e2271157d43390fc3df29fc7b43",
+      "bytes": 69613
+    },
+    "23.xml": {
+      "sha256": "7a17b9d4c13633f0cfde95e73f43011e900c1c9e2457257341e8ae7447fcfb93",
+      "bytes": 68335
+    },
+    "24.xml": {
+      "sha256": "196a0c9f8eb783ae2013e50d6675ead3126f618ed44f21299416c9e81c09b32b",
+      "bytes": 147625
+    },
+    "25.xml": {
+      "sha256": "94346a9e52f8158f2ff70cda8a8695e305d2daad8ec24053aeaf3a179334df69",
+      "bytes": 119033
+    },
+    "26.xml": {
+      "sha256": "3ff4dd63a1d23ae26ed40ed872f721740344dac287f970f6dc6ab46ab1b204e6",
+      "bytes": 200220
+    },
+    "27.xml": {
+      "sha256": "5fcd27fb268a375e72dc8a1a8fcd16d7f1a1bef423006f7aa33889badbc4f758",
+      "bytes": 118409
+    },
+    "28.xml": {
+      "sha256": "6cf499e36a4e79dff28715706d4822f5f590fe758d30aef1b20c09e7d4037f89",
+      "bytes": 200478
+    },
+    "29.xml": {
+      "sha256": "83605748e80feee0979fc49ab23980387dc90f08050501cf9ccbfad979e0e3cd",
+      "bytes": 176098
+    },
+    "30.xml": {
+      "sha256": "bbd561a4a0e017c6d7828a82a0cf3361467fdbad5ec5a17e665b3cb0139d0697",
+      "bytes": 151793
+    },
+    "31.xml": {
+      "sha256": "64c97a83ab177de646ce4a3f547f850b4179d9ad73a47a28db96d4413f7d0ae9",
+      "bytes": 224304
+    },
+    "32.xml": {
+      "sha256": "1658755f3b71fba7131e7579f139616def34835d47f9fbe8622ade64e24d83bd",
+      "bytes": 251238
+    },
+    "33.xml": {
+      "sha256": "b7900f0ea04e7cdd3da415d6a94ae80be727854684328d82c6cdf4a5a6a09f3d",
+      "bytes": 233568
+    },
+    "34.xml": {
+      "sha256": "43c9157ed58a32ca56aa21e503e0bed70f4f74c9b72482232065a6506f2dd38d",
+      "bytes": 374832
+    },
+    "35.xml": {
+      "sha256": "f0f79fe2d920c22b243591f876069bdb71bade65dbbed105bae3e98375fb57dd",
+      "bytes": 302883
+    },
+    "36.xml": {
+      "sha256": "bf38b66bdfefaa56ccda26c0f77a3b42604a8687bad6cafccaac220bf1163bdc",
+      "bytes": 874260
+    },
+    "37.xml": {
+      "sha256": "c93c0f58e6d7eb5f6d67a9f312939e045d91d3f010ac4e32b977e6f04b4ff263",
+      "bytes": 391282
+    },
+    "38.xml": {
+      "sha256": "22137d9a654acc17d19676a9c39f2ff92d1fb4656932ee80d5bfd5d70bb7c17d",
+      "bytes": 1133778
+    }
+  },
+  "expected": {
+    "chains": 38,
+    "stages": 15872,
+    "arcs": 43589
+  }
+}

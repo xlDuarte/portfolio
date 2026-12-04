@@ -1,0 +1,48 @@
+<div class="ls" id="tl" data-state="loading">
+<section class="ls-section" aria-labelledby="tl-title">
+  <h2 id="tl-title">Consumo de ferramentas a partir do desgaste medido</h2>
+  <p class="ls-lede">Quantos insertos um centro de usinagem vai consumir no próximo mês? Em vez de extrapolar o histórico de saídas do almoxarifado, a conta pode partir da física: a vida da ferramenta em função dos parâmetros de corte, medida em 16 ensaios reais de fresamento da NASA e da UC Berkeley, e o plano de produção. A página ajusta a equação de Taylor estendida, mostra quanto ela sabe e quanto não sabe, e leva essa incerteza até o ponto de pedido.</p>
+  <div class="ls-actions" role="group" aria-label="Critério de fim de vida">
+    <button type="button" data-crit="0.3" aria-pressed="true">Fim de vida em VB = 0,30 mm</button>
+    <button type="button" data-crit="0.45" aria-pressed="false">Fim de vida em VB = 0,45 mm</button>
+  </div>
+  <dl class="ls-kpis">
+    <div><dt>Expoente da profundidade de corte, b</dt><dd data-k="b">—</dd></div>
+    <div><dt>Expoente do avanço, a</dt><dd data-k="a">—</dd></div>
+    <div><dt>Vida no material 2 ÷ vida no material 1</dt><dd data-k="mat">—</dd></div>
+    <div><dt>Ponto de pedido no alto giro: regra Poisson × com toda a incerteza</dt><dd data-k="rop">—</dd></div>
+  </dl>
+  <p class="ls-note">T = K · f<sup>−a</sup> · d<sup>−b</sup>, com K próprio de cada material: dobrar a profundidade divide a vida por 2<sup>b</sup>. Intervalos de 95 % entre colchetes.</p>
+  <p class="ls-note" id="tl-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="tl-wear-title">
+  <h2 id="tl-wear-title">As curvas de desgaste</h2>
+  <figure class="ls-chart"><svg id="tl-wear" viewBox="0 0 760 320" role="img" aria-labelledby="tl-wear-cap"></svg>
+    <figcaption id="tl-wear-cap">Pontos: desgaste de flanco medido ao microscópio entre passes. Linhas: a mesma série forçada a não diminuir (regressão isotônica), porque o desgaste real não volta; as medidas que descem são erro de leitura. A linha tracejada é o critério de fim de vida.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Vida por ensaio"><table class="ls-table" id="tl-lives"><caption>Tempo de corte até o critério, interpolado na curva isotônica</caption></table></div>
+</section>
+
+<section class="ls-section" aria-labelledby="tl-cons-title">
+  <h2 id="tl-cons-title">Do desgaste ao ponto de pedido</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Consumo no prazo de reposição"><table class="ls-table" id="tl-cons"><caption>Ferramentas consumidas no prazo de reposição: média, desvio e quantil de 95 % (o ponto de pedido), somando uma fonte de incerteza por linha. 4.000 simulações de renovação por linha</caption></table></div>
+  <p class="ls-note" id="tl-cons-note"></p>
+  <p class="ls-note">Com a carga conhecida, o consumo é muito mais previsível que um Poisson: a vida de cada inserto varia cerca de 25 %, e somar dezenas deles cancela quase tudo. O risco grande está em outro lugar. Se a equação de Taylor erra a vida em 12 %, erra todas as semanas juntas, para o mesmo lado; esse erro não se dilui com volume e, no caso de alto giro, multiplica o desvio por oito. Quem dimensiona o estoque por uma fórmula que supõe erros independentes subestima esse risco.</p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="tl-method-title">
+  <h2 id="tl-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: 16 ensaios de fresamento de face com insertos de metal duro (Agogino e Goebel, 2007; repositório de prognóstico da NASA), 167 passes, desgaste medido em 146 deles. O caso 6 tem um passe só, sem leitura, e fica fora.</li>
+    <li>Os materiais vêm como códigos 1 e 2; a descrição do ensaio cita ferro fundido e aço inoxidável J45, e a vida quatro vezes menor do código 2 é coerente com o aço. O tempo é tratado em minutos, como na literatura do conjunto; a documentação não traz a unidade.</li>
+    <li>Ajuste em log da vida, com expoentes comuns aos dois materiais (o fatorial da página #096 não encontra interação significativa com o material). Desvio residual de 0,24 no log com 11 graus de liberdade.</li>
+    <li>Velocidade de corte não variou no ensaio, então o expoente clássico de Taylor para a velocidade não pode ser estimado aqui; os expoentes valem na faixa testada.</li>
+    <li>Consumo: processo de renovação com vidas lognormais; a incerteza da equação entra sorteando a vida mediana pela matriz de covariância do ajuste; a carga semanal varia 20 % (hipótese). Critério de 0,30 mm para o consumo.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/build_operations_7b.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/operations/machining.py">Código em operations/machining.py</a> · <a href="https://github.com/xlDuarte/portfolio/blob/main/data/milling/manifest.json">Manifesto dos dados</a> · <a href="/data/operations-7b.json">Resultados em JSON</a></details>
+</section>
+<section class="ls-section" aria-labelledby="tl-old-title">
+  <h2 id="tl-old-title">Sistema original com dados sintéticos</h2>
+  <p class="ls-note">Abaixo fica a primeira versão, uma previsão sobre 240 semanas artificiais, mantida como teste do pipeline.</p>
+</section>
+</div>
