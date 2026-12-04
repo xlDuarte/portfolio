@@ -1,0 +1,53 @@
+<div class="ls" id="mc" data-state="loading">
+<section class="ls-section" aria-labelledby="mc-title">
+  <h2 id="mc-title">Micrografias reais de aço de ultra-alto carbono: classificar sem trapacear, e medir antes de testar a teoria</h2>
+  <p class="ls-lede">O banco UHCSDB, da Carnegie Mellon, reúne 961 imagens de microscopia eletrônica de aços com 1,3 a 1,5 % de carbono, com o microconstituinte principal e, em parte delas, a temperatura e o tempo de recozimento. A página usa esses dados para duas perguntas: quanto um classificador acerta quando não pode reconhecer a amostra em vez do microconstituinte, e se dá para testar, nessas imagens, a lei de crescimento dos carbonetos com o tempo.</p>
+  <dl class="ls-kpis">
+    <div><dt>Acerto: divisão por imagem → por amostra</dt><dd data-k="leak">—</dd></div>
+    <div><dt>Acerto balanceado entre classes: por imagem → por amostra</dt><dd data-k="bal">—</dd></div>
+    <div><dt>Rede de carbonetos (31 amostras): acerto por amostra</dt><dd data-k="net">—</dd></div>
+    <div><dt>Martensita (2 amostras): acerto por amostra</dt><dd data-k="mart">—</dd></div>
+  </dl>
+  <p class="ls-note" id="mc-kpi-note">Carregando a análise…</p>
+  <p class="ls-note" id="mc-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="mc-class-title">
+  <h2 id="mc-class-title">O vazamento entre imagens da mesma amostra</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Acerto por microconstituinte"><table class="ls-table" id="mc-class"><caption>Acerto por microconstituinte, regressão logística sobre 34 descritores de textura em escala física comum (LBP em três raios, fração de partículas claras e gradientes), validação cruzada de 5 dobras</caption></table></div>
+  <p class="ls-note">Imagens da mesma amostra compartilham polimento, ataque químico e ajuste do microscópio. Quando a divisão é por imagem, o classificador vê a amostra no treino e reconhece a amostra, não o microconstituinte. Separando por amostra, o acerto cai e o acerto balanceado cai mais: martensita vem de 2 amostras e perlita + Widmanstätten de 5, pouco para aprender a classe e não a peça. Um número de acerto sem dizer como a divisão foi feita não informa nada.</p>
+</section>
+
+<section class="ls-section" aria-labelledby="mc-coarse-title">
+  <h2 id="mc-coarse-title">Os carbonetos crescem como a teoria diz? Primeiro, a medição</h2>
+  <div class="ls-figs">
+    <figure><img src="/assets/uhcs/800C-85h.png" alt="Micrografia de esferoidita recozida a 800 °C por 85 horas, com o contorno das partículas de carboneto detectadas em vermelho" width="480" height="360" loading="lazy"><figcaption>800 °C, 85 h</figcaption></figure>
+    <figure><img src="/assets/uhcs/970C-8h.png" alt="Micrografia de esferoidita recozida a 970 °C por 8 horas, com o contorno das partículas de carboneto detectadas em vermelho" width="480" height="360" loading="lazy"><figcaption>970 °C, 8 h</figcaption></figure>
+  </div>
+  <p class="ls-note">Micrografias do UHCSDB (DeCost et al., 2017, CC BY 3.0 US), recortadas; em vermelho, o contorno das regiões que a segmentação conta como partícula. Campo de 46 × 35 µm. Nas partículas grandes, só a borda iluminada é detectada.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Sensibilidade à segmentação"><table class="ls-table" id="mc-calib"><caption>Quanto da resposta é a medição: expoente de crescimento para cinco limiares, com e sem preenchimento das partículas</caption></table></div>
+  <p class="ls-note" id="mc-calib-note"></p>
+  <figure class="ls-chart"><svg id="mc-coarse" viewBox="0 0 760 300" role="img" aria-labelledby="mc-coarse-cap"></svg>
+    <figcaption id="mc-coarse-cap">Raio ponderado por área das partículas de carboneto (mediana das imagens de cada condição, todas com o mesmo aumento) contra o tempo de recozimento. A linha tracejada mostra a inclinação de 1/3 da teoria de Lifshitz–Slyozov–Wagner, ancorada em 970 °C e 1,5 h.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Condições de recozimento"><table class="ls-table" id="mc-cond"><caption>Condições de recozimento com esferoidita em elétrons secundários, barra de escala de 10 µm (0,097 µm por pixel)</caption></table></div>
+  <p class="ls-note">A teoria de coalescimento controlado por difusão (Lifshitz–Slyozov–Wagner) prevê que o cubo do raio médio cresça linearmente com o tempo: inclinação de 1/3 em escala log. A medição aqui dá expoentes entre −0,14 e 0,11, conforme o limiar, todos longe de 1/3. Mas isso não é evidência contra a teoria. Em imagem de elétrons secundários, a partícula grande é clara só na borda virada para o detector e cinza por dentro, da cor da matriz; nenhum limiar de intensidade recupera o interior, e o preenchimento de buracos só funciona quando a borda fecha, o que quase nunca acontece. O raio medido é o da borda, que satura. Somam-se problemas do desenho do banco: quase sempre uma amostra por condição, resfriamento diferente entre condições e partículas finas precipitadas no resfriamento.</p>
+  <p class="ls-note">A conclusão honesta é que estas imagens, segmentadas por intensidade, não testam a lei de t^(1/3). O teste pediria imagens de elétrons retroespalhados (contraste de composição, partícula inteira clara) ou máscaras anotadas à mão para treinar a segmentação, e várias amostras por condição com o mesmo resfriamento.</p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="mc-method-title">
+  <h2 id="mc-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: UHCSDB, 961 micrografias de MEV de 43 amostras (DeCost, Hecht, Francis, Webler, Picard e Holm, 2017), licença CC BY 3.0 US. O repositório original do NIST não responde mais; os arquivos vêm de um espelho no GitHub, fixado por commit, conferidos um a um pelo SHA-256 do manifesto do espelho.</li>
+    <li>Escala: micrômetros por pixel lidos da barra de escala registrada em cada imagem; a faixa de dados do microscópio, na base da imagem, é cortada.</li>
+    <li>Partículas: só imagens com a mesma barra de escala (10 µm, 0,097 µm por pixel), para que a resolução não mude entre condições; imagem menos um fundo gaussiano de 8 µm, suavização de 0,1 µm, limiar na média + 1 desvio, abertura morfológica e preenchimento de buracos (em elétrons secundários a partícula grande é clara na borda e cinza por dentro); partículas que tocam a borda ou com raio abaixo de 0,15 µm descartadas. Raio ponderado por área = Σ r·A / Σ A, pouco sensível ao número de partículas finas.</li>
+    <li>A tabela de sensibilidade é o diagnóstico: o expoente muda de sinal com o limiar, o que não aconteceria se a medição pegasse o tamanho real das partículas.</li>
+    <li>O projeto previa tamanho de grão pela ASTM E112 e Hall–Petch; em aço esferoidizado os contornos de grão não aparecem nestas imagens, e a grandeza mensurável é o tamanho dos carbonetos.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_git_dataset.py uhcs
+python scripts/build_materials_6a.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/materials/microstructure.py">Código em materials/microstructure.py</a> · <a href="https://github.com/xlDuarte/portfolio/blob/main/data/uhcs/manifest.json">Manifesto dos dados</a> · <a href="/data/materials-6a.json">Resultados em JSON</a></details>
+</section>
+<section class="ls-section" aria-labelledby="mc-old-title">
+  <h2 id="mc-old-title">Demonstração original com imagens sintéticas</h2>
+  <p class="ls-note">Abaixo fica a primeira versão, com imagens e rótulos exclusivamente SINTÉTICOS gerados por código, mantida como teste do pipeline.</p>
+</section>
+</div>
