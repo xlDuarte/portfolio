@@ -1,0 +1,41 @@
+<div class="ls" id="xr" data-state="loading">
+<section class="ls-section" aria-labelledby="xr-title">
+  <h2 id="xr-title">Radiografia de fundidos: que poro o ensaio enxerga</h2>
+  <p class="ls-lede">Em ensaio não destrutivo, a pergunta que importa não é "o algoritmo acerta?", e sim "qual o menor defeito que o ensaio detecta com confiança?". A resposta é a curva de probabilidade de detecção (POD) e o tamanho a90/95, padrão da indústria aeronáutica. Sem radiografias reais autorizadas de peças, a página forma as imagens pela física da atenuação de raios X, com coeficientes medidos do NIST, e mede a POD como se mede num ensaio de verdade.</p>
+  <dl class="ls-kpis">
+    <div><dt>a90: poro detectado em 90 % dos casos</dt><dd data-k="a90">—</dd></div>
+    <div><dt>a90/95: o mesmo, com 95 % de confiança</dt><dd data-k="a9095">—</dd></div>
+    <div><dt>Expoente de a90 com a dose (modelo de Rose: −0,25)</dt><dd data-k="dose">—</dd></div>
+    <div><dt>a90 com o dobro de falta de nitidez</dt><dd data-k="blur">—</dd></div>
+  </dl>
+  <p class="ls-note" id="xr-kpi-note">Carregando a simulação…</p>
+  <p class="ls-note" id="xr-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="xr-phys-title">
+  <h2 id="xr-phys-title">A física da imagem</h2>
+  <p class="ls-note">Pela lei de Beer–Lambert, um feixe que atravessa uma espessura x de alumínio sai com I = I₀·e<sup>−μx</sup>. Um poro esférico tira material ao longo da sua corda, e atrás dele chegam mais fótons: o contraste no centro é e<sup>μd</sup> − 1, cerca de 4,7 % para um poro de 1 mm a 100 keV. Três efeitos apagam esse contraste: o espalhamento soma fótons que não carregam a imagem do poro, a falta de nitidez do detector espalha o sinal por vários pixels, e a contagem de fótons tem ruído de Poisson. Detectar é ver um sinal de poucos por cento num ruído que cai com a raiz da dose.</p>
+</section>
+
+<section class="ls-section" aria-labelledby="xr-pod-title">
+  <h2 id="xr-pod-title">A curva de probabilidade de detecção</h2>
+  <figure class="ls-chart"><svg id="xr-pod" viewBox="0 0 760 300" role="img" aria-labelledby="xr-pod-cap"></svg>
+    <figcaption id="xr-pod-cap">POD ajustada pelo modelo log-logístico de acerto/erro do MIL-HDBK-1823A, 1.500 janelas por cenário com poros de tamanho log-uniforme entre 0,05 e 1,5 mm; pontos: fração detectada por faixa de tamanho no cenário de referência.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Tamanhos detectáveis por cenário"><table class="ls-table" id="xr-table"><caption>Tamanho detectado em 50 % e 90 % dos casos, e a90 com 95 % de confiança por bootstrap paramétrico do ajuste</caption></table></div>
+  <figure class="ls-chart"><svg id="xr-dose" viewBox="0 0 760 240" role="img" aria-labelledby="xr-dose-cap"></svg>
+    <figcaption id="xr-dose-cap">a90 contra a dose. Para um poro maior que o borrão, o sinal cresce com a área (d²) e o ruído cai com a raiz da dose, então o tamanho detectável cai com a dose elevada a −1/4.</figcaption></figure>
+  <p class="ls-note">Quadruplicar a dose reduz o a90 em cerca de 28 %; dobrar a falta de nitidez ou a espessura da parede o aumenta em 20 %. O expoente medido na simulação fica perto do −1/4 do modelo de Rose. Fica um pouco abaixo porque os menores poros já são do tamanho do borrão, onde o sinal deixa de crescer com a área.</p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="xr-method-title">
+  <h2 id="xr-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Simulação física, sem radiografias reais: coeficiente de atenuação do alumínio a 100 keV da tabela do NIST (Hubbell e Seltzer), densidade 2,70 g/cm³. Feixe monoenergético: um tubo real tem espectro largo, que endurece ao atravessar a peça e reduz o contraste efetivo.</li>
+    <li>Imagem: janela de 64 × 64 pixels de 0,1 mm, poro esférico no centro, espalhamento uniforme proporcional ao primário, borrão gaussiano e ruído de Poisson.</li>
+    <li>Detecção: imagem menos fundo local, filtro casado ao borrão, estatística no centro em unidades do ruído da janela; limiar fixado em 2.000 janelas sem defeito para uma chamada falsa a cada 100.</li>
+    <li>POD: modelo log-logístico ajustado por máxima verossimilhança; a90/95 pelo percentil 95 de 300 reajustes com dados simulados pela curva ajustada. O MIL-HDBK-1823A usa limites de razão de verossimilhança; o bootstrap é uma alternativa aceita e mais simples de auditar.</li>
+    <li>Em peças reais, o a90/95 sai de ensaios com defeitos conhecidos, e a posição do defeito não é sabida de antemão. Aqui o detector olha no ponto certo, o que torna a curva otimista.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/build_materials_6a.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/materials/radiography.py">Código em materials/radiography.py</a> · <a href="https://physics.nist.gov/PhysRefData/XrayMassCoef/ElemTab/z13.html">Coeficientes do alumínio (NIST)</a> · <a href="/data/materials-6a.json">Resultados em JSON</a></details>
+</section>
+</div>
