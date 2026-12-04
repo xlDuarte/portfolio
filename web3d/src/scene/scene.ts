@@ -50,7 +50,7 @@ export function startScene() {
 
   const texLoader = new THREE.TextureLoader();
   const { rings, panels, dome, ripple, dust, maxAniso, grey, loadWorld } = buildWorld(scene, renderer, U, texLoader);
-  const designer = buildDesigner(scene, texLoader, maxAniso);
+  const designer = buildDesigner(scene, maxAniso);
   const fx = buildFx(scene, U);
 
   /* ───────────── walkthrough: fly into a screen, open its case, fly back out on close ───────────── */
@@ -173,7 +173,7 @@ export function startScene() {
     const q = clamp(p / PHASE.blueEnd, 0, 1);                                    // automotive world
     const f = clamp((p - PHASE.blueEnd) / (PHASE.flipEnd - PHASE.blueEnd), 0, 1);  // the turn
     const r = clamp((p - PHASE.flipEnd) / (1 - PHASE.flipEnd), 0, 1);           // industrial world
-    if (p > PHASE.blueEnd * 0.6) loadWorld(1);
+    if (p > PHASE.blueEnd * 0.6) { loadWorld(1); designer.load(1); }   // the red screens and the industrial outfit
     const w = f >= 0.5 ? 1 : 0;
     if (w !== wTex) { wTex = w; spin = 2.2; setWorld(w); worldTags.forEach((el, k) => el.classList.toggle('on', k === w)); }
     const mix = sstep(0.42, 0.58, f);

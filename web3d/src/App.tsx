@@ -64,7 +64,7 @@ export function App() {
           </button>
         </div>
         <div id="cards" />
-        <p className="credit">Personagem 3D: <a href="https://sketchfab.com/3d-models/rp-nathan-animated-003-walking-6a557f8156ce4dff9427b23fcd79c2b2" rel="noopener">“Rp_nathan_animated_003_walking”</a>, de raguilerar8980, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> (textura recolorida, animação de respiração da Mixamo). Cena baseada no modelo marlen-portfolio do uberdesigner.ai.</p>
+        <p className="credit">Personagem 3D: avatar do próprio Gabriel, feito no MetaPerson Creator (Avatar SDK), com a animação de respiração da Mixamo. Cena baseada no modelo marlen-portfolio do uberdesigner.ai.</p>
       </div>
 
       <div className="overlay" id="case" role="dialog" aria-modal="true" aria-labelledby="caseTitle">

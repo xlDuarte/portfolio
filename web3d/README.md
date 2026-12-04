@@ -11,7 +11,7 @@ Uma porta de entrada em three.js para o portfólio, em dois mundos no mesmo scro
   se aproxima) e se rasga ao longo da própria linha, com luz vermelha atrás. A fenda cobre a tela no corte, o azul vira
   vermelho e a câmera sobe sobre o outro mundo, onde as telas voltam à superfície como no começo. Com "reduzir
   movimento" ligado no sistema não há giro, dolly nem tremor: a virada vira um fade com a fenda.
-- **Mundo vermelho, indústria (24 projetos):** a mesma coreografia, com energia e física de processo; manutenção,
+- **Mundo vermelho, indústria (24 projetos):** o avatar troca de roupa no corte da virada; a mesma coreografia, com energia e física de processo; manutenção,
   materiais e vendas; operações e logística.
 
 Clicar numa tela faz a câmera girar por dentro dos anéis até ela e entrar na tela; o caso abre no caminho e, ao
@@ -43,7 +43,7 @@ src/App.tsx               a marcação (ids e classes que a cena procura)
 src/content/works.ts      os dois mundos de 24 projetos: tela, título, linha, descrição e link
 src/scene/                a cena (config com as fases do scroll e as paletas, shaders, mundo, figura, sobreposições, laço)
 public/works/             as 48 telas, 960 × 600, capturadas das páginas do site
-public/assets/            figura (glTF + idle), textura, montanha e mapa de rocha
+public/assets/            avatares (GLB por mundo), animação idle, montanha e mapa de rocha
 public/fonts/             Geist e Instrument Serif Italic (OFL)
 ```
 
@@ -53,6 +53,11 @@ aproxima. As fases do scroll ficam em `PHASE`, as cores de cada mundo em `PALETT
 mesmo arquivo. A onda de choque é desenhada pelo shader da pedra (`MOUNT_FS`), a fenda por `src/scene/fx.ts` e a
 matriz de pontos por `src/scene/dotmatrix.ts`.
 
+Para trocar o avatar: exporte do MetaPerson em GLB (LOD1) e rode `node tools/optimize-avatar.mjs entrada.glb
+public/assets/gabriel-auto.glb` (precisa de `@gltf-transform/core`, `functions`, `extensions` e `sharp`, fora do
+`package.json` do site). Um esqueleto com os mesmos nomes de osso reaproveita `idle.json`; outro esqueleto pede
+`tools/retarget_idle.py`, cuja origem é o `designer.json` do personagem anterior (no histórico do git, antes desta troca).
+
 Não rode `tsc -b` aqui: ele grava `.js` ao lado dos `.ts`, e o Vite resolve o `.js` primeiro. O `npm run build` usa
 `tsc --noEmit`.
 
@@ -60,8 +65,10 @@ Não rode `tsc -b` aqui: ele grava `.js` ao lado dos `.ts`, e o Vite resolve o `
 
 - Design e código da cena: modelo "marlen-portfolio" do uberdesigner.ai (ubernatural), adaptado com conteúdo, textos
   e telas próprios.
-- Personagem 3D: “Rp_nathan_animated_003_walking”, de raguilerar8980 no Sketchfab, licença CC BY 4.0
-  (https://sketchfab.com/3d-models/rp-nathan-animated-003-walking-6a557f8156ce4dff9427b23fcd79c2b2,
-  https://creativecommons.org/licenses/by/4.0/). Alterações: textura recolorida, o "Breathing Idle" da Mixamo
-  redirecionado ao rig e gravado em `public/assets/designer.json`.
+- Personagem 3D: avatar do Gabriel, feito no MetaPerson Creator (Avatar SDK) a partir de foto, uma roupa por mundo
+  (`public/assets/gabriel-auto.glb`, `gabriel-ind.glb`). Exportados em LOD1 e reduzidos para a web: sem as formas de
+  expressão facial, texturas em WebP de 256 a 1024 px, vértices quantizados (de ~20 e ~26 MB para ~2 MB cada).
+- Animação: "Breathing Idle" da Mixamo, redirecionada ao esqueleto do avatar (`public/assets/idle.json`, a mesma para
+  as duas roupas). Foi transferida do personagem anterior ("Rp_nathan_animated_003_walking", de raguilerar8980 no
+  Sketchfab, CC BY 4.0), que não é mais usado na cena.
 - three.js (MIT). Geist e Instrument Serif (SIL Open Font License 1.1).

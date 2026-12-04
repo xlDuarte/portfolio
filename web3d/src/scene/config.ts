@@ -4,8 +4,10 @@ export const CFG = {
   R: 12, arcGap: 0.07, ringGap: 0.9, baseY: 0.25, aspect: 1.6,
   speeds: [0.030, -0.026, 0.034],      // rad/s, alternating directions
   camEnd: { y: 1.7, z: 10.4, lookY: 3.1 },
-  model: 'assets/designer.json',        // glTF json + base64 buffer (packed to GLB in memory) + the baked idle
-  texture: 'assets/designer.jpg',
+  // Gabriel as a MetaPerson avatar, one outfit per world (blue: automotive, red: industrial); both share the rig and
+  // the idle (Mixamo "Breathing Idle", retargeted: curves only, 30 fps, loops)
+  models: ['assets/gabriel-auto.glb', 'assets/gabriel-ind.glb'],
+  idle: 'assets/idle.json',
   modelHeight: 3.96,                    // 220% of the first pass
   faceCamera: true,                     // he faces the viewer; false turns him to the works
 };
