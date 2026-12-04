@@ -21,6 +21,18 @@ export const CAM_TOP = STACK_TOP + CFG.R / (0.92 * TAN);    // top ring fills 92
 // and FLIP_END → 1 replays the hero and the descent in red.
 export const PHASE = { blueEnd: 0.40, flipEnd: 0.58 };
 
+// The four effects. Scroll windows are fractions of the turn f (0 → 1); times are seconds.
+export const FX = {
+  // clicking a screen: the camera swings round inside the rings and flies at it; the case opens on the way in
+  fly: { dist: 3.0, base: 0.8, perTurn: 0.5, openAt: 0.55 },
+  // the turn: the field of view widens while the camera closes in on its target (a dolly zoom), then the reverse
+  dolly: { max: 1.45, in: [0.10, 0.46], out: [0.54, 0.90] },
+  // the horizon tears along its own line, red light behind it; the tear covers the screen at the cut, then lets go
+  rift: { open: [0.30, 0.49], fade: [0.49, 0.60] },
+  // the end of the blue world: one pulse runs out over the ground from under the designer and lifts the rings as it passes
+  shock: { at: 0.985, rearm: 0.9, speed: 13, life: 3.4, bump: 0.35 },
+};
+
 // Each world's palette, in display space. Index 0 is the automotive world (blue), 1 the industrial one (red).
 export const PALETTE = {
   glow: [[0.18, 0.30, 0.91], [0.91, 0.25, 0.18]],     // #2e4de8 / #e8402e: ripples, rim, glow in every shader
