@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="laboratorio">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind">Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/" data-section-current>Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/laboratorio/">Laboratório</a></li><li aria-current="page">#103</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,19 +26,62 @@
   <p class="kicker">Laboratório comum · Projeto #103</p>
   <h1>Visão computacional em vídeo onboard</h1>
   <p class="lede">Rastreamento de pontos e fluxo óptico. Serve a câmeras de linha de produção e a vídeo onboard.</p>
-  
+  <div class="note"><strong>Dados reais, sem vídeo onboard.</strong> A calibração usa as fotos reais de tabuleiro de um par estéreo que acompanham o OpenCV (Apache 2.0). Vídeo onboard da F1 continua indisponível, como explica o aviso mais abaixo.</div>
 </section>
+<div class="wrap"><div class="ls" id="cb" data-state="loading">
+<section class="ls-section" aria-labelledby="cb-title">
+  <h2 id="cb-title">Calibração de câmera e movimento entre câmeras, com incerteza que se confere</h2>
+  <p class="ls-lede">Toda medida em vídeo, de velocidade a distância, passa pela calibração: distância focal, centro óptico e distorção da lente. Sem vídeo onboard autorizado, a página calibra um par estéreo real a partir das 13 fotos de tabuleiro de xadrez que acompanham o OpenCV. Também testa se a incerteza declarada bate com a dispersão observada.</p>
+  <dl class="ls-kpis">
+    <div><dt>Distância focal (± bootstrap por vista)</dt><dd data-k="fx">—</dd></div>
+    <div><dt>Erro de reprojeção da câmera esquerda</dt><dd data-k="rms">—</dd></div>
+    <div><dt>Base estéreo: estimativa conjunta</dt><dd data-k="base">—</dd></div>
+    <div><dt>Dispersão observada / prevista da base, vista a vista</dt><dd data-k="ratio">—</dd></div>
+  </dl>
+  <p class="ls-note" id="cb-kpi-note">Calibrando…</p>
+  <p class="ls-note" id="cb-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="cb-int-title">
+  <h2 id="cb-int-title">Parâmetros da câmera e três estimativas de incerteza</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Parâmetros intrínsecos"><table class="ls-table" id="cb-table"><caption>Câmera esquerda, método de Zhang com proporção fixa, como na calibração de referência que acompanha as imagens</caption></table></div>
+  <p class="ls-note" id="cb-int-note"></p>
+  <p class="ls-note">O desvio do OpenCV vem da curvatura da função de erro e supõe que cada canto tem ruído independente, igual ao erro de reprojeção. O bootstrap e o jackknife reamostram as vistas inteiras e capturam o que essa conta ignora: uma vista ruim, erro de modelo da lente. Quando eles saem mais largos, o desvio analítico subestima a incerteza.</p>
+</section>
+
+<section class="ls-section" aria-labelledby="cb-motion-title">
+  <h2 id="cb-motion-title">O movimento entre as câmeras é o mesmo em toda vista?</h2>
+  <p class="ls-note">As duas câmeras estão presas uma à outra, então a rotação e a translação entre elas não mudam de foto para foto. Estimada em cada par separadamente, pela pose do tabuleiro em cada câmera, a translação varia um pouco. Essa variação é a incerteza real de uma estimativa de movimento feita com uma vista. A previsão vem de propagar, por Monte Carlo, ruído nos cantos igual ao erro de reprojeção.</p>
+  <figure class="ls-chart"><svg id="cb-forest" viewBox="0 0 760 320" role="img" aria-labelledby="cb-forest-cap"></svg>
+    <figcaption id="cb-forest-cap">Base estéreo estimada em cada par (ponto) com ±2 desvios previstos pela propagação do ruído dos cantos (barra). Diferença em relação à estimativa conjunta dos 13 pares, em milímetros.</figcaption></figure>
+  <p class="ls-note" id="cb-motion-note"></p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Precisão de profundidade"><table class="ls-table" id="cb-depth"><caption>O que a calibração permite medir: incerteza da profundidade por estéreo, σ<sub>Z</sub> = Z²·σ<sub>d</sub>/(f·B)</caption></table></div>
+  <p class="ls-note" id="cb-depth-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="cb-method-title">
+  <h2 id="cb-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: os 13 pares left/right 01–14 (sem o 10) da pasta samples/data do OpenCV (Apache 2.0), tabuleiro de 9 × 6 cantos internos, 640 × 480. A câmera não é documentada. Os 25 mm por casa vêm do arquivo de calibração de referência que acompanha as imagens e são a única escala métrica.</li>
+    <li>Cantos por findChessboardCorners e refinamento subpixel; calibração por calibrateCameraExtended com proporção fixa; base estéreo por stereoCalibrate com os intrínsecos fixos; pose de cada vista por solvePnP.</li>
+    <li>Bootstrap de 300 reamostragens das vistas e jackknife deixando uma vista de fora; Monte Carlo de 300 perturbações dos cantos por vista.</li>
+    <li>Isto é calibração em bancada, não vídeo onboard. Em vídeo, a calibração é o primeiro passo; o movimento entre quadros sai da mesma geometria, com pontos naturais da cena no lugar dos cantos do tabuleiro, e com incerteza maior.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/build_perception_6b.py 103</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/perception/calibration.py">Código em perception/calibration.py</a> · <a href="https://github.com/opencv/opencv/tree/4.x/samples/data">Imagens do OpenCV</a> · <a href="/data/perception-6b.json">Resultados em JSON</a></details>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><section data-lab="103" id="demo"><h2>Fonte necessária</h2><p>FastF1 e OpenF1 não distribuem frames de vídeo onboard. O rastreamento óptico exige um vídeo autorizado, metadados de câmera e calibração. A demonstração com imagens geradas foi desativada.</p><p role="status">Sem dados adequados disponíveis para executar esta análise.</p></section><p><a href="/motorsport/f1-pip/">Consultar modelos com dados reais da F1 ↗</a></p></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #103</li><li>Aplicação: Inspeção de linha e vídeo de pista</li></ul>
+    <ul><li>Projeto #103</li><li>Aplicação: Inspeção de linha e vídeo de pista</li><li>Fotos reais de calibração (OpenCV)</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/11-motorsport-f1-mlops/103-motorsport-onboard-video-feature-tracking-motion-calibration">Pasta do projeto no GitHub</a></li></ul>
   </aside>
 </div>
 <div class="wrap"></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>

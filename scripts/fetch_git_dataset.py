@@ -2,6 +2,7 @@
 
     python scripts/fetch_git_dataset.py uhcs     # 961 SEM micrographs of ultrahigh carbon steel (317 MB)
     python scripts/fetch_git_dataset.py neu      # 1,800 NEU steel surface defect images (78 MB)
+    python scripts/fetch_git_dataset.py kitti    # KITTI tracking labels, calibration and PointRCNN detections (15 MB)
 
 Reads data/<name>/manifest.json (mirror, mirror_commit, paths, verify), fetches only those paths at that commit
 into data/external/<name>/ (ignored by git) and checks the hashes. Re-running is cheap when the files are there.
@@ -34,9 +35,10 @@ def verify(name: str, dest: Path, man: dict) -> None:
         if bad or n != man["expected"]["micrographs"]:
             raise SystemExit(f"uhcs: {len(bad)} files differ from the mirror manifest, {n} micrographs listed")
     else:
-        files = sorted(p for d in man["paths"] for p in (dest / d).rglob("*") if p.is_file())
+        files = sorted(p for d in man["paths"] for p in ([dest / d] if (dest / d).is_file() else (dest / d).rglob("*"))
+                       if p.is_file())
         listing = "".join(f"{p.relative_to(dest)}\t{sha(p)}\n" for p in files)
-        if hashlib.sha256(listing.encode()).hexdigest() != v["listing_sha256"] or len(files) != man["expected"]["images"]:
+        if hashlib.sha256(listing.encode()).hexdigest() != v["listing_sha256"] or len(files) != man["expected"].get("files", man["expected"].get("images")):
             raise SystemExit(f"{name}: files differ from data/{name}/manifest.json")
 
 

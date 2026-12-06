@@ -1,0 +1,42 @@
+<div class="ls" id="cb" data-state="loading">
+<section class="ls-section" aria-labelledby="cb-title">
+  <h2 id="cb-title">Calibração de câmera e movimento entre câmeras, com incerteza que se confere</h2>
+  <p class="ls-lede">Toda medida em vídeo, de velocidade a distância, passa pela calibração: distância focal, centro óptico e distorção da lente. Sem vídeo onboard autorizado, a página calibra um par estéreo real a partir das 13 fotos de tabuleiro de xadrez que acompanham o OpenCV. Também testa se a incerteza declarada bate com a dispersão observada.</p>
+  <dl class="ls-kpis">
+    <div><dt>Distância focal (± bootstrap por vista)</dt><dd data-k="fx">—</dd></div>
+    <div><dt>Erro de reprojeção da câmera esquerda</dt><dd data-k="rms">—</dd></div>
+    <div><dt>Base estéreo: estimativa conjunta</dt><dd data-k="base">—</dd></div>
+    <div><dt>Dispersão observada / prevista da base, vista a vista</dt><dd data-k="ratio">—</dd></div>
+  </dl>
+  <p class="ls-note" id="cb-kpi-note">Calibrando…</p>
+  <p class="ls-note" id="cb-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="cb-int-title">
+  <h2 id="cb-int-title">Parâmetros da câmera e três estimativas de incerteza</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Parâmetros intrínsecos"><table class="ls-table" id="cb-table"><caption>Câmera esquerda, método de Zhang com proporção fixa, como na calibração de referência que acompanha as imagens</caption></table></div>
+  <p class="ls-note" id="cb-int-note"></p>
+  <p class="ls-note">O desvio do OpenCV vem da curvatura da função de erro e supõe que cada canto tem ruído independente, igual ao erro de reprojeção. O bootstrap e o jackknife reamostram as vistas inteiras e capturam o que essa conta ignora: uma vista ruim, erro de modelo da lente. Quando eles saem mais largos, o desvio analítico subestima a incerteza.</p>
+</section>
+
+<section class="ls-section" aria-labelledby="cb-motion-title">
+  <h2 id="cb-motion-title">O movimento entre as câmeras é o mesmo em toda vista?</h2>
+  <p class="ls-note">As duas câmeras estão presas uma à outra, então a rotação e a translação entre elas não mudam de foto para foto. Estimada em cada par separadamente, pela pose do tabuleiro em cada câmera, a translação varia um pouco. Essa variação é a incerteza real de uma estimativa de movimento feita com uma vista. A previsão vem de propagar, por Monte Carlo, ruído nos cantos igual ao erro de reprojeção.</p>
+  <figure class="ls-chart"><svg id="cb-forest" viewBox="0 0 760 320" role="img" aria-labelledby="cb-forest-cap"></svg>
+    <figcaption id="cb-forest-cap">Base estéreo estimada em cada par (ponto) com ±2 desvios previstos pela propagação do ruído dos cantos (barra). Diferença em relação à estimativa conjunta dos 13 pares, em milímetros.</figcaption></figure>
+  <p class="ls-note" id="cb-motion-note"></p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Precisão de profundidade"><table class="ls-table" id="cb-depth"><caption>O que a calibração permite medir: incerteza da profundidade por estéreo, σ<sub>Z</sub> = Z²·σ<sub>d</sub>/(f·B)</caption></table></div>
+  <p class="ls-note" id="cb-depth-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="cb-method-title">
+  <h2 id="cb-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: os 13 pares left/right 01–14 (sem o 10) da pasta samples/data do OpenCV (Apache 2.0), tabuleiro de 9 × 6 cantos internos, 640 × 480. A câmera não é documentada. Os 25 mm por casa vêm do arquivo de calibração de referência que acompanha as imagens e são a única escala métrica.</li>
+    <li>Cantos por findChessboardCorners e refinamento subpixel; calibração por calibrateCameraExtended com proporção fixa; base estéreo por stereoCalibrate com os intrínsecos fixos; pose de cada vista por solvePnP.</li>
+    <li>Bootstrap de 300 reamostragens das vistas e jackknife deixando uma vista de fora; Monte Carlo de 300 perturbações dos cantos por vista.</li>
+    <li>Isto é calibração em bancada, não vídeo onboard. Em vídeo, a calibração é o primeiro passo; o movimento entre quadros sai da mesma geometria, com pontos naturais da cena no lugar dos cantos do tabuleiro, e com incerteza maior.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/build_perception_6b.py 103</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/perception/calibration.py">Código em perception/calibration.py</a> · <a href="https://github.com/opencv/opencv/tree/4.x/samples/data">Imagens do OpenCV</a> · <a href="/data/perception-6b.json">Resultados em JSON</a></details>
+</section>
+</div>

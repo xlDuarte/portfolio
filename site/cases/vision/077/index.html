@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/vision/">Visão computacional</a></li><li aria-current="page">#077</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,19 +26,56 @@
   <p class="kicker">Industrial · Visão computacional · Projeto #077</p>
   <h1>Reconhecimento de Sinalização para AGVs e Sistemas ADAS</h1>
   <p class="lede">Identificação de placas de limite de velocidade, pare e rotas demarcadas para veículos autônomos.</p>
-  <div class="note">Imagens e rótulos exclusivamente SINTÉTICOS. Demonstração executável, não detector homologado para inspeção industrial, segurança do trabalho, OCR em relevo ou monitoramento de pessoas.</div>
+  <div class="note"><strong>Dados reais e sintéticos, separados.</strong> A geometria de distância é testada em carros reais do KITTI contra a distância medida pelo LiDAR. A demonstração original, mais abaixo, usa imagens e rótulos exclusivamente SINTÉTICOS.</div>
 </section>
+<div class="wrap"><div class="ls" id="md" data-state="loading">
+<section class="ls-section" aria-labelledby="md-title">
+  <h2 id="md-title">A que distância está o veículo? Duas geometrias com uma câmera só</h2>
+  <p class="ls-lede">Um AGV ou um sistema ADAS com uma câmera não mede distância: estima. Há dois caminhos geométricos. Pelo tamanho aparente, um objeto de altura conhecida H ocupa f·H/Z pixels. Pelo plano do chão, a base do objeto toca a pista, e a homografia entre a imagem e o chão converte a linha da imagem em distância. A página testa os dois contra a distância medida pelo LiDAR em milhares de carros reais do KITTI.</p>
+  <dl class="ls-kpis">
+    <div><dt>Dentro de ±10 %, pelo tamanho aparente</dt><dd data-k="size10">—</dd></div>
+    <div><dt>Dentro de ±10 %, pelo plano do chão</dt><dd data-k="ground10">—</dd></div>
+    <div><dt>Erro típico pelo tamanho / previsto pela variação da altura dos carros</dt><dd data-k="sizesd">—</dd></div>
+    <div><dt>Erro típico pelo chão, de 30 a 40 m</dt><dd data-k="groundfar">—</dd></div>
+  </dl>
+  <p class="ls-note" id="md-kpi-note">Carregando os rótulos…</p>
+  <p class="ls-note" id="md-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="md-phys-title">
+  <h2 id="md-phys-title">De onde vem o erro de cada método</h2>
+  <p class="ls-note">Pelo tamanho, Z = f·H/h. Se a altura dos carros varia em torno de H com desvio relativo σ<sub>H</sub>/H, o erro relativo da distância é esse mesmo σ<sub>H</sub>/H em qualquer distância. Pelo chão, Z = f·h<sub>c</sub>/(v − c<sub>v</sub>), com h<sub>c</sub> a altura da câmera e v a linha da base do carro. Uma inclinação θ entre a pista e a câmera (rampa, lombada, arfagem do veículo) desloca o horizonte, e o erro relativo cresce com a distância, como Z·θ/h<sub>c</sub>. A previsão, então, é erro constante para o tamanho e crescente para o chão.</p>
+  <figure class="ls-chart"><svg id="md-sd" viewBox="0 0 760 300" role="img" aria-labelledby="md-sd-cap"></svg>
+    <figcaption id="md-sd-cap">Erro relativo típico (desvio robusto, 1,4826 × desvio absoluto mediano) por faixa de distância do LiDAR, nas sequências de validação. Linhas tracejadas: previsões feitas só com as sequências de treino (variação da altura dos carros; inclinação efetiva ajustada).</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Erro por faixa de distância"><table class="ls-table" id="md-table"><caption>Viés (mediana) e erro típico relativos por faixa de distância, com as caixas anotadas e com o ruído de caixa medido no detector</caption></table></div>
+  <p class="ls-note" id="md-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="md-method-title">
+  <h2 id="md-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: rótulos das 21 sequências de treino do KITTI Tracking (caixa 2D na imagem e posição 3D anotada sobre o LiDAR) e a calibração de cada sequência (distância focal e centro óptico da câmera colorida esquerda). Só carros inteiros na imagem, pouco ocultos, com caixa de mais de 25 px de altura e até 50 m.</li>
+    <li>A altura típica dos carros, a altura da câmera e uma correção de escala log-linear para cada método saem das 10 sequências de treino; os números da página são das 11 de validação.</li>
+    <li>A referência é a distância do centro da caixa 3D anotada. A base da caixa 2D toca a pista no ponto mais próximo do carro, e não no centro; a correção ajustada no treino absorve essa diferença média.</li>
+    <li>Ruído de detector: as bordas superior e inferior de cada caixa recebem um desvio sorteado entre os desvios reais do PointRCNN em relação às anotações no treino.</li>
+    <li>Aqui o objeto de tamanho conhecido é o carro. A mesma conta vale para uma placa de sinalização de dimensões normalizadas, com erro menor, porque placas não variam de tamanho como carros. O reconhecimento das placas fica para outra página.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_git_dataset.py kitti
+python scripts/build_perception_6b.py 077</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/scripts/build_perception_6b.py">Código em scripts/build_perception_6b.py</a> · <a href="https://www.cvlibs.net/datasets/kitti/eval_tracking.php">KITTI Tracking</a> · <a href="/data/perception-6b.json">Resultados em JSON</a></details>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><section data-evidence><h2>Resultados calculados</h2><p class="small muted">Gerado pelo próprio código do projeto e salvo em <code>metrics.json</code> ao lado desta página.</p><figure class="scene"><img src="input.png" alt="Imagem sintética de entrada gerada pelo projeto" width="240" height="240"><figcaption class="small muted">Imagem de entrada gerada pelo código (sintética).</figcaption></figure><dl class="metrics"><div><dt>Polygon corners</dt><dd>8</dd></div><div><dt>Colored area px</dt><dd>3536</dd></div></dl><ul><li><strong>Origem dos dados:</strong> SYNTHETIC OpenCV-rendered images</li><li><strong>Limitações:</strong> No field images, production detection metrics or safety certification</li><li><strong>sign:</strong> stop</li><li><strong>method:</strong> OpenCV HSV + contour polygons</li></ul></section><p><strong>Implementação:</strong> OpenCV HSV + polígonos.</p><h2>Executar e verificar</h2><pre class="mono" tabindex="0">python -m pip install -r requirements/vision.txt</pre></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #077</li><li>Visão computacional</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #077</li><li>Visão computacional</li><li>Exercício técnico</li><li>Rótulos reais (KITTI) + demonstração sintética</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/08-vision/077-agv-adas-traffic-sign-recognition">Pasta do projeto no GitHub</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><a href="/cases/vision/076/"><span class="small muted">Anterior</span>#076 Detecção de Trincas Superficiais, Porosidade e Oxidação</a><a class="next" href="/cases/vision/078/"><span class="small muted">Próximo</span>#078 Classificação Automática de Sucata Metálica e Resíduos</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>

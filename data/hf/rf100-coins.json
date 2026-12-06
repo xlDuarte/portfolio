@@ -1,0 +1,24 @@
+{
+  "repo_id": "Francesco/coins-1apki",
+  "title": "Roboflow 100 — coins: fotos de celular de moedas sobre feltro, mesa e papel, uma caixa por moeda (COCO); a divisão de teste tem 960 fotos com 3 a 9 moedas",
+  "projects": [
+    73
+  ],
+  "license": "CC BY 4.0",
+  "license_note": "O dataset_info.json do Hub declara CC BY 4.0 (exportação da Roboflow em 25/07/2022). Imagens redimensionadas pela Roboflow para 640×640 com esticamento, sem aumento de dados.",
+  "redistribute": false,
+  "source": {
+    "original": "https://universe.roboflow.com/object-detection/coins-1apki",
+    "citation": "Ciaglia, F.; Zuppichini, F. S.; Guerrie, P.; McQuade, M.; Solawetz, J. Roboflow 100: A Rich, Multi-Domain Object Detection Benchmark. arXiv:2211.13523, 2022"
+  },
+  "expected": {
+    "test": 1599
+  },
+  "include": [
+    "data/test-*.parquet"
+  ],
+  "revision": "ec1591c4dd8fd3f93a2060a5a5a2a181c8d4e190",
+  "tree_sha256": "aaf79d5226dcd92a487187240ddbae6342728cb678df09ec4e55341352a331f4",
+  "n_files": 1,
+  "bytes": 58674158
+}
