@@ -1,0 +1,49 @@
+<div class="ls" id="tk" data-state="loading">
+<section class="ls-section" aria-labelledby="tk-title">
+  <h2 id="tk-title">Rastreamento de veículos em vídeo real: o que o filtro de Kalman acrescenta</h2>
+  <p class="ls-lede">Rastrear é dar a cada veículo o mesmo número em todos os quadros. Um detector diz onde há carros em cada quadro; o rastreador decide qual caixa de agora é qual caixa de antes. A página compara três formas de fazer essa associação com as mesmas detecções, em sequências reais de rua do KITTI: a do projeto original (centroide mais próximo), a sobreposição de caixas (IoU) e o SORT, que prevê onde cada carro estará com um filtro de Kalman.</p>
+  <dl class="ls-kpis">
+    <div><dt>MOTA do SORT na validação (IC 95 %)</dt><dd data-k="mota">—</dd></div>
+    <div><dt>Trocas de identidade: centroide → SORT</dt><dd data-k="idsw">—</dd></div>
+    <div><dt>Ganho de MOTA do SORT sobre o centroide (IC 95 %)</dt><dd data-k="gain">—</dd></div>
+    <div><dt>NIS médio do filtro (consistente: 4)</dt><dd data-k="nis">—</dd></div>
+  </dl>
+  <p class="ls-note" id="tk-kpi-note">Carregando as sequências…</p>
+  <p class="ls-note" id="tk-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="tk-res-title">
+  <h2 id="tk-res-title">Mesmas detecções, três associações</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Resultados por rastreador"><table class="ls-table" id="tk-table"><caption>Métricas CLEAR MOT nas 11 sequências de validação; parâmetros escolhidos nas 10 de treino</caption></table></div>
+  <p class="ls-note" id="tk-note"></p>
+  <p class="ls-note">MOTA = 1 − (falsos negativos + falsos positivos + trocas de identidade) / carros anotados. Com detecções desta qualidade, os erros de detecção pesam mais que os de identidade na MOTA. A diferença entre os rastreadores está nas trocas de identidade, que dizem se um caminhão contado na entrada do pátio é o mesmo contado na doca.</p>
+</section>
+
+<section class="ls-section" aria-labelledby="tk-drop-title">
+  <h2 id="tk-drop-title">Quando o detector falha</h2>
+  <figure class="ls-chart"><svg id="tk-drop" viewBox="0 0 760 280" role="img" aria-labelledby="tk-drop-cap"></svg>
+    <figcaption id="tk-drop-cap">Trocas de identidade na validação quando cada detecção é apagada ao acaso com a probabilidade do eixo horizontal (oclusão, poeira, falha do detector). Parâmetros mantidos como foram escolhidos sem falhas.</figcaption></figure>
+  <p class="ls-note" id="tk-drop-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="tk-nis-title">
+  <h2 id="tk-nis-title">O filtro é consistente com os dados?</h2>
+  <p class="ls-note">O ruído de medição e o de processo do filtro não foram chutados: saem das sequências de treino, das diferenças entre detecção e anotação e das segundas diferenças das trajetórias anotadas. Se o modelo de velocidade constante e esses ruídos estivessem certos, a inovação normalizada ao quadrado (NIS) de cada atualização seguiria uma qui-quadrado com 4 graus de liberdade.</p>
+  <figure class="ls-chart"><svg id="tk-nis" viewBox="0 0 760 280" role="img" aria-labelledby="tk-nis-cap"></svg>
+    <figcaption id="tk-nis-cap">Quantis do NIS observado contra os quantis da qui-quadrado com 4 graus de liberdade; a diagonal é o filtro consistente. Escala logarítmica nos dois eixos.</figcaption></figure>
+  <p class="ls-note" id="tk-nis-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="tk-method-title">
+  <h2 id="tk-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: 21 sequências de treino do KITTI Tracking (Geiger et al., 2012), rótulos anotados sobre a nuvem de pontos do LiDAR, câmera colorida esquerda a 10 quadros por segundo. Detecções de carro do PointRCNN publicadas pelo AB3DMOT (Weng et al., 2020). A divisão treino/validação é a do AB3DMOT.</li>
+    <li>O PointRCNN usa o LiDAR e pode ter sido treinado em cenas que se sobrepõem a estas sequências; a qualidade das detecções aqui é otimista. O que a página mede é a associação, igual para os três rastreadores.</li>
+    <li>Avaliação CLEAR MOT com as regras 2D do KITTI reimplementadas: carros, IoU ≥ 0,5; vans, carros truncados ou muito ocultos, caixas de até 25 px e regiões DontCare não contam a favor nem contra. Segue as regras, mas não é o servidor oficial, e os números não entram no ranking.</li>
+    <li>Limiar de confiança, idade máxima da trilha, IoU mínima, confirmação e modelo de ruído escolhidos por busca em grade nas sequências de treino; intervalos por bootstrap das sequências de validação.</li>
+    <li>A câmera do KITTI anda junto com o carro. Num pátio com câmera fixa, o movimento na imagem é mais simples, e o modelo de velocidade constante tende a se ajustar melhor.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_git_dataset.py kitti
+python scripts/build_perception_6b.py 079</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/perception/tracking.py">Código em perception/tracking.py</a> · <a href="https://www.cvlibs.net/datasets/kitti/eval_tracking.php">KITTI Tracking</a> · <a href="/data/perception-6b.json">Resultados em JSON</a></details>
+</section>
+</div>

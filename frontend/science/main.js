@@ -32,6 +32,10 @@ const pages = [
   ['mc', () => import('./materials6a.js').then(m => ({ init: m.initMicro }))],
   ['sd', () => import('./materials6a.js').then(m => ({ init: m.initSurface }))],
   ['xr', () => import('./materials6a.js').then(m => ({ init: m.initXray }))],
+  ['tk', () => import('./perception6b.js').then(m => ({ init: m.initTrack }))],
+  ['md', () => import('./perception6b.js').then(m => ({ init: m.initDistance }))],
+  ['cb', () => import('./perception6b.js').then(m => ({ init: m.initCalib }))],
+  ['ct', () => import('./perception6b.js').then(m => ({ init: m.initCount }))],
 ];
 for (const [id, load] of pages) {
   const root = document.getElementById(id);

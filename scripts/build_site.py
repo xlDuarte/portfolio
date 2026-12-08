@@ -1067,6 +1067,26 @@ REAL_SECTIONS = {
                  "banco NEU de defeitos de superfície de aço laminado a quente. A demonstração original, mais abaixo, usa "
                  "imagens e rótulos exclusivamente SINTÉTICOS.",
          "fact": "Imagens reais (NEU) + demonstração sintética"},
+    79: {"fragment": ROOT / "scripts" / "fragments" / "079-kitti.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> A análise principal usa sequências reais de rua do "
+                 "KITTI Tracking, com rótulos anotados no LiDAR e detecções publicadas. A demonstração original, mais abaixo, "
+                 "usa imagens e rótulos exclusivamente SINTÉTICOS.",
+         "fact": "Sequências reais (KITTI) + demonstração sintética"},
+    77: {"fragment": ROOT / "scripts" / "fragments" / "077-distance.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> A geometria de distância é testada em carros reais do "
+                 "KITTI contra a distância medida pelo LiDAR. A demonstração original, mais abaixo, usa imagens e rótulos "
+                 "exclusivamente SINTÉTICOS.",
+         "fact": "Rótulos reais (KITTI) + demonstração sintética"},
+    73: {"fragment": ROOT / "scripts" / "fragments" / "073-coins.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> A contagem é medida em fotos reais de moedas com a "
+                 "contagem anotada (Roboflow 100, CC BY 4.0). A demonstração original, mais abaixo, usa imagens e rótulos "
+                 "exclusivamente SINTÉTICOS.",
+         "fact": "Fotos reais (Roboflow 100) + demonstração sintética"},
+    103: {"fragment": ROOT / "scripts" / "fragments" / "103-calibration.html",
+          "note": "<strong>Dados reais, sem vídeo onboard.</strong> A calibração usa as fotos reais de tabuleiro de um par "
+                  "estéreo que acompanham o OpenCV (Apache 2.0). Vídeo onboard da F1 continua indisponível, como explica "
+                  "o aviso mais abaixo.",
+          "fact": "Fotos reais de calibração (OpenCV)"},
     105: {"fragment": ROOT / "scripts" / "fragments" / "105-xray.html",
           "note": "<strong>Simulação física, não dado real.</strong> Sem radiografias reais autorizadas de peças, as "
                   "imagens são formadas pela lei de Beer–Lambert com o coeficiente de atenuação do alumínio medido pelo "

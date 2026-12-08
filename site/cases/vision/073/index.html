@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/vision/">Visão computacional</a></li><li aria-current="page">#073</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,19 +26,60 @@
   <p class="kicker">Industrial · Visão computacional · Projeto #073</p>
   <h1>Detecção e Contagem de Peças Forjadas e Estampadas</h1>
   <p class="lede">Localização via bounding-box e verificação dimensional de componentes na esteira.</p>
-  <div class="note">Imagens e rótulos exclusivamente SINTÉTICOS. Demonstração executável, não detector homologado para inspeção industrial, segurança do trabalho, OCR em relevo ou monitoramento de pessoas.</div>
+  <div class="note"><strong>Dados reais e sintéticos, separados.</strong> A contagem é medida em fotos reais de moedas com a contagem anotada (Roboflow 100, CC BY 4.0). A demonstração original, mais abaixo, usa imagens e rótulos exclusivamente SINTÉTICOS.</div>
 </section>
+<div class="wrap"><div class="ls" id="ct" data-state="loading">
+<section class="ls-section" aria-labelledby="ct-title">
+  <h2 id="ct-title">Contagem de peças por foto: o problema das peças encostadas</h2>
+  <p class="ls-lede">Contar peças numa bancada parece trivial: separar as peças do fundo e contar as manchas. O erro aparece quando duas peças se encostam e viram uma mancha só. A transformada de distância com watershed separa discos encostados pela geometria. A página mede o ganho em fotos reais de moedas, que são discos de metal estampados, com a contagem anotada de cada foto.</p>
+  <dl class="ls-kpis">
+    <div><dt>Erro médio por foto, componentes → watershed</dt><dd data-k="mae">—</dd></div>
+    <div><dt>Nas fotos com moedas encostadas</dt><dd data-k="contact">—</dd></div>
+    <div><dt>Fotos contadas exatamente (watershed)</dt><dd data-k="exact">—</dd></div>
+    <div><dt>Ganho nas encostadas (IC 95 %)</dt><dd data-k="gain">—</dd></div>
+  </dl>
+  <p class="ls-note" id="ct-kpi-note">Carregando as fotos…</p>
+  <p class="ls-note" id="ct-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="ct-geo-title">
+  <h2 id="ct-geo-title">Por que a transformada de distância separa discos</h2>
+  <p class="ls-note">A transformada de distância dá a cada pixel da peça a distância até o fundo. Num disco isolado, o máximo fica no centro e vale o raio. Dois discos encostados formam um vale entre dois picos, com uma garganta mais estreita que os dois raios. Cada pico com pelo menos meio raio de altura e a 0,7 raio de outro pico vira uma semente, e o watershed divide a mancha entre as sementes. A área dividida pela área típica de uma peça é o atalho comum na indústria, mas falha quando as peças têm tamanhos diferentes ou a perspectiva muda o tamanho aparente.</p>
+  <div class="ls-figs" id="ct-figs"></div>
+  <p class="ls-note">Fotos do conjunto coins do Roboflow 100 (CC BY 4.0), do subconjunto de avaliação, escolhidas entre as que o watershed conta certo e os componentes não: ilustram o mecanismo, não são amostra do desempenho. Em vermelho, o que a segmentação separa do fundo; pontos brancos, as sementes do watershed.</p>
+</section>
+
+<section class="ls-section" aria-labelledby="ct-res-title">
+  <h2 id="ct-res-title">Erro de contagem por método</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Erro de contagem"><table class="ls-table" id="ct-table"><caption>Erro absoluto médio por foto (IC 95 % por bootstrap das fotos), viés e fotos contadas exatamente, no subconjunto de avaliação</caption></table></div>
+  <p class="ls-note" id="ct-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="ct-method-title">
+  <h2 id="ct-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: divisão de teste do conjunto coins do Roboflow 100 (Ciaglia et al., 2022; CC BY 4.0), fotos de celular redimensionadas para 640 × 640 com esticamento. Usadas as fotos que só têm moedas, três ou mais. As fotos com uma moeda em close e as de parafusos sobre aglomerado ficam fora, porque não são um problema de contagem.</li>
+    <li>Fundo: distância de cor em CIELAB até um filtro de mediana de 61 px, limiar em k desvios robustos. Manchas pequenas, que tocam a borda ou pouco convexas são descartadas.</li>
+    <li>Parâmetros (k, área mínima, convexidade mínima) escolhidos para cada método num sorteio de 30 % das fotos; os números são dos outros 70 %. Moedas encostadas: duas caixas anotadas a até 2 px uma da outra.</li>
+    <li>Fotos tiradas em sequência na mesma mesa se parecem, e o sorteio não as separa. Com só três parâmetros por método, o risco de sobreajuste é pequeno, mas existe.</li>
+    <li>O erro que sobra é de iluminação e perspectiva, não de contato: moedas foscas sobre madeira se perdem no fundo, e moedas distantes ficam abaixo da área mínima. As anotações também podem ter moedas esquecidas.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch rf100-coins
+python scripts/build_perception_6b.py 073</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/perception/counting.py">Código em perception/counting.py</a> · <a href="https://universe.roboflow.com/object-detection/coins-1apki">Conjunto coins (Roboflow 100)</a> · <a href="/data/perception-6b.json">Resultados em JSON</a></details>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><section data-evidence><h2>Resultados calculados</h2><p class="small muted">Gerado pelo próprio código do projeto e salvo em <code>metrics.json</code> ao lado desta página.</p><figure class="scene"><img src="input.png" alt="Imagem sintética de entrada gerada pelo projeto" width="240" height="240"><figcaption class="small muted">Imagem de entrada gerada pelo código (sintética).</figcaption></figure><dl class="metrics"><div><dt>count</dt><dd>5</dd></div></dl><ul><li><strong>Origem dos dados:</strong> SYNTHETIC OpenCV-rendered images</li><li><strong>Limitações:</strong> No field images, production detection metrics or safety certification</li><li><strong>method:</strong> OpenCV binary segmentation and contours</li></ul></section><p><strong>Implementação:</strong> OpenCV findContours.</p><h2>Executar e verificar</h2><pre class="mono" tabindex="0">python -m pip install -r requirements/vision.txt</pre></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #073</li><li>Visão computacional</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #073</li><li>Visão computacional</li><li>Exercício técnico</li><li>Fotos reais (Roboflow 100) + demonstração sintética</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/08-vision/073-forged-stamped-part-detection">Pasta do projeto no GitHub</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><a href="/cases/vision/072/"><span class="small muted">Anterior</span>#072 Interface HMI sem Toque por Gestos para Operadores</a><a class="next" href="/cases/vision/074/"><span class="small muted">Próximo</span>#074 Monitoramento de Fadiga e Atenção em Operadores/Frota</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>

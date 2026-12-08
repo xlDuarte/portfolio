@@ -1,0 +1,36 @@
+<div class="ls" id="md" data-state="loading">
+<section class="ls-section" aria-labelledby="md-title">
+  <h2 id="md-title">A que distância está o veículo? Duas geometrias com uma câmera só</h2>
+  <p class="ls-lede">Um AGV ou um sistema ADAS com uma câmera não mede distância: estima. Há dois caminhos geométricos. Pelo tamanho aparente, um objeto de altura conhecida H ocupa f·H/Z pixels. Pelo plano do chão, a base do objeto toca a pista, e a homografia entre a imagem e o chão converte a linha da imagem em distância. A página testa os dois contra a distância medida pelo LiDAR em milhares de carros reais do KITTI.</p>
+  <dl class="ls-kpis">
+    <div><dt>Dentro de ±10 %, pelo tamanho aparente</dt><dd data-k="size10">—</dd></div>
+    <div><dt>Dentro de ±10 %, pelo plano do chão</dt><dd data-k="ground10">—</dd></div>
+    <div><dt>Erro típico pelo tamanho / previsto pela variação da altura dos carros</dt><dd data-k="sizesd">—</dd></div>
+    <div><dt>Erro típico pelo chão, de 30 a 40 m</dt><dd data-k="groundfar">—</dd></div>
+  </dl>
+  <p class="ls-note" id="md-kpi-note">Carregando os rótulos…</p>
+  <p class="ls-note" id="md-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="md-phys-title">
+  <h2 id="md-phys-title">De onde vem o erro de cada método</h2>
+  <p class="ls-note">Pelo tamanho, Z = f·H/h. Se a altura dos carros varia em torno de H com desvio relativo σ<sub>H</sub>/H, o erro relativo da distância é esse mesmo σ<sub>H</sub>/H em qualquer distância. Pelo chão, Z = f·h<sub>c</sub>/(v − c<sub>v</sub>), com h<sub>c</sub> a altura da câmera e v a linha da base do carro. Uma inclinação θ entre a pista e a câmera (rampa, lombada, arfagem do veículo) desloca o horizonte, e o erro relativo cresce com a distância, como Z·θ/h<sub>c</sub>. A previsão, então, é erro constante para o tamanho e crescente para o chão.</p>
+  <figure class="ls-chart"><svg id="md-sd" viewBox="0 0 760 300" role="img" aria-labelledby="md-sd-cap"></svg>
+    <figcaption id="md-sd-cap">Erro relativo típico (desvio robusto, 1,4826 × desvio absoluto mediano) por faixa de distância do LiDAR, nas sequências de validação. Linhas tracejadas: previsões feitas só com as sequências de treino (variação da altura dos carros; inclinação efetiva ajustada).</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Erro por faixa de distância"><table class="ls-table" id="md-table"><caption>Viés (mediana) e erro típico relativos por faixa de distância, com as caixas anotadas e com o ruído de caixa medido no detector</caption></table></div>
+  <p class="ls-note" id="md-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="md-method-title">
+  <h2 id="md-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: rótulos das 21 sequências de treino do KITTI Tracking (caixa 2D na imagem e posição 3D anotada sobre o LiDAR) e a calibração de cada sequência (distância focal e centro óptico da câmera colorida esquerda). Só carros inteiros na imagem, pouco ocultos, com caixa de mais de 25 px de altura e até 50 m.</li>
+    <li>A altura típica dos carros, a altura da câmera e uma correção de escala log-linear para cada método saem das 10 sequências de treino; os números da página são das 11 de validação.</li>
+    <li>A referência é a distância do centro da caixa 3D anotada. A base da caixa 2D toca a pista no ponto mais próximo do carro, e não no centro; a correção ajustada no treino absorve essa diferença média.</li>
+    <li>Ruído de detector: as bordas superior e inferior de cada caixa recebem um desvio sorteado entre os desvios reais do PointRCNN em relação às anotações no treino.</li>
+    <li>Aqui o objeto de tamanho conhecido é o carro. A mesma conta vale para uma placa de sinalização de dimensões normalizadas, com erro menor, porque placas não variam de tamanho como carros. O reconhecimento das placas fica para outra página.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_git_dataset.py kitti
+python scripts/build_perception_6b.py 077</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/scripts/build_perception_6b.py">Código em scripts/build_perception_6b.py</a> · <a href="https://www.cvlibs.net/datasets/kitti/eval_tracking.php">KITTI Tracking</a> · <a href="/data/perception-6b.json">Resultados em JSON</a></details>
+</section>
+</div>

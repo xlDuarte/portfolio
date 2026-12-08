@@ -1,0 +1,25 @@
+{
+  "source": "KITTI Multi-Object Tracking, treino (21 sequências): rótulos 2D/3D anotados com LiDAR, calibração das câmeras, e detecções PointRCNN publicadas pelo AB3DMOT",
+  "citation": "A. Geiger, P. Lenz, R. Urtasun, Are we ready for autonomous driving? The KITTI vision benchmark suite, CVPR 2012. Detecções: X. Weng, J. Wang, D. Held, K. Kitani, 3D Multi-Object Tracking: A Baseline and New Evaluation Metrics, IROS 2020",
+  "license": "Rótulos e calibração do KITTI: CC BY-NC-SA 3.0. Detecções e código do AB3DMOT: licença acadêmica não comercial",
+  "canonical_url": "https://www.cvlibs.net/datasets/kitti/eval_tracking.php",
+  "mirror": "https://github.com/xinshuoweng/AB3DMOT",
+  "mirror_commit": "61f3bd72574093e367916c757b4747ca445f978c",
+  "paths": [
+    "scripts/KITTI/label",
+    "scripts/KITTI/evaluate_tracking.seqmap.val",
+    "data/KITTI/detection/pointrcnn_Car_val",
+    "data/KITTI/mini/training/calib"
+  ],
+  "verify": {
+    "listing_sha256": "74b21a2248713e8c4f741b782753fa97467c6e7559e358906494ff11deaa4c62",
+    "mode": "sha256 of the sorted lines '<path>\\t<sha256 of file>' for every file under the paths"
+  },
+  "expected": {
+    "files": 64,
+    "sequences": 21,
+    "val_sequences": [1, 6, 8, 10, 12, 13, 14, 15, 16, 18, 19]
+  },
+  "cross_check": "Sem segunda fonte conferida: a conferência é de integridade do espelho fixado, não de origem. As detecções cobrem as 21 sequências de treino apesar do nome 'val' da pasta.",
+  "redistribute": "Não: baixar para uso local; a página publica só métricas agregadas"
+}
