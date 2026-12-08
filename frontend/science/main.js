@@ -39,6 +39,8 @@ const pages = [
   ['ey', () => import('./vision6c.js').then(m => ({ init: m.initEyes }))],
   ['pp', () => import('./vision6c.js').then(m => ({ init: m.initHelmet }))],
   ['sp', () => import('./vision6c.js').then(m => ({ init: m.initSpectra }))],
+  ['hu', () => import('./vision6d.js').then(m => ({ init: m.initHu }))],
+  ['rf', () => import('./vision6d.js').then(m => ({ init: m.initRelief }))],
 ];
 for (const [id, load] of pages) {
   const root = document.getElementById(id);

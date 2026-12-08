@@ -1,0 +1,24 @@
+{
+  "repo_id": "cj-mills/hagrid-sample-30k-384p",
+  "title": "HaGRID, amostra de 31.833 fotos de gestos de mão (18 gestos), redimensionadas para 384 px, com caixa da mão, gesto e usuário",
+  "projects": [
+    72
+  ],
+  "license": "CC BY-SA 4.0",
+  "license_note": "Amostra publicada por C. Mills a partir do HaGRID (Kapitanov, Makhlyarchuk, Kvanchiani), ambos CC BY-SA 4.0.",
+  "redistribute": false,
+  "source": {
+    "original": "https://github.com/hukenovs/hagrid",
+    "citation": "A. Kapitanov, K. Kvanchiani, A. Nagaev, R. Kraynov, A. Makhliarchuk. HaGRID — HAnd Gesture Recognition Image Dataset. WACV 2024"
+  },
+  "expected": {
+    "images": 31833
+  },
+  "include": [
+    "hagrid-sample-30k-384p.zip"
+  ],
+  "revision": "40b00da827c57b98efb5bc73f5abf49307c713d4",
+  "tree_sha256": "e5fde4662f4bccec28e5fc5da36c359a5d8e7542b19e4f7f648ffa4c16e4a7d3",
+  "n_files": 1,
+  "bytes": 1009688861
+}

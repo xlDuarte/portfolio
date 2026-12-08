@@ -83,6 +83,14 @@ As cadeias de Willems e o ensaio de fresamento não têm segunda fonte original 
 
 `MichalMlodawski/closed-open-eyes` (imagens geradas por IA) e `Bekhouche/Epan-EyeBlink2` (sem licença) foram avaliados para #074 e descartados.
 
+## Fase 6d, gestos
+
+| Manifesto | Origem | Projetos | Licença | Situação |
+|---|---|---|---|---|
+| `data/hf/hagrid-sample.json` | [cj-mills/hagrid-sample-30k-384p](https://huggingface.co/datasets/cj-mills/hagrid-sample-30k-384p) @ `40b00da` (amostra do HaGRID) | #072 | CC BY-SA 4.0 | Baixar no build (1 GB), não versionar |
+
+#075 não tem base real: a busca não achou fotos abertas de gravações com iluminação controlada, e a página é uma simulação física rotulada.
+
 **Avaliados e não adotados**
 
 | Repositório | Motivo |
