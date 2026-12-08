@@ -1,0 +1,20 @@
+{
+  "source": "Azure Public Dataset — Azure LLM inference trace 2024, serviço de código (10 a 19 de maio de 2024)",
+  "canonical_url": "https://github.com/Azure/AzurePublicDataset/releases/download/dataset-llm-2024/AzureLLMInferenceTrace_code_1week.csv",
+  "citation": "Stojkovic, Zhang, Goiri, Torrellas, Choukse. DynamoLLM: Designing LLM Inference Clusters for Performance and Energy Efficiency. HPCA 2025.",
+  "license": "CC BY 4.0 (https://github.com/Azure/AzurePublicDataset/blob/master/LICENSE)",
+  "original": {
+    "file": "AzureLLMInferenceTrace_code_1week.csv",
+    "bytes": 691989454,
+    "sha256": "71de5c55cbc35f8f1ed0b6b7806b4cd1e9764b0058469725a6aac98023a1448f"
+  },
+  "derived": {
+    "code_counts_1s.csv.gz": "09c8dde185f144b70e739fc82623065fcf62a7818aa75634d9970a2a89adcabf"
+  },
+  "start_utc": "2024-05-10 00:00:00+00:00",
+  "seconds": 604800,
+  "requests": 16803695,
+  "out_of_order_rows": 0,
+  "empty_seconds": 2391,
+  "notes": "O original (692 MB) não é versionado; o arquivo derivado conta, por segundo, as requisições e a soma de tokens de contexto e gerados. Segundos sem requisição aparecem com zero."
+}

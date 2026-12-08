@@ -1,0 +1,22 @@
+{
+  "source": "Hierarchical Sales Data: vendas diárias de 118 SKUs de massa de 4 marcas numa mercearia italiana, 2014–2018",
+  "canonical_url": "https://archive.ics.uci.edu/dataset/611/hierarchical+sales+data",
+  "doi": "10.17632/njdkntcpc9.1",
+  "citation": "P. Mancuso, V. Piccialli, A. M. Sudoso. A machine learning approach for forecasting hierarchical time series. Expert Systems with Applications 182:115102, 2021",
+  "license": "CC BY 4.0",
+  "mirror": "https://huggingface.co/datasets/autogluon/fev_datasets",
+  "mirror_commit": "d3e7e720f4158eab03ebcb021f1cce779cd92acc",
+  "mirror_path": "hierarchical_sales/1D/train-00000-of-00001.parquet",
+  "cross_check": "SHA-256 do parquet igual ao id do objeto LFS no Hub nesse commit (integridade, não origem); 118 séries e período de 2014 a 2018 conferem com a ficha da UCI",
+  "files": {
+    "original_parquet": "0b3d901892d73b969cb098318bf0008f40160d31e4d5e46c09fd7872649140da",
+    "pasta_daily.csv.gz": "bd5bf234d7d756ba26d2c5abb1c708598fab9420efdca82c00adb8d709f055e8"
+  },
+  "days": 1825,
+  "series": 118,
+  "first": "2014-01-02",
+  "last": "2018-12-31",
+  "all_missing_days": 27,
+  "partially_missing_days": 0,
+  "notes": "O espelho começa em 2014-01-02 e marca como vazios os dias sem venda registrada em nenhum SKU (loja fechada); a ficha da UCI tem 1798 linhas. Os PROMO_* da UCI não estão no espelho."
+}
