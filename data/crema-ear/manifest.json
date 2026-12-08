@@ -1,0 +1,18 @@
+{
+  "source": "Landmarks MediaPipe (478 pontos) por quadro dos 7.441 vídeos do CREMA-D, extraídos por P. S. Abewickrama Singhe; daqui só a razão de aspecto dos olhos (EAR)",
+  "repo_id": "PSewmuthu/Optimized_Video_Facial_Landmarks",
+  "revision": "a1a6bbe76cd5ea4a06d5b2a87b874fcb51b01bdc",
+  "file": "emotion_landmark_dataset.parquet",
+  "source_sha256": "7eedc2b78590d576bed3948dcdf38b503fb04d8403b86eaa913f127f2e0d231b",
+  "license": "Landmarks: Apache 2.0 (cartão do Hub). Vídeos de origem: CREMA-D, Open Database License 1.0 + Database Contents License 1.0",
+  "citation": "H. Cao, D. G. Cooper, M. K. Keutmann, R. C. Gur, A. Nenkova, R. Verma. CREMA-D: Crowd-sourced Emotional Multimodal Actors Dataset. IEEE Trans. Affective Computing 5(4):377–390, 2014. doi:10.1109/TAFFC.2014.2336244",
+  "notes": "A taxa de quadros não está nos dados nem no README do CREMA-D; 30 quadros/s é suposição (mediana de 75 quadros por frase de cerca de 2,5 s). O tamanho do quadro também não está; a EAR carrega um fator de proporção desconhecido, cancelado pela normalização por ator.",
+  "redistribute": "Sim: dado derivado (EAR por quadro), com atribuição e as licenças acima",
+  "rows_raw": 569106,
+  "rows": 567579,
+  "clips": 7441,
+  "files": {
+    "ear.csv.gz": "ee5446946e56c7c4d9d7d5a0631651f9dd492175d45d5eeed0a920d47bc62f70",
+    "clips.csv": "c61ea5cd0c90ef927503e428427eae7937fa8cdae8d43f377e97441cea1c21f5"
+  }
+}

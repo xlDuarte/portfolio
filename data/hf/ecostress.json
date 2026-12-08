@@ -1,0 +1,25 @@
+{
+  "repo_id": "null-jones/ecostresslib",
+  "title": "Biblioteca espectral ECOSTRESS 1.0 (NASA/JPL): espectros de reflectância de laboratório, aqui só os materiais de construção e metais (JHU, 0,3–14 µm)",
+  "projects": [
+    78
+  ],
+  "license": "Pública, com citação pedida (Meerdink et al., 2019; Baldridge et al., 2009)",
+  "license_note": "O espelho no Hub não declara licença; a biblioteca original é pública em speclib.jpl.nasa.gov, que pede citação. Não redistribuir os espectros; a página publica só resultados.",
+  "redistribute": false,
+  "source": {
+    "original": "https://speclib.jpl.nasa.gov",
+    "citation": "Meerdink, S. K., Hook, S. J., Roberts, D. A., Abbott, E. A. The ECOSTRESS spectral library version 1.0. Remote Sensing of Environment 230:111196, 2019. Baldridge, A. M., Hook, S. J., Grove, C. I., Rivera, G. The ASTER spectral library version 2.0. Remote Sensing of Environment 113:711–715, 2009"
+  },
+  "expected": {
+    "spectra": 6143,
+    "manmade": 72
+  },
+  "include": [
+    "ecospeclib_*.zip"
+  ],
+  "revision": "d0bd41289a79c5861dd382f9aeee6cacdd134cf0",
+  "tree_sha256": "79b8b2f2beced1f59f804a9925d7762056a0de0b55f789bbd1a8122b81bb91d6",
+  "n_files": 1,
+  "bytes": 45747784
+}

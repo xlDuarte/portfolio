@@ -36,6 +36,9 @@ const pages = [
   ['md', () => import('./perception6b.js').then(m => ({ init: m.initDistance }))],
   ['cb', () => import('./perception6b.js').then(m => ({ init: m.initCalib }))],
   ['ct', () => import('./perception6b.js').then(m => ({ init: m.initCount }))],
+  ['ey', () => import('./vision6c.js').then(m => ({ init: m.initEyes }))],
+  ['pp', () => import('./vision6c.js').then(m => ({ init: m.initHelmet }))],
+  ['sp', () => import('./vision6c.js').then(m => ({ init: m.initSpectra }))],
 ];
 for (const [id, load] of pages) {
   const root = document.getElementById(id);

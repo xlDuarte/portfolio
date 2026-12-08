@@ -1,0 +1,40 @@
+<div class="ls" id="sp" data-state="loading">
+<section class="ls-section" aria-labelledby="sp-title">
+  <h2 id="sp-title">Sucata pelo espectro: o que a luz diz sobre o material</h2>
+  <p class="ls-lede">Uma esteira de triagem com câmera classifica pela cor; com sensor infravermelho, pela assinatura espectral. A página usa espectros de laboratório reais de 33 amostras de metais e materiais de construção da biblioteca ECOSTRESS, da NASA, e simula quatro sensores. A pergunta é se uma peça nova de cada material seria reconhecida.</p>
+  <dl class="ls-kpis">
+    <div><dt>Acerto balanceado: câmera RGB</dt><dd data-k="rgb">—</dd></div>
+    <div><dt>Acerto balanceado: hiperespectral</dt><dd data-k="hyper">—</dd></div>
+    <div><dt>Hiperespectral sem ruído de sensor</dt><dd data-k="clean">—</dd></div>
+    <div><dt>Cobre reconhecido, em qualquer sensor</dt><dd data-k="copper">—</dd></div>
+  </dl>
+  <p class="ls-note" id="sp-kpi-note">Carregando os espectros…</p>
+  <p class="ls-note" id="sp-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="sp-spec-title">
+  <h2 id="sp-spec-title">Três cobres, três espectros</h2>
+  <figure class="ls-chart"><svg id="sp-chart" viewBox="0 0 760 320" role="img" aria-labelledby="sp-chart-cap"></svg>
+    <figcaption id="sp-chart-cap">Reflectância de laboratório das amostras de metal e de duas referências (madeira e tijolo), de 0,4 a 2,5 µm. As linhas verticais pontilhadas marcam os centros das bandas do sensor multiespectral simulado.</figcaption></figure>
+  <p class="ls-note">A luz entra num metal só até algumas dezenas de nanômetros: a profundidade de penetração é λ/(4πk), e o índice de extinção k dos metais é alto. O espectro mostra a superfície da peça. Cobre limpo reflete cada vez mais do vermelho ao infravermelho; o mesmo cobre oxidado fica escuro e plano, e com pátina verde reflete mais no azul que no vermelho. Telhas de aço galvanizado variam do mesmo jeito, conforme a oxidação. Madeira e tijolo têm assinaturas de material (celulose e água, ferro trivalente) que resistem à superfície.</p>
+</section>
+
+<section class="ls-section" aria-labelledby="sp-res-title">
+  <h2 id="sp-res-title">Acerto por classe e sensor</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Acerto por classe e sensor"><table class="ls-table" id="sp-table"><caption>Fração das observações de cada amostra atribuída à classe certa, com a amostra fora das referências (deixa-uma-amostra-fora), vizinho mais próximo por ângulo espectral</caption></table></div>
+  <p class="ls-note" id="sp-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="sp-method-title">
+  <h2 id="sp-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: espectros de reflectância direcional-hemisférica da Johns Hopkins na biblioteca ECOSTRESS 1.0 (Meerdink et al., 2019; Baldridge et al., 2009), de 0,40 a 2,50 µm. São 32 amostras em sete classes, mais o único alumínio, classificado sem ser classe.</li>
+    <li>Sensores simulados com respostas gaussianas: RGB (0,47; 0,55; 0,62 µm), mais infravermelho próximo (0,86 µm), mais três bandas de infravermelho de onda curta (1,25; 1,65; 2,20 µm), e hiperespectral de 10 nm. São aproximações, não as curvas de um equipamento comercial.</li>
+    <li>Cada observação multiplica a reflectância por um fator de brilho entre 0,6 e 1,4 (orientação e sombra) e soma ruído de 0,5 ponto mais 2 % do valor. O classificador usa o ângulo espectral, que ignora o brilho.</li>
+    <li>Poucas amostras por classe (2 a 12): cada amostra fora de lugar move o acerto da classe em dezenas de pontos. O resultado vale como diagnóstico do que limita a triagem, não como taxa de acerto de uma linha.</li>
+    <li>As amostras são telhas e materiais de construção envelhecidos ao tempo, não sucata de metal limpo. Para metais, a indústria usa sensores que leem o material por dentro ou pela composição: correntes parasitas, raios X, espectroscopia de plasma induzido por laser. O infravermelho fica com orgânicos e plásticos.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch ecostress
+python scripts/build_vision_6c.py 078</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/materials/spectral.py">Código em materials/spectral.py</a> · <a href="https://speclib.jpl.nasa.gov">Biblioteca ECOSTRESS</a> · <a href="/data/vision-6c.json">Resultados em JSON</a></details>
+</section>
+</div>

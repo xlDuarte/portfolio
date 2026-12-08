@@ -73,6 +73,16 @@ As cadeias de Willems e o ensaio de fresamento não têm segunda fonte original 
 
 `Francesco/marbles` (renderizado, não foto) e `trifork/plastic-pellets` (sem licença) foram avaliados para #073 e descartados.
 
+## Fase 6c, fadiga, EPI e espectros
+
+| Manifesto | Origem | Projetos | Licença | Situação |
+|---|---|---|---|---|
+| `data/crema-ear/manifest.json` | EAR por quadro calculada de [PSewmuthu/Optimized_Video_Facial_Landmarks](https://huggingface.co/datasets/PSewmuthu/Optimized_Video_Facial_Landmarks) @ `a1a6bbe` (MediaPipe sobre os 7.441 vídeos do CREMA-D) | #074 | Landmarks: Apache 2.0; CREMA-D: ODbL 1.0 + DbCL 1.0 | Versionado o dado derivado (4 MB, SHA-256 no manifesto); `scripts/build_crema_ear.py` refaz a partir do parquet de 4,6 GB conferindo o SHA-256 |
+| `data/hf/hard-hat.json` | [Voxel51/hard-hat-detection](https://huggingface.co/datasets/Voxel51/hard-hat-detection) @ `d11e7d6`, subconjunto de 1.111 fotos | #071 | CC0 1.0 | Baixar no build (300 MB), não versionar |
+| `data/hf/ecostress.json` | [null-jones/ecostresslib](https://huggingface.co/datasets/null-jones/ecostresslib) @ `d0bd412` (biblioteca ECOSTRESS 1.0) | #078 | Pública com citação pedida (NASA/JPL); o espelho não declara licença | Baixar no build (46 MB), não versionar nem exibir os espectros brutos |
+
+`MichalMlodawski/closed-open-eyes` (imagens geradas por IA) e `Bekhouche/Epan-EyeBlink2` (sem licença) foram avaliados para #074 e descartados.
+
 **Avaliados e não adotados**
 
 | Repositório | Motivo |
