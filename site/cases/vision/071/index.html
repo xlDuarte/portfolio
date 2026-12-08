@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/vision/">Visão computacional</a></li><li aria-current="page">#071</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,19 +26,67 @@
   <p class="kicker">Industrial · Visão computacional · Projeto #071</p>
   <h1>Verificação Automática de EPIs no Chão de Fábrica</h1>
   <p class="lede">Detecção em tempo real do uso de capacete, óculos de proteção e protetor facial em áreas quentes.</p>
-  <div class="note">Imagens e rótulos exclusivamente SINTÉTICOS. Demonstração executável, não detector homologado para inspeção industrial, segurança do trabalho, OCR em relevo ou monitoramento de pessoas.</div>
+  <div class="note"><strong>Dados reais e sintéticos, separados.</strong> A classificação é medida em fotos reais de canteiros com cada cabeça anotada (Hard Hat Workers, CC0). A demonstração original, mais abaixo, usa imagens exclusivamente SINTÉTICAS.</div>
 </section>
+<div class="wrap"><div class="ls" id="pp" data-state="loading">
+<section class="ls-section" aria-labelledby="pp-title">
+  <h2 id="pp-title">Capacete ou cabeça descoberta: medir o erro e o viés de iluminação</h2>
+  <p class="ls-lede">Um sistema de EPI tem duas etapas: achar as cabeças e decidir se cada uma usa capacete. A página isola a segunda, a que dispara o alarme, em fotos reais de canteiros de obra com cada cabeça anotada. Mede o acerto com as métricas usuais de detecção e pergunta o que acontece quando a luz muda e quando a caixa vem deslocada, como viria de um detector real.</p>
+  <dl class="ls-kpis">
+    <div><dt>mAP com caixas anotadas (descritores invariantes)</dt><dd data-k="map">—</dd></div>
+    <div><dt>AUC (IC 95 %)</dt><dd data-k="auc">—</dd></div>
+    <div><dt>Capacetes acusados com a foto a 30 % da exposição: cor bruta / invariantes</dt><dd data-k="dark">—</dd></div>
+    <div><dt>AUC com caixa a IoU 0,5</dt><dd data-k="iou">—</dd></div>
+  </dl>
+  <p class="ls-note" id="pp-kpi-note">Carregando as fotos…</p>
+  <p class="ls-note" id="pp-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="pp-res-title">
+  <h2 id="pp-res-title">Três conjuntos de descritores</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Resultados por conjunto de descritores"><table class="ls-table" id="pp-table"><caption>Metade das fotos para treinar, metade para medir; intervalos por bootstrap das fotos</caption></table></div>
+  <p class="ls-note" id="pp-note"></p>
+  <p class="ls-note">Cromaticidade é a cor sem o brilho: r = R/(R+G+B), g = G/(R+G+B). Quando a luz que chega à cena dobra, cada pixel dobra, e r e g não mudam. É a física de uma superfície fosca iluminada por luz de mesma cor. A invariância quebra quando o pixel satura em 255 ou some no ruído do escuro.</p>
+</section>
+
+<section class="ls-section" aria-labelledby="pp-exp-title">
+  <h2 id="pp-exp-title">A mesma foto, com mais ou menos luz</h2>
+  <figure class="ls-chart"><svg id="pp-exp" viewBox="0 0 760 300" role="img" aria-labelledby="pp-exp-cap"></svg>
+    <figcaption id="pp-exp-cap">Cabeças descobertas sinalizadas (linha cheia) e capacetes acusados por engano (tracejada) quando as fotos de teste são escurecidas ou clareadas (cada pixel × fator, limitado a 255). O limiar foi fixado no treino para pegar 90 % das descobertas. Eixo horizontal em escala logarítmica.</figcaption></figure>
+  <p class="ls-note" id="pp-exp-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="pp-light-title">
+  <h2 id="pp-light-title">Viés de iluminação nas fotos como estão</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Acerto por faixa de luminosidade"><table class="ls-table" id="pp-light"><caption>AUC e cabeças descobertas sinalizadas por terço de luminosidade da caixa, no conjunto de teste</caption></table></div>
+  <p class="ls-note" id="pp-light-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="pp-method-title">
+  <h2 id="pp-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: Hard Hat Workers (domínio público, CC0) pelo espelho FiftyOne no Hugging Face. Subconjunto fixo de 1.111 das 5.000 fotos (as de número iniciado em 1), com caixas de capacete e de cabeça descoberta; as caixas de pessoa ficam fora.</li>
+    <li>A localização é a anotada (caixa perfeita). O mAP aqui é a média da precisão média das duas classes com caixas perfeitas, não o mAP de um detector completo. O efeito de um detector imperfeito entra deslocando a caixa até IoU 0,7 e 0,5, os limites usuais de acerto.</li>
+    <li>Classificador: regressão logística padronizada. Descritores calculados na caixa e na metade de cima dela, onde fica o casco do capacete.</li>
+    <li>O escurecimento é sintético: multiplica a foto inteira, sem o ruído extra que uma câmera teria com pouca luz, e por isso é otimista para o escuro. Os terços de luminosidade usam as fotos como estão, com a variação real.</li>
+    <li>Fotos de banco de imagens, nem sempre de fábrica: capacetes coloridos e boa resolução são mais comuns que no chão de fábrica.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch hard-hat
+python scripts/build_vision_6c.py 071</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/perception/ppe.py">Código em perception/ppe.py</a> · <a href="https://huggingface.co/datasets/Voxel51/hard-hat-detection">Hard Hat Workers</a> · <a href="/data/vision-6c.json">Resultados em JSON</a></details>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><section data-evidence><h2>Resultados calculados</h2><p class="small muted">Gerado pelo próprio código do projeto e salvo em <code>metrics.json</code> ao lado desta página.</p><figure class="scene"><img src="input.png" alt="Imagem sintética de entrada gerada pelo projeto" width="240" height="240"><figcaption class="small muted">Imagem de entrada gerada pelo código (sintética).</figcaption></figure><dl class="metrics"><div><dt>Helmet color mask</dt><dd>0,089</dd></div></dl><ul><li><strong>Origem dos dados:</strong> SYNTHETIC OpenCV-rendered images</li><li><strong>Limitações:</strong> No field images, production detection metrics or safety certification</li><li><strong>Trained cnn:</strong> Run --deep for actual TensorFlow training</li></ul></section><p><strong>Implementação:</strong> TensorFlow/Keras CNN.</p><h2>Executar e verificar</h2><pre class="mono" tabindex="0">python -m pip install -r requirements/vision.txt</pre></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #071</li><li>Visão computacional</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #071</li><li>Visão computacional</li><li>Exercício técnico</li><li>Fotos reais (Hard Hat Workers) + demonstração sintética</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/08-vision/071-shop-floor-ppe-compliance-detection">Pasta do projeto no GitHub</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><span></span><a class="next" href="/cases/vision/072/"><span class="small muted">Próximo</span>#072 Interface HMI sem Toque por Gestos para Operadores</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>

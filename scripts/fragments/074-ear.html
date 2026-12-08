@@ -1,0 +1,48 @@
+<div class="ls" id="ey" data-state="loading">
+<section class="ls-section" aria-labelledby="ey-title">
+  <h2 id="ey-title">Olho fechado ou piscada? O que a EAR mede em pessoas alertas</h2>
+  <p class="ls-lede">Um monitor de fadiga mede a abertura dos olhos em vídeo e alarma quando os olhos ficam fechados por tempo demais (PERCLOS). Sem dados de motoristas sonolentos com licença aberta, a página testa o outro lado, que decide se o sistema é aceito na operação: quanto ele acusa em pessoas acordadas. A base são 5 horas de vídeo real de 91 atores falando frases, com os pontos do rosto extraídos quadro a quadro.</p>
+  <dl class="ls-kpis">
+    <div><dt>Piscadas por minuto (IC 95 %)</dt><dd data-k="rate">—</dd></div>
+    <div><dt>Duração típica da piscada</dt><dd data-k="dur">—</dd></div>
+    <div><dt>Dos quadros "fechados", parte que é piscada</dt><dd data-k="blinkshare">—</dd></div>
+    <div><dt>Fechamento sustentado: nojo / média das demais emoções</dt><dd data-k="disgust">—</dd></div>
+  </dl>
+  <p class="ls-note" id="ey-kpi-note">Carregando os quadros…</p>
+  <p class="ls-note" id="ey-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="ey-ear-title">
+  <h2 id="ey-ear-title">A razão de aspecto do olho</h2>
+  <p class="ls-note">A EAR (Soukupová e Čech, 2016) divide a altura do olho, medida entre as pálpebras em dois pontos, pela largura entre os cantos. Com o olho aberto, ela fica num patamar próprio de cada pessoa; quando as pálpebras se tocam, cai perto de zero. A página divide a EAR de cada quadro pela EAR mediana do próprio ator. O resultado, r, vale 1 com o olho aberto e independe do formato do olho e do tamanho do quadro, que os dados não informam.</p>
+  <figure class="ls-chart"><svg id="ey-hist" viewBox="0 0 760 280" role="img" aria-labelledby="ey-hist-cap"></svg>
+    <figcaption id="ey-hist-cap">Distribuição de r em todos os quadros, em escala logarítmica. O pico em 1 é o olho aberto; a cauda à esquerda são as pálpebras se fechando. A linha marca o vale entre os dois regimes, usado como limiar de piscada.</figcaption></figure>
+  <p class="ls-note" id="ey-hist-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="ey-blink-title">
+  <h2 id="ey-blink-title">Piscadas: o detector reproduz a fisiologia?</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Taxa de piscadas por limiar"><table class="ls-table" id="ey-table"><caption>Piscadas (fechamentos de até 0,5 s) por limiar de r, média por ator com IC 95 % por bootstrap dos atores, supondo 30 quadros por segundo</caption></table></div>
+  <p class="ls-note" id="ey-blink-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="ey-emo-title">
+  <h2 id="ey-emo-title">O falso alarme que vem da expressão</h2>
+  <figure class="ls-chart"><svg id="ey-emo" viewBox="0 0 760 300" role="img" aria-labelledby="ey-emo-cap"></svg>
+    <figcaption id="ey-emo-cap">Fração dos quadros com olho abaixo do limiar fora das piscadas (fechamento sustentado), por emoção encenada: média dos 91 atores, com IC 95 % por bootstrap dos atores.</figcaption></figure>
+  <p class="ls-note" id="ey-emo-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="ey-method-title">
+  <h2 id="ey-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: os 7.441 vídeos do CREMA-D (Cao et al., 2014; ODbL), 91 atores de 20 a 74 anos dizendo 12 frases em seis emoções. Os 478 pontos MediaPipe por quadro foram extraídos e publicados por P. S. Abewickrama Singhe (Apache 2.0). Aqui se guarda só a EAR de cada olho por quadro, conferida contra o SHA-256 do arquivo de origem.</li>
+    <li>A taxa de quadros não está documentada. A página supõe 30 por segundo: as frases têm mediana de 75 quadros e duram cerca de 2,5 s. Se a taxa fosse outra, as taxas por minuto e as durações mudariam na mesma proporção.</li>
+    <li>Ninguém aqui está com sono. A página não mede quanto o PERCLOS detecta de fadiga, e sim quanto ele acusa em quem está alerta, e o que entra na conta: piscada, expressão, um olho só.</li>
+    <li>Atores encenam. A expressão de nojo do CREMA-D é exagerada de propósito; numa cabine, a semicerração vem de sol, poeira e riso, e o efeito existe, mas com outra intensidade.</li>
+    <li>Sem rótulo de piscada, o detector não tem gabarito quadro a quadro; a comparação é com a taxa de piscadas publicada para pessoas em repouso e em conversa (Bentivoglio et al., 1997).</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/build_crema_ear.py emotion_landmark_dataset.parquet   # opcional: a EAR já está versionada
+python scripts/build_vision_6c.py 074</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/perception/fatigue.py">Código em perception/fatigue.py</a> · <a href="https://github.com/CheyneyComputerScience/CREMA-D">CREMA-D</a> · <a href="/data/vision-6c.json">Resultados em JSON</a></details>
+</section>
+</div>

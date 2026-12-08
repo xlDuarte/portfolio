@@ -1,0 +1,27 @@
+{
+  "repo_id": "Voxel51/hard-hat-detection",
+  "title": "Hard Hat Workers: fotos de canteiros de obra 416×416 com caixas de capacete, cabeça descoberta e pessoa (VOC), via FiftyOne",
+  "projects": [
+    71
+  ],
+  "license": "CC0 1.0",
+  "license_note": "O cartão do Hub declara CC0 1.0. O conjunto original (Hard Hat Workers, Northeastern University / Roboflow) é de domínio público.",
+  "redistribute": true,
+  "source": {
+    "original": "https://public.roboflow.com/object-detection/hard-hat-workers",
+    "citation": "Hard Hat Workers Dataset (Northeastern University — China), distribuído pela Roboflow; espelho FiftyOne de Voxel51"
+  },
+  "expected": {
+    "images": 1111,
+    "samples": 5000
+  },
+  "subset_note": "Só as imagens cujo número começa com 1 (1, 10–19, 100–199, 1000–1999): subconjunto fixo de 1.111 das 5.000, escolhido pelo nome e não pelo conteúdo.",
+  "include": [
+    "samples.json",
+    "data/hard_hat_workers1*.png"
+  ],
+  "revision": "d11e7d6b69ba1a22422db3230c0415d39a699d7c",
+  "tree_sha256": "773b07fcf0f54bcbd6d739f9fe78f2a02cdbf1f9cdc67942b3c47082e9dda6c7",
+  "n_files": 1112,
+  "bytes": 300050816
+}

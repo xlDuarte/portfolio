@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/vision/">Visão computacional</a></li><li aria-current="page">#078</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,19 +26,60 @@
   <p class="kicker">Industrial · Visão computacional · Projeto #078</p>
   <h1>Classificação Automática de Sucata Metálica e Resíduos</h1>
   <p class="lede">Separação visual de cavacos, ligas ferrosas/não-ferrosas e resíduos industriais.</p>
-  <div class="note">Imagens e rótulos exclusivamente SINTÉTICOS. Demonstração executável, não detector homologado para inspeção industrial, segurança do trabalho, OCR em relevo ou monitoramento de pessoas.</div>
+  <div class="note"><strong>Espectros reais, sensores modelados.</strong> Os espectros são medidas de laboratório da biblioteca ECOSTRESS (NASA/JPL); os sensores e o ruído são simulados. A demonstração original, mais abaixo, usa imagens exclusivamente SINTÉTICAS.</div>
 </section>
+<div class="wrap"><div class="ls" id="sp" data-state="loading">
+<section class="ls-section" aria-labelledby="sp-title">
+  <h2 id="sp-title">Sucata pelo espectro: o que a luz diz sobre o material</h2>
+  <p class="ls-lede">Uma esteira de triagem com câmera classifica pela cor; com sensor infravermelho, pela assinatura espectral. A página usa espectros de laboratório reais de 33 amostras de metais e materiais de construção da biblioteca ECOSTRESS, da NASA, e simula quatro sensores. A pergunta é se uma peça nova de cada material seria reconhecida.</p>
+  <dl class="ls-kpis">
+    <div><dt>Acerto balanceado: câmera RGB</dt><dd data-k="rgb">—</dd></div>
+    <div><dt>Acerto balanceado: hiperespectral</dt><dd data-k="hyper">—</dd></div>
+    <div><dt>Hiperespectral sem ruído de sensor</dt><dd data-k="clean">—</dd></div>
+    <div><dt>Cobre reconhecido, em qualquer sensor</dt><dd data-k="copper">—</dd></div>
+  </dl>
+  <p class="ls-note" id="sp-kpi-note">Carregando os espectros…</p>
+  <p class="ls-note" id="sp-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="sp-spec-title">
+  <h2 id="sp-spec-title">Três cobres, três espectros</h2>
+  <figure class="ls-chart"><svg id="sp-chart" viewBox="0 0 760 320" role="img" aria-labelledby="sp-chart-cap"></svg>
+    <figcaption id="sp-chart-cap">Reflectância de laboratório das amostras de metal e de duas referências (madeira e tijolo), de 0,4 a 2,5 µm. As linhas verticais pontilhadas marcam os centros das bandas do sensor multiespectral simulado.</figcaption></figure>
+  <p class="ls-note">A luz entra num metal só até algumas dezenas de nanômetros: a profundidade de penetração é λ/(4πk), e o índice de extinção k dos metais é alto. O espectro mostra a superfície da peça. Cobre limpo reflete cada vez mais do vermelho ao infravermelho; o mesmo cobre oxidado fica escuro e plano, e com pátina verde reflete mais no azul que no vermelho. Telhas de aço galvanizado variam do mesmo jeito, conforme a oxidação. Madeira e tijolo têm assinaturas de material (celulose e água, ferro trivalente) que resistem à superfície.</p>
+</section>
+
+<section class="ls-section" aria-labelledby="sp-res-title">
+  <h2 id="sp-res-title">Acerto por classe e sensor</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Acerto por classe e sensor"><table class="ls-table" id="sp-table"><caption>Fração das observações de cada amostra atribuída à classe certa, com a amostra fora das referências (deixa-uma-amostra-fora), vizinho mais próximo por ângulo espectral</caption></table></div>
+  <p class="ls-note" id="sp-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="sp-method-title">
+  <h2 id="sp-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: espectros de reflectância direcional-hemisférica da Johns Hopkins na biblioteca ECOSTRESS 1.0 (Meerdink et al., 2019; Baldridge et al., 2009), de 0,40 a 2,50 µm. São 32 amostras em sete classes, mais o único alumínio, classificado sem ser classe.</li>
+    <li>Sensores simulados com respostas gaussianas: RGB (0,47; 0,55; 0,62 µm), mais infravermelho próximo (0,86 µm), mais três bandas de infravermelho de onda curta (1,25; 1,65; 2,20 µm), e hiperespectral de 10 nm. São aproximações, não as curvas de um equipamento comercial.</li>
+    <li>Cada observação multiplica a reflectância por um fator de brilho entre 0,6 e 1,4 (orientação e sombra) e soma ruído de 0,5 ponto mais 2 % do valor. O classificador usa o ângulo espectral, que ignora o brilho.</li>
+    <li>Poucas amostras por classe (2 a 12): cada amostra fora de lugar move o acerto da classe em dezenas de pontos. O resultado vale como diagnóstico do que limita a triagem, não como taxa de acerto de uma linha.</li>
+    <li>As amostras são telhas e materiais de construção envelhecidos ao tempo, não sucata de metal limpo. Para metais, a indústria usa sensores que leem o material por dentro ou pela composição: correntes parasitas, raios X, espectroscopia de plasma induzido por laser. O infravermelho fica com orgânicos e plásticos.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch ecostress
+python scripts/build_vision_6c.py 078</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/materials/spectral.py">Código em materials/spectral.py</a> · <a href="https://speclib.jpl.nasa.gov">Biblioteca ECOSTRESS</a> · <a href="/data/vision-6c.json">Resultados em JSON</a></details>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><section data-evidence><h2>Resultados calculados</h2><p class="small muted">Gerado pelo próprio código do projeto e salvo em <code>metrics.json</code> ao lado desta página.</p><figure class="scene"><img src="input.png" alt="Imagem sintética de entrada gerada pelo projeto" width="240" height="240"><figcaption class="small muted">Imagem de entrada gerada pelo código (sintética).</figcaption></figure><dl class="metrics"><div><dt>Cosine histogram</dt><dd>1,00</dd></div></dl><ul><li><strong>Origem dos dados:</strong> SYNTHETIC OpenCV-rendered images</li><li><strong>Limitações:</strong> No field images, production detection metrics or safety certification</li><li><strong>category:</strong> copper</li><li><strong>method:</strong> OpenCV 3D color histogram comparison</li></ul></section><p><strong>Implementação:</strong> OpenCV color histogram.</p><h2>Executar e verificar</h2><pre class="mono" tabindex="0">python -m pip install -r requirements/vision.txt</pre></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #078</li><li>Visão computacional</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #078</li><li>Visão computacional</li><li>Exercício técnico</li><li>Espectros reais (ECOSTRESS) + sensores simulados</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/08-vision/078-scrap-metal-recycling-classifier">Pasta do projeto no GitHub</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><a href="/cases/vision/077/"><span class="small muted">Anterior</span>#077 Reconhecimento de Sinalização para AGVs e Sistemas ADAS</a><a class="next" href="/cases/vision/079/"><span class="small muted">Próximo</span>#079 Rastreamento de Caminhões e Movimentação no Pátio</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>

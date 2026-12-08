@@ -1082,6 +1082,21 @@ REAL_SECTIONS = {
                  "contagem anotada (Roboflow 100, CC BY 4.0). A demonstração original, mais abaixo, usa imagens e rótulos "
                  "exclusivamente SINTÉTICOS.",
          "fact": "Fotos reais (Roboflow 100) + demonstração sintética"},
+    74: {"fragment": ROOT / "scripts" / "fragments" / "074-ear.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> A análise principal usa os pontos do rosto extraídos "
+                 "quadro a quadro de 7.441 vídeos reais do CREMA-D. A demonstração original, mais abaixo, usa imagens "
+                 "exclusivamente SINTÉTICAS.",
+         "fact": "Vídeos reais (CREMA-D) + demonstração sintética"},
+    71: {"fragment": ROOT / "scripts" / "fragments" / "071-hardhat.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> A classificação é medida em fotos reais de canteiros "
+                 "com cada cabeça anotada (Hard Hat Workers, CC0). A demonstração original, mais abaixo, usa imagens "
+                 "exclusivamente SINTÉTICAS.",
+         "fact": "Fotos reais (Hard Hat Workers) + demonstração sintética"},
+    78: {"fragment": ROOT / "scripts" / "fragments" / "078-spectral.html",
+         "note": "<strong>Espectros reais, sensores modelados.</strong> Os espectros são medidas de laboratório da biblioteca "
+                 "ECOSTRESS (NASA/JPL); os sensores e o ruído são simulados. A demonstração original, mais abaixo, usa "
+                 "imagens exclusivamente SINTÉTICAS.",
+         "fact": "Espectros reais (ECOSTRESS) + sensores simulados"},
     103: {"fragment": ROOT / "scripts" / "fragments" / "103-calibration.html",
           "note": "<strong>Dados reais, sem vídeo onboard.</strong> A calibração usa as fotos reais de tabuleiro de um par "
                   "estéreo que acompanham o OpenCV (Apache 2.0). Vídeo onboard da F1 continua indisponível, como explica "
