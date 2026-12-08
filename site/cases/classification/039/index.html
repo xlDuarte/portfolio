@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/classification/">Classificação</a></li><li aria-current="page">#039</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,19 +26,63 @@
   <p class="kicker">Industrial · Classificação · Projeto #039</p>
   <h1>Propensão de Recompra de Peças de Reposição</h1>
   <p class="lede">Classificador de probabilidade de reposição de componentes críticos em clientes da carteira.</p>
-  <div class="note">Rótulos e observações inteiramente sintéticos, sem métricas industriais reais e sem decisões automatizadas.</div>
+  <div class="note"><strong>Dados reais e sintéticos, separados.</strong> Os modelos de recompra usam transações reais de uma atacadista online (Online Retail II, UCI, CC BY 4.0, 2009–2011). O classificador original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</div>
 </section>
+<div class="wrap"><div class="ls" id="bg" data-state="loading">
+<section class="ls-section" aria-labelledby="bg-title">
+  <h2 id="bg-title">Recompra prevista com BG/NBD em transações reais de atacado</h2>
+  <p class="ls-lede">Num negócio sem contrato, o cliente que para de comprar não avisa. O BG/NBD separa duas coisas: o ritmo de compra de cada cliente e a chance de ele ter ido embora. A página ajusta o modelo e a variante MBG/NBD a um ano de compras reais de 3.538 clientes de uma atacadista britânica, a maioria pequenos lojistas. Depois compara a previsão com o ano seguinte, que o modelo não viu.</p>
+  <dl class="ls-kpis">
+    <div><dt>Recompras no ano seguinte: previstas / reais</dt><dd data-k="total">—</dd></div>
+    <div><dt>Viés com teste de jan. a jun. / jul. a dez.</dt><dd data-k="season">—</dd></div>
+    <div><dt>Ordenação dos ativos no ano seguinte (AUC): P(ativo) / recência</dt><dd data-k="auc">—</dd></div>
+    <div><dt>Probabilidade média de abandono por compra (MBG/NBD)</dt><dd data-k="drop">—</dd></div>
+  </dl>
+  <p class="ls-note" id="bg-kpi-note">Carregando as transações…</p>
+  <p class="ls-note" id="bg-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="bg-track-title">
+  <h2 id="bg-track-title">Recompras acumuladas: reais e previstas</h2>
+  <figure class="ls-chart"><svg id="bg-track" viewBox="0 0 760 300" role="img" aria-labelledby="bg-track-cap"></svg>
+    <figcaption id="bg-track-cap">Recompras acumuladas, semana a semana, dos clientes cuja primeira compra foi até 30/09/2010. Os parâmetros vêm só do período até 31/12/2010; depois dessa data, a curva prevista é extrapolação.</figcaption></figure>
+  <p class="ls-note" id="bg-track-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="bg-res-title">
+  <h2 id="bg-res-title">Previsão por cliente no ano seguinte</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Recompras médias por frequência"><table class="ls-table" id="bg-cond"><caption>Recompras médias por cliente de 01/01 a 09/12/2011, por número de recompras no período de calibração</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Erro por modelo"><table class="ls-table" id="bg-table"><caption>Erro por cliente no ano seguinte e parâmetros com IC 95 % por bootstrap de clientes</caption></table></div>
+  <p class="ls-note" id="bg-note"></p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Viés por estação"><table class="ls-table" id="bg-season"><caption>MBG/NBD com testes de 23 semanas começando em estações diferentes</caption></table></div>
+  <p class="ls-note" id="bg-season-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="bg-method-title">
+  <h2 id="bg-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: Online Retail II (Chen, 2019; UCI nº 502, CC BY 4.0), 1.067.371 linhas de fatura de 01/12/2009 a 09/12/2011, pelo espelho michaelmallari/online-retail-ii fixado por commit. A contagem de linhas confere com a ficha da UCI e com um segundo espelho.</li>
+    <li>Limpeza registrada no manifesto: linhas idênticas (as duas planilhas repetem 1 a 9/12/2010), sem cliente, cancelamentos, códigos que não são produto (frete, taxas, ajustes) e quantidades ou preços não positivos. Uma compra é um dia com fatura; recompra é cada dia de compra depois do primeiro.</li>
+    <li>A base começa em dezembro de 2009, mas a empresa já existia. A primeira compra vista não é a aquisição do cliente. Como checagem, a página refaz o teste só com clientes vistos pela primeira vez a partir de março de 2010.</li>
+    <li>BG/NBD e MBG/NBD por máxima verossimilhança. As fórmulas de valor esperado foram conferidas por simulação nos testes. Intervalos dos parâmetros por bootstrap de 100 reamostras de clientes.</li>
+    <li>O BG/NBD supõe ritmo de compra estável no tempo, sem sazonalidade. A ordenação de clientes ativos usa a AUC: a probabilidade de um cliente que comprou no ano seguinte ter nota maior que um que não comprou.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_online_retail.py --verify
+python scripts/build_customers_9a.py 039</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/customers/clv.py">Código em customers/clv.py</a> · <a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii">Base na UCI</a> · <a href="/data/customers-9a.json">Resultados em JSON</a></details>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><section data-evidence><h2>Resultados calculados</h2><p class="small muted">Gerado pelo próprio código do projeto e salvo em <code>metrics.json</code> ao lado desta página.</p><dl class="metrics"><div><dt>Train rows</dt><dd>360</dd></div><div><dt>Calibration rows</dt><dd>120</dd></div><div><dt>Test rows</dt><dd>120</dd></div><div><dt>Positive test count</dt><dd>62</dd></div><div><dt>Threshold selected on calibration</dt><dd>0,250</dd></div><div><dt>Dummy ROC AUC</dt><dd>0,500</dd></div><div><dt>Logistic ROC AUC</dt><dd>0,720</dd></div><div><dt>Gradient boosting ROC AUC</dt><dd>0,677</dd></div><div><dt>Precisão média</dt><dd>0,712</dd></div></dl><h3>Matriz de confusão no teste</h3><div class="table-wrap"><table><tr><th></th><th class="r">Previsto 0</th><th class="r">Previsto 1</th></tr><tr><th>Real 0</th><td class="r num">17</td><td class="r num">41</td></tr><tr><th>Real 1</th><td class="r num">11</td><td class="r num">51</td></tr></table></div><ul><li><strong>Origem dos dados:</strong> synthetic deterministic generator, not real observations</li><li><strong>Controle de vazamento:</strong> preprocessing fit on train; threshold optimized on calibration; test untouched</li><li><strong>Limitação:</strong> synthetic generated labels; no external validation, production decisioning or measured impact</li></ul></section></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #039</li><li>Classificação</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #039</li><li>Classificação</li><li>Exercício técnico</li><li>Transações reais (UCI) + classificador sintético</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/04-classification/039-spare-parts-reorder-propensity-model">Pasta do projeto no GitHub</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><a href="/cases/classification/038/"><span class="small muted">Anterior</span>#038 Detecção de Anomalias e Fraudes em Compras (SAP/SOX)</a><a class="next" href="/cases/classification/040/"><span class="small muted">Próximo</span>#040 Predição de Inadimplência e Quebra de SLA Contratual</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>

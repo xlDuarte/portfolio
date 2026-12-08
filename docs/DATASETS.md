@@ -111,6 +111,12 @@ As cadeias de Willems e o ensaio de fresamento não têm segunda fonte original 
 
 Avaliados e não adotados: Azure Functions 2021 (RAR, sem descompactador aqui) e Azure LLM 2023 (uma hora só).
 
+## Fase 9a, base de clientes
+
+| Manifesto | Origem | Projetos | Licença | Situação |
+|---|---|---|---|---|
+| `data/online-retail/manifest.json` | UCI nº 502 (Chen, 2019), pelo espelho [michaelmallari/online-retail-ii](https://huggingface.co/datasets/michaelmallari/online-retail-ii) @ `433602b`; contagem conferida com `attik/Online-Retail-II-UCI` @ `0b3df9f` | #039, #081, #084 | CC BY 4.0 | Pasta de trabalho de 46 MB em cache local; tabela de faturas limpa versionada (565 kB) com cada etapa de limpeza contada |
+
 **Avaliados e não adotados**
 
 | Repositório | Motivo |

@@ -1,0 +1,60 @@
+{
+  "source": "Online Retail II: linhas de fatura de uma atacadista online de presentes do Reino Unido, 1/12/2009 a 9/12/2011",
+  "canonical_url": "https://archive.ics.uci.edu/dataset/502/online+retail+ii",
+  "doi": "10.24432/C5CG6D",
+  "citation": "D. Chen. Online Retail II. UCI Machine Learning Repository, 2019",
+  "license": "CC BY 4.0",
+  "mirror": "https://huggingface.co/datasets/michaelmallari/online-retail-ii",
+  "mirror_commit": "433602ba287f8dc687f4ded85148827eeb4b0c68",
+  "mirror_file": "online-retail-ii.xlsx",
+  "sheets": [
+    "Year 2009-2010",
+    "Year 2010-2011"
+  ],
+  "cross_check": {
+    "mirror": "https://huggingface.co/datasets/attik/Online-Retail-II-UCI",
+    "commit": "0b3df9f6148646fa3e490141472dd76c191480ef",
+    "lines": 1067371,
+    "lines_match": true,
+    "note": "Espelho em CSV independente do primeiro (conferência de contagem, não de origem)."
+  },
+  "files": {
+    "original_xlsx": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+    "invoices.csv.gz": "e076697eade790a069ad8f1b046d7f5405b8ddabe82208f0ffa963d5fbe16b2c"
+  },
+  "cleaning": {
+    "lines": 1067371,
+    "after_exact_duplicates": 1033036,
+    "with_customer_id": 797885,
+    "cancellation_lines": 18390,
+    "non_product_lines": 2858,
+    "non_positive_quantity_or_price": 60,
+    "clean_lines": 776577,
+    "invoices": 36594,
+    "customers": 5852,
+    "multi_customer_invoices": 0
+  },
+  "non_product_codes": [
+    "ADJUST",
+    "ADJUST2",
+    "AMAZONFEE",
+    "B",
+    "BANK CHARGES",
+    "C2",
+    "CRUK",
+    "D",
+    "DOT",
+    "M",
+    "PADS",
+    "POST",
+    "S",
+    "SP1002",
+    "TEST001",
+    "TEST002",
+    "m",
+    "gift_*"
+  ],
+  "first": "2009-12-01 07:45:00",
+  "last": "2011-12-09 12:50:00",
+  "notes": "As duas planilhas repetem 1 a 9/12/2010 (1.088 faturas); a remoção de linhas idênticas elimina essa sobreposição e as repetições dentro de cada planilha. Removidas também as linhas sem cliente, de cancelamento (fatura com prefixo C), de códigos que não são produto e com quantidade ou preço não positivos. Receita em libras, sem impostos. O espelho versionado tem uma linha por fatura de cliente identificado."
+}

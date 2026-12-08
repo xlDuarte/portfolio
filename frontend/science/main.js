@@ -47,6 +47,9 @@ const pages = [
   ['fg', () => import('./planning8b.js').then(m => ({ init: m.initForgings }))],
   ['hs', () => import('./planning8b.js').then(m => ({ init: m.initHierarchy }))],
   ['tr', () => import('./planning8b.js').then(m => ({ init: m.initTraffic }))],
+  ['bg', () => import('./customers9a.js').then(m => ({ init: m.initBGNBD }))],
+  ['lv', () => import('./customers9a.js').then(m => ({ init: m.initCLV }))],
+  ['rm', () => import('./customers9a.js').then(m => ({ init: m.initRFM }))],
 ];
 for (const [id, load] of pages) {
   const root = document.getElementById(id);

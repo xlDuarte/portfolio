@@ -1,0 +1,43 @@
+<div class="ls" id="bg" data-state="loading">
+<section class="ls-section" aria-labelledby="bg-title">
+  <h2 id="bg-title">Recompra prevista com BG/NBD em transações reais de atacado</h2>
+  <p class="ls-lede">Num negócio sem contrato, o cliente que para de comprar não avisa. O BG/NBD separa duas coisas: o ritmo de compra de cada cliente e a chance de ele ter ido embora. A página ajusta o modelo e a variante MBG/NBD a um ano de compras reais de 3.538 clientes de uma atacadista britânica, a maioria pequenos lojistas. Depois compara a previsão com o ano seguinte, que o modelo não viu.</p>
+  <dl class="ls-kpis">
+    <div><dt>Recompras no ano seguinte: previstas / reais</dt><dd data-k="total">—</dd></div>
+    <div><dt>Viés com teste de jan. a jun. / jul. a dez.</dt><dd data-k="season">—</dd></div>
+    <div><dt>Ordenação dos ativos no ano seguinte (AUC): P(ativo) / recência</dt><dd data-k="auc">—</dd></div>
+    <div><dt>Probabilidade média de abandono por compra (MBG/NBD)</dt><dd data-k="drop">—</dd></div>
+  </dl>
+  <p class="ls-note" id="bg-kpi-note">Carregando as transações…</p>
+  <p class="ls-note" id="bg-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="bg-track-title">
+  <h2 id="bg-track-title">Recompras acumuladas: reais e previstas</h2>
+  <figure class="ls-chart"><svg id="bg-track" viewBox="0 0 760 300" role="img" aria-labelledby="bg-track-cap"></svg>
+    <figcaption id="bg-track-cap">Recompras acumuladas, semana a semana, dos clientes cuja primeira compra foi até 30/09/2010. Os parâmetros vêm só do período até 31/12/2010; depois dessa data, a curva prevista é extrapolação.</figcaption></figure>
+  <p class="ls-note" id="bg-track-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="bg-res-title">
+  <h2 id="bg-res-title">Previsão por cliente no ano seguinte</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Recompras médias por frequência"><table class="ls-table" id="bg-cond"><caption>Recompras médias por cliente de 01/01 a 09/12/2011, por número de recompras no período de calibração</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Erro por modelo"><table class="ls-table" id="bg-table"><caption>Erro por cliente no ano seguinte e parâmetros com IC 95 % por bootstrap de clientes</caption></table></div>
+  <p class="ls-note" id="bg-note"></p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Viés por estação"><table class="ls-table" id="bg-season"><caption>MBG/NBD com testes de 23 semanas começando em estações diferentes</caption></table></div>
+  <p class="ls-note" id="bg-season-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="bg-method-title">
+  <h2 id="bg-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: Online Retail II (Chen, 2019; UCI nº 502, CC BY 4.0), 1.067.371 linhas de fatura de 01/12/2009 a 09/12/2011, pelo espelho michaelmallari/online-retail-ii fixado por commit. A contagem de linhas confere com a ficha da UCI e com um segundo espelho.</li>
+    <li>Limpeza registrada no manifesto: linhas idênticas (as duas planilhas repetem 1 a 9/12/2010), sem cliente, cancelamentos, códigos que não são produto (frete, taxas, ajustes) e quantidades ou preços não positivos. Uma compra é um dia com fatura; recompra é cada dia de compra depois do primeiro.</li>
+    <li>A base começa em dezembro de 2009, mas a empresa já existia. A primeira compra vista não é a aquisição do cliente. Como checagem, a página refaz o teste só com clientes vistos pela primeira vez a partir de março de 2010.</li>
+    <li>BG/NBD e MBG/NBD por máxima verossimilhança. As fórmulas de valor esperado foram conferidas por simulação nos testes. Intervalos dos parâmetros por bootstrap de 100 reamostras de clientes.</li>
+    <li>O BG/NBD supõe ritmo de compra estável no tempo, sem sazonalidade. A ordenação de clientes ativos usa a AUC: a probabilidade de um cliente que comprou no ano seguinte ter nota maior que um que não comprou.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_online_retail.py --verify
+python scripts/build_customers_9a.py 039</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/customers/clv.py">Código em customers/clv.py</a> · <a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii">Base na UCI</a> · <a href="/data/customers-9a.json">Resultados em JSON</a></details>
+</section>
+</div>

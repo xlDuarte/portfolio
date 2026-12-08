@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/business/">BI e finanças</a></li><li aria-current="page">#081</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,21 +26,63 @@
   <p class="kicker">Industrial · BI e finanças · Projeto #081</p>
   <h1>Predição de Lifetime Value (LTV) de Contas Industriais</h1>
   <p class="lede">Valoração econômica de contratos de longo prazo com montadoras e clientes siderúrgicos.</p>
-  <div class="note"><strong>Limites:</strong> ERP e indicadores totalmente fictícios, sem SAP/Ariba, desempenho financeiro real, relatório Power BI Desktop testado ou conformidade regulatória comprovada.</div>
+  <div class="note"><strong>Dados reais e sintéticos, separados.</strong> O valor do cliente é calculado e testado em transações reais (Online Retail II, UCI, CC BY 4.0). A demonstração original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</div>
 </section>
+<div class="wrap"><div class="ls" id="lv" data-state="loading">
+<section class="ls-section" aria-labelledby="lv-title">
+  <h2 id="lv-title">Valor do cliente com gama-gama e o teste que importa: quem vai gastar no ano seguinte</h2>
+  <p class="ls-lede">O valor do cliente (LTV) junta quanto ele vai comprar com quanto gasta por compra. A página combina o MBG/NBD com o modelo gama-gama de gasto em compras reais de atacado. Depois confere, no ano seguinte, se a ordenação dos clientes acerta quem concentra a receita, e se ela é melhor que ordenar pela receita passada.</p>
+  <dl class="ls-kpis">
+    <div><dt>Receita no ano seguinte: prevista / real</dt><dd data-k="rev">—</dd></div>
+    <div><dt>Receita capturada pelos 20 % mais bem ordenados: modelo / receita passada</dt><dd data-k="top">—</dd></div>
+    <div><dt>Máximo possível (ordenação perfeita)</dt><dd data-k="oracle">—</dd></div>
+    <div><dt>Correlação entre frequência e gasto médio (deveria ser 0)</dt><dd data-k="rho">—</dd></div>
+  </dl>
+  <p class="ls-note" id="lv-kpi-note">Carregando as transações…</p>
+  <p class="ls-note" id="lv-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="lv-dec-title">
+  <h2 id="lv-dec-title">Receita prevista e real por decil de valor</h2>
+  <figure class="ls-chart"><svg id="lv-dec" viewBox="0 0 760 280" role="img" aria-labelledby="lv-dec-cap"></svg>
+    <figcaption id="lv-dec-cap">Receita média por cliente de 01/01 a 09/12/2011, em libras e em escala logarítmica, para cada decil do valor previsto com os dados até 31/12/2010.</figcaption></figure>
+</section>
+
+<section class="ls-section" aria-labelledby="lv-res-title">
+  <h2 id="lv-res-title">Ordenação e gasto por compra</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Ordenação"><table class="ls-table" id="lv-table"><caption>Receita do ano seguinte capturada por cada critério de ordenação de clientes</caption></table></div>
+  <p class="ls-note" id="lv-note"></p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Gasto por compra"><table class="ls-table" id="lv-spend"><caption>Erro absoluto médio do gasto por compra no ano seguinte, clientes com recompra nos dois períodos</caption></table></div>
+  <p class="ls-note" id="lv-spend-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="lv-method-title">
+  <h2 id="lv-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: Online Retail II (UCI nº 502, CC BY 4.0), os mesmos clientes e a mesma limpeza do <a href="/cases/classification/039/">projeto #039</a>. Calibração até 31/12/2010; teste de 01/01 a 09/12/2011.</li>
+    <li>Gama-gama (Fader, Hardie e Lee) ajustado ao gasto médio das recompras de 2.624 clientes com pelo menos uma recompra. A primeira compra fica de fora porque costuma ser atípica.</li>
+    <li>O modelo supõe gasto independente da frequência. A correlação medida é pequena, mas não zero, e está na tabela.</li>
+    <li>O valor previsto é o número esperado de compras (MBG/NBD) vezes o gasto esperado por compra, sem desconto, para comparar com a receita realizada. Intervalo da diferença de captura por bootstrap de clientes.</li>
+    <li>Receita em libras sem impostos e sem devoluções; cancelamentos foram removidos, não descontados.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_online_retail.py --verify
+python scripts/build_customers_9a.py 081</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/customers/clv.py">Código em customers/clv.py</a> · <a href="/data/customers-9a.json">Resultados em JSON</a></details>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><h2>Pipeline auditável</h2><p>Consulta SQL realmente executada em SQLite, cálculo Python/Pandas específico, relatório JSON e visualização Matplotlib. Arquivos Power Query/DAX disponíveis como templates editáveis, não executados por CI.</p><h2>Reprodução</h2><pre class="cmd" tabindex="0">python -m pip install -r requirements/business.txt
 python projetos/09-business/081-b2b-account-lifetime-value-ltv/main.py --save
 python -m streamlit run business_batch/app.py</pre><footer>Revisão humana obrigatória para análise financeira, seleção de investimentos e conformidade.</footer></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #081</li><li>BI e finanças</li><li>Mais completo do grupo</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #081</li><li>BI e finanças</li><li>Mais completo do grupo</li><li>Transações reais (UCI) + demonstração sintética</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/09-business/081-b2b-account-lifetime-value-ltv">Pasta do projeto no GitHub</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/projetos/09-business/081-b2b-account-lifetime-value-ltv/main.py">Código</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/business_batch/sql/081.sql">SQL</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/projetos/09-business/081-b2b-account-lifetime-value-ltv/README.md">Método e limites</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><span></span><a class="next" href="/cases/business/082/"><span class="small muted">Próximo</span>#082 Dashboard Executivo de OEE, Cotas e Performance</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>
