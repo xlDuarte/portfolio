@@ -1,0 +1,38 @@
+<div class="ls" id="hu" data-state="loading">
+<section class="ls-section" aria-labelledby="hu-title">
+  <h2 id="hu-title">Momentos de Hu em mãos reais: o preço da invariância</h2>
+  <p class="ls-lede">Os momentos de Hu descrevem uma silhueta com sete números que não mudam quando a forma é deslocada, ampliada ou girada. Para uma interface por gestos, isso parece ideal: o operador não precisa ficar na posição certa. A página testa essa promessa em fotos reais de mãos do HaGRID e mede o que a invariância custa: gestos que só diferem pela orientação, como polegar para cima e para baixo, viram o mesmo gesto.</p>
+  <dl class="ls-kpis">
+    <div><dt>Acerto em 10 gestos: Hu (IC 95 %)</dt><dd data-k="hu">—</dd></div>
+    <div><dt>Pixels da silhueta (sem invariância)</dt><dd data-k="px">—</dd></div>
+    <div><dt>Polegar cima × baixo trocados: Hu / pixels</dt><dd data-k="like">—</dd></div>
+    <div><dt>Mudança ao girar 30°: Hu / pixels (fração da distância entre mãos)</dt><dd data-k="rot">—</dd></div>
+  </dl>
+  <p class="ls-note" id="hu-kpi-note">Segmentando as mãos…</p>
+  <p class="ls-note" id="hu-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="hu-inv-title">
+  <h2 id="hu-inv-title">A invariância, medida</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Invariância por descritor"><table class="ls-table" id="hu-inv"><caption>Quanto cada descritor muda quando a mesma silhueta real é girada ou redimensionada: distância padronizada entre antes e depois, dividida pela distância típica entre duas mãos diferentes (0 = invariante, 1 = parece outra mão). Mediana de 200 silhuetas</caption></table></div>
+  <p class="ls-note" id="hu-inv-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="hu-res-title">
+  <h2 id="hu-res-title">Classificação e pares invertidos</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Acerto por descritor"><table class="ls-table" id="hu-table"><caption>Regressão logística com validação cruzada em 5 grupos por usuário. Troca no par: entre as previsões que caem no par, a fração com a orientação errada (0,5 = cara ou coroa)</caption></table></div>
+  <p class="ls-note" id="hu-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="hu-method-title">
+  <h2 id="hu-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: amostra de 384 px do HaGRID (Kapitanov et al., 2024; CC BY-SA 4.0), com caixa da mão, gesto e usuário anonimizado. 300 fotos de cada um de 10 gestos, sempre as primeiras pelo identificador da imagem.</li>
+    <li>Silhueta por GrabCut iniciado na caixa anotada, sem supervisão: punho, braço e fundo às vezes entram, e dedos às vezes saem. Fotos em que sobrou menos de 200 px de mão ficam de fora. A mesma máscara alimenta os três descritores.</li>
+    <li>Os pares "invertidos" do HaGRID não são a mão inteira girada: o braço continua entrando por baixo e só a mão muda. Por isso o Hu ainda acerta a orientação acima do acaso em alguns pares.</li>
+    <li>O acerto absoluto é baixo para todos os descritores por causa da segmentação automática. Uma interface real usa pontos da mão detectados por rede neural (landmarks); o que a página isola é o efeito da invariância.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch hagrid-sample
+python scripts/build_vision_6d.py 072</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/perception/gestures.py">Código em perception/gestures.py</a> · <a href="https://github.com/hukenovs/hagrid">HaGRID</a> · <a href="/data/vision-6d.json">Resultados em JSON</a></details>
+</section>
+</div>

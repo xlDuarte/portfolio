@@ -1097,6 +1097,16 @@ REAL_SECTIONS = {
                  "ECOSTRESS (NASA/JPL); os sensores e o ruído são simulados. A demonstração original, mais abaixo, usa "
                  "imagens exclusivamente SINTÉTICAS.",
          "fact": "Espectros reais (ECOSTRESS) + sensores simulados"},
+    72: {"fragment": ROOT / "scripts" / "fragments" / "072-hu.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> Os momentos de Hu são testados em silhuetas de mãos "
+                 "de fotos reais do HaGRID (CC BY-SA 4.0). A demonstração original, mais abaixo, usa imagens "
+                 "exclusivamente SINTÉTICAS.",
+         "fact": "Fotos reais (HaGRID) + demonstração sintética"},
+    75: {"fragment": ROOT / "scripts" / "fragments" / "075-relief.html",
+         "note": "<strong>Simulação física, sem dados reais.</strong> A leitura por relevo usa imagens SINTÉTICAS geradas "
+                 "por um modelo de superfície fosca; não há base aberta de fotos de gravações com iluminação "
+                 "controlada. A demonstração original, mais abaixo, também é sintética.",
+         "fact": "Simulação física (estéreo fotométrico) + demonstração sintética"},
     103: {"fragment": ROOT / "scripts" / "fragments" / "103-calibration.html",
           "note": "<strong>Dados reais, sem vídeo onboard.</strong> A calibração usa as fotos reais de tabuleiro de um par "
                   "estéreo que acompanham o OpenCV (Apache 2.0). Vídeo onboard da F1 continua indisponível, como explica "

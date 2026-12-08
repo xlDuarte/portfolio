@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/vision/">Visão computacional</a></li><li aria-current="page">#072</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,19 +26,58 @@
   <p class="kicker">Industrial · Visão computacional · Projeto #072</p>
   <h1>Interface HMI sem Toque por Gestos para Operadores</h1>
   <p class="lede">Controle de painéis operacionais por visão computacional para operadores usando luvas pesadas.</p>
-  <div class="note">Imagens e rótulos exclusivamente SINTÉTICOS. Demonstração executável, não detector homologado para inspeção industrial, segurança do trabalho, OCR em relevo ou monitoramento de pessoas.</div>
+  <div class="note"><strong>Dados reais e sintéticos, separados.</strong> Os momentos de Hu são testados em silhuetas de mãos de fotos reais do HaGRID (CC BY-SA 4.0). A demonstração original, mais abaixo, usa imagens exclusivamente SINTÉTICAS.</div>
 </section>
+<div class="wrap"><div class="ls" id="hu" data-state="loading">
+<section class="ls-section" aria-labelledby="hu-title">
+  <h2 id="hu-title">Momentos de Hu em mãos reais: o preço da invariância</h2>
+  <p class="ls-lede">Os momentos de Hu descrevem uma silhueta com sete números que não mudam quando a forma é deslocada, ampliada ou girada. Para uma interface por gestos, isso parece ideal: o operador não precisa ficar na posição certa. A página testa essa promessa em fotos reais de mãos do HaGRID e mede o que a invariância custa: gestos que só diferem pela orientação, como polegar para cima e para baixo, viram o mesmo gesto.</p>
+  <dl class="ls-kpis">
+    <div><dt>Acerto em 10 gestos: Hu (IC 95 %)</dt><dd data-k="hu">—</dd></div>
+    <div><dt>Pixels da silhueta (sem invariância)</dt><dd data-k="px">—</dd></div>
+    <div><dt>Polegar cima × baixo trocados: Hu / pixels</dt><dd data-k="like">—</dd></div>
+    <div><dt>Mudança ao girar 30°: Hu / pixels (fração da distância entre mãos)</dt><dd data-k="rot">—</dd></div>
+  </dl>
+  <p class="ls-note" id="hu-kpi-note">Segmentando as mãos…</p>
+  <p class="ls-note" id="hu-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="hu-inv-title">
+  <h2 id="hu-inv-title">A invariância, medida</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Invariância por descritor"><table class="ls-table" id="hu-inv"><caption>Quanto cada descritor muda quando a mesma silhueta real é girada ou redimensionada: distância padronizada entre antes e depois, dividida pela distância típica entre duas mãos diferentes (0 = invariante, 1 = parece outra mão). Mediana de 200 silhuetas</caption></table></div>
+  <p class="ls-note" id="hu-inv-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="hu-res-title">
+  <h2 id="hu-res-title">Classificação e pares invertidos</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Acerto por descritor"><table class="ls-table" id="hu-table"><caption>Regressão logística com validação cruzada em 5 grupos por usuário. Troca no par: entre as previsões que caem no par, a fração com a orientação errada (0,5 = cara ou coroa)</caption></table></div>
+  <p class="ls-note" id="hu-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="hu-method-title">
+  <h2 id="hu-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: amostra de 384 px do HaGRID (Kapitanov et al., 2024; CC BY-SA 4.0), com caixa da mão, gesto e usuário anonimizado. 300 fotos de cada um de 10 gestos, sempre as primeiras pelo identificador da imagem.</li>
+    <li>Silhueta por GrabCut iniciado na caixa anotada, sem supervisão: punho, braço e fundo às vezes entram, e dedos às vezes saem. Fotos em que sobrou menos de 200 px de mão ficam de fora. A mesma máscara alimenta os três descritores.</li>
+    <li>Os pares "invertidos" do HaGRID não são a mão inteira girada: o braço continua entrando por baixo e só a mão muda. Por isso o Hu ainda acerta a orientação acima do acaso em alguns pares.</li>
+    <li>O acerto absoluto é baixo para todos os descritores por causa da segmentação automática. Uma interface real usa pontos da mão detectados por rede neural (landmarks); o que a página isola é o efeito da invariância.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch hagrid-sample
+python scripts/build_vision_6d.py 072</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/perception/gestures.py">Código em perception/gestures.py</a> · <a href="https://github.com/hukenovs/hagrid">HaGRID</a> · <a href="/data/vision-6d.json">Resultados em JSON</a></details>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><section data-evidence><h2>Resultados calculados</h2><p class="small muted">Gerado pelo próprio código do projeto e salvo em <code>metrics.json</code> ao lado desta página.</p><figure class="scene"><img src="input.png" alt="Imagem sintética de entrada gerada pelo projeto" width="240" height="240"><figcaption class="small muted">Imagem de entrada gerada pelo código (sintética).</figcaption></figure><dl class="metrics"><div><dt>distance</dt><dd>0,000</dd></div></dl><ul><li><strong>Origem dos dados:</strong> SYNTHETIC OpenCV-rendered images</li><li><strong>Limitações:</strong> No field images, production detection metrics or safety certification</li><li><strong>gesture:</strong> open</li><li><strong>Suggested hmi action:</strong> request_menu</li><li><strong>method:</strong> OpenCV contour shape matching</li></ul></section><p><strong>Implementação:</strong> OpenCV matchShapes.</p><h2>Executar e verificar</h2><pre class="mono" tabindex="0">python -m pip install -r requirements/vision.txt</pre></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #072</li><li>Visão computacional</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #072</li><li>Visão computacional</li><li>Exercício técnico</li><li>Fotos reais (HaGRID) + demonstração sintética</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/08-vision/072-touchless-hmi-hand-gesture-control">Pasta do projeto no GitHub</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><a href="/cases/vision/071/"><span class="small muted">Anterior</span>#071 Verificação Automática de EPIs no Chão de Fábrica</a><a class="next" href="/cases/vision/073/"><span class="small muted">Próximo</span>#073 Detecção e Contagem de Peças Forjadas e Estampadas</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>

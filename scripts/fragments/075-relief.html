@@ -1,0 +1,41 @@
+<div class="ls" id="rf" data-state="loading">
+<section class="ls-section" aria-labelledby="rf-title">
+  <h2 id="rf-title">Ler a gravação pelo relevo, não pela cor</h2>
+  <p class="ls-lede">Um número gravado por punção é uma mudança de altura da superfície; ferrugem, óleo e carepa mudam a cor. Numa foto com uma luz só, as duas coisas se misturam, e a sujeira vence. Com várias luzes de direções conhecidas, o estéreo fotométrico separa o que é cor do que é inclinação. A página simula o processo com a física de uma superfície fosca, porque não há base aberta de fotos de gravações com iluminação controlada.</p>
+  <dl class="ls-kpis">
+    <div><dt>Caracteres lidos com sujeira forte: uma luz</dt><dd data-k="single">—</dd></div>
+    <div><dt>Luz difusa</dt><dd data-k="diffuse">—</dd></div>
+    <div><dt>Estéreo fotométrico (4 luzes)</dt><dd data-k="ps">—</dd></div>
+    <div><dt>Gravação rasa (1 px): uma luz / estéreo</dt><dd data-k="shallow">—</dd></div>
+  </dl>
+  <p class="ls-note" id="rf-kpi-note">Simulando…</p>
+  <p class="ls-note" id="rf-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="rf-phys-title">
+  <h2 id="rf-phys-title">A física da separação</h2>
+  <p class="ls-note">Numa superfície fosca (lambertiana), o brilho de cada pixel é I = ρ (n · L): o albedo ρ vezes o cosseno entre a normal n da superfície e a direção L da luz. Com uma luz, há uma equação e duas incógnitas por pixel, e uma mancha escura não se distingue de uma rampa. Com quatro luzes, há quatro equações para o vetor g = ρn, resolvidas por mínimos quadrados (Woodham, 1980): |g| dá o albedo e g/|g| a normal. A altura sai da integração das normais (Frankot e Chellappa, 1988). Luz difusa, vinda de todo o hemisfério, é o pior caso: apaga as sombras do relevo e deixa só a cor.</p>
+  <figure class="ls-chart"><img id="rf-fig" src="/assets/relief/relief-panels.png" width="752" height="144" alt="Cinco painéis de um caractere 7 gravado sobre superfície com manchas: o albedo com manchas, a imagem com uma luz, a imagem com luz difusa, o albedo recuperado e o relevo recuperado, em que só o relevo mostra o 7 com nitidez." style="max-width:100%;height:auto">
+    <figcaption>Simulação de um "7" gravado sobre superfície com manchas de contraste 0,6. Da esquerda para a direita: albedo (a sujeira), imagem com uma luz, imagem com luz difusa, albedo recuperado pelo estéreo fotométrico e relevo recuperado. Imagens SINTÉTICAS.</figcaption></figure>
+</section>
+
+<section class="ls-section" aria-labelledby="rf-res-title">
+  <h2 id="rf-res-title">Leitura por modo de iluminação</h2>
+  <figure class="ls-chart"><svg id="rf-chart" viewBox="0 0 760 300" role="img" aria-labelledby="rf-chart-cap"></svg>
+    <figcaption id="rf-chart-cap">Fração dos 36 caracteres (A–Z, 0–9) lidos corretamente, por contraste das manchas de albedo. Linhas cheias: ruído de 1 % do brilho; tracejadas: 3 %.</figcaption></figure>
+  <p class="ls-note" id="rf-note"></p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Leitura por profundidade da gravação"><table class="ls-table" id="rf-table"><caption>Leitura por profundidade da gravação, manchas de contraste 0,4 e ruído de 1 %</caption></table></div>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="rf-method-title">
+  <h2 id="rf-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Simulação física, não fotos: 36 caracteres de 48 × 48 px desenhados com uma fonte Hershey e suavizados num perfil de punção; manchas de albedo de um campo aleatório suave; quatro luzes a 45° de elevação; ruído gaussiano; sombras próprias, sem sombra projetada.</li>
+    <li>Leitura: o mais parecido de 36 gabaritos limpos por correlação cruzada normalizada, com gabaritos próprios de cada modo (sombreado de uma luz, imagem difusa, altura).</li>
+    <li>Verificação: sem ruído, o estéreo fotométrico recupera albedo e normais com erro de arredondamento, e a altura integrada tem correlação de 0,9998 com a verdadeira.</li>
+    <li>Metal usinado tem brilho especular, que o modelo fosco não tem; na prática, usa-se luz rasante, polarizador ou mais luzes para descartar os reflexos. Interreflexões e sombras projetadas dentro da gravação também ficam de fora.</li>
+    <li>O ganho é condicional: nas manchas escuras, o sinal é pequeno e o ruído das normais cresce como σ/ρ. Com ruído de 3 % e sujeira forte, o estéreo também falha.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/build_vision_6d.py 075</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/perception/relief.py">Código em perception/relief.py</a> · <a href="/data/vision-6d.json">Resultados em JSON</a></details>
+</section>
+</div>

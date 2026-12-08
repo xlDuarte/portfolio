@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/vision/">Visão computacional</a></li><li aria-current="page">#075</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,19 +26,61 @@
   <p class="kicker">Industrial · Visão computacional · Projeto #075</p>
   <h1>Reconhecimento Óptico (OCR) de Gravações em Relevo/Punção</h1>
   <p class="lede">Leitura automatizada de códigos de corrida siderúrgica e lotes gravados em superfícies metálicas.</p>
-  <div class="note">Imagens e rótulos exclusivamente SINTÉTICOS. Demonstração executável, não detector homologado para inspeção industrial, segurança do trabalho, OCR em relevo ou monitoramento de pessoas.</div>
+  <div class="note"><strong>Simulação física, sem dados reais.</strong> A leitura por relevo usa imagens SINTÉTICAS geradas por um modelo de superfície fosca; não há base aberta de fotos de gravações com iluminação controlada. A demonstração original, mais abaixo, também é sintética.</div>
 </section>
+<div class="wrap"><div class="ls" id="rf" data-state="loading">
+<section class="ls-section" aria-labelledby="rf-title">
+  <h2 id="rf-title">Ler a gravação pelo relevo, não pela cor</h2>
+  <p class="ls-lede">Um número gravado por punção é uma mudança de altura da superfície; ferrugem, óleo e carepa mudam a cor. Numa foto com uma luz só, as duas coisas se misturam, e a sujeira vence. Com várias luzes de direções conhecidas, o estéreo fotométrico separa o que é cor do que é inclinação. A página simula o processo com a física de uma superfície fosca, porque não há base aberta de fotos de gravações com iluminação controlada.</p>
+  <dl class="ls-kpis">
+    <div><dt>Caracteres lidos com sujeira forte: uma luz</dt><dd data-k="single">—</dd></div>
+    <div><dt>Luz difusa</dt><dd data-k="diffuse">—</dd></div>
+    <div><dt>Estéreo fotométrico (4 luzes)</dt><dd data-k="ps">—</dd></div>
+    <div><dt>Gravação rasa (1 px): uma luz / estéreo</dt><dd data-k="shallow">—</dd></div>
+  </dl>
+  <p class="ls-note" id="rf-kpi-note">Simulando…</p>
+  <p class="ls-note" id="rf-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="rf-phys-title">
+  <h2 id="rf-phys-title">A física da separação</h2>
+  <p class="ls-note">Numa superfície fosca (lambertiana), o brilho de cada pixel é I = ρ (n · L): o albedo ρ vezes o cosseno entre a normal n da superfície e a direção L da luz. Com uma luz, há uma equação e duas incógnitas por pixel, e uma mancha escura não se distingue de uma rampa. Com quatro luzes, há quatro equações para o vetor g = ρn, resolvidas por mínimos quadrados (Woodham, 1980): |g| dá o albedo e g/|g| a normal. A altura sai da integração das normais (Frankot e Chellappa, 1988). Luz difusa, vinda de todo o hemisfério, é o pior caso: apaga as sombras do relevo e deixa só a cor.</p>
+  <figure class="ls-chart"><img id="rf-fig" src="/assets/relief/relief-panels.png" width="752" height="144" alt="Cinco painéis de um caractere 7 gravado sobre superfície com manchas: o albedo com manchas, a imagem com uma luz, a imagem com luz difusa, o albedo recuperado e o relevo recuperado, em que só o relevo mostra o 7 com nitidez." style="max-width:100%;height:auto">
+    <figcaption>Simulação de um "7" gravado sobre superfície com manchas de contraste 0,6. Da esquerda para a direita: albedo (a sujeira), imagem com uma luz, imagem com luz difusa, albedo recuperado pelo estéreo fotométrico e relevo recuperado. Imagens SINTÉTICAS.</figcaption></figure>
+</section>
+
+<section class="ls-section" aria-labelledby="rf-res-title">
+  <h2 id="rf-res-title">Leitura por modo de iluminação</h2>
+  <figure class="ls-chart"><svg id="rf-chart" viewBox="0 0 760 300" role="img" aria-labelledby="rf-chart-cap"></svg>
+    <figcaption id="rf-chart-cap">Fração dos 36 caracteres (A–Z, 0–9) lidos corretamente, por contraste das manchas de albedo. Linhas cheias: ruído de 1 % do brilho; tracejadas: 3 %.</figcaption></figure>
+  <p class="ls-note" id="rf-note"></p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Leitura por profundidade da gravação"><table class="ls-table" id="rf-table"><caption>Leitura por profundidade da gravação, manchas de contraste 0,4 e ruído de 1 %</caption></table></div>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="rf-method-title">
+  <h2 id="rf-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Simulação física, não fotos: 36 caracteres de 48 × 48 px desenhados com uma fonte Hershey e suavizados num perfil de punção; manchas de albedo de um campo aleatório suave; quatro luzes a 45° de elevação; ruído gaussiano; sombras próprias, sem sombra projetada.</li>
+    <li>Leitura: o mais parecido de 36 gabaritos limpos por correlação cruzada normalizada, com gabaritos próprios de cada modo (sombreado de uma luz, imagem difusa, altura).</li>
+    <li>Verificação: sem ruído, o estéreo fotométrico recupera albedo e normais com erro de arredondamento, e a altura integrada tem correlação de 0,9998 com a verdadeira.</li>
+    <li>Metal usinado tem brilho especular, que o modelo fosco não tem; na prática, usa-se luz rasante, polarizador ou mais luzes para descartar os reflexos. Interreflexões e sombras projetadas dentro da gravação também ficam de fora.</li>
+    <li>O ganho é condicional: nas manchas escuras, o sinal é pequeno e o ruído das normais cresce como σ/ρ. Com ruído de 3 % e sujeira forte, o estéreo também falha.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/build_vision_6d.py 075</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/perception/relief.py">Código em perception/relief.py</a> · <a href="/data/vision-6d.json">Resultados em JSON</a></details>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><section data-evidence><h2>Resultados calculados</h2><p class="small muted">Gerado pelo próprio código do projeto e salvo em <code>metrics.json</code> ao lado desta página.</p><figure class="scene"><img src="input.png" alt="Imagem sintética de entrada gerada pelo projeto" width="240" height="240"><figcaption class="small muted">Imagem de entrada gerada pelo código (sintética).</figcaption></figure><ul><li><strong>Origem dos dados:</strong> SYNTHETIC OpenCV-rendered images</li><li><strong>Limitações:</strong> No field images, production detection metrics or safety certification</li><li><strong>serial:</strong> AB1234</li><li><strong>method:</strong> OpenCV Otsu threshold + Tesseract OCR</li></ul></section><p><strong>Implementação:</strong> OpenCV + Tesseract.</p><h2>Executar e verificar</h2><pre class="mono" tabindex="0">python -m pip install -r requirements/vision.txt</pre></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #075</li><li>Visão computacional</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #075</li><li>Visão computacional</li><li>Exercício técnico</li><li>Simulação física (estéreo fotométrico) + demonstração sintética</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/08-vision/075-stamped-serial-die-cast-ocr">Pasta do projeto no GitHub</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><a href="/cases/vision/074/"><span class="small muted">Anterior</span>#074 Monitoramento de Fadiga e Atenção em Operadores/Frota</a><a class="next" href="/cases/vision/076/"><span class="small muted">Próximo</span>#076 Detecção de Trincas Superficiais, Porosidade e Oxidação</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>
