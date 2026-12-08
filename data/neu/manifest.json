@@ -1,0 +1,27 @@
+{
+  "source": "NEU surface defect database (K. Song, Y. Yan, Northeastern University, 2013): 1.800 imagens 200×200 em tons de cinza de seis defeitos de tiras de aço laminadas a quente, 300 por classe",
+  "citation": "K. Song, Y. Yan, A noise robust method based on completed local binary patterns for hot-rolled steel strip surface defects, Applied Surface Science 285 (2013) 858-864. doi:10.1016/j.apsusc.2013.09.002",
+  "license": "Disponibilizado pelos autores para pesquisa; sem licença de redistribuição declarada",
+  "mirror": "https://github.com/aviralchharia/Surface-Defect-Detection-in-Hot-Rolled-Steel-Strips",
+  "mirror_commit": "2a1e01db3b04a6eb9502b73e30fc88a6bb242575",
+  "paths": [
+    "NEU Metal Surface Defects Data"
+  ],
+  "verify": {
+    "listing_sha256": "ebe6a4550ee1c19d0be9723fffcd07b2f44664a5ce223b511f5d9abcff6a4cb7",
+    "mode": "sha256 of the sorted lines '<path>\\t<sha256 of file>' for every file under the paths"
+  },
+  "expected": {
+    "images": 1800,
+    "per_class": {
+      "Crazing": 300,
+      "Inclusion": 300,
+      "Patches": 300,
+      "Pitted": 300,
+      "Rolled": 300,
+      "Scratches": 300
+    }
+  },
+  "cross_check": "Sem segunda fonte conferida; a divisão train/valid/test do espelho (276/12/12 por classe) é do autor do espelho e não é usada: a página reparte as 1.800 imagens por conta própria.",
+  "redistribute": "Não: baixar para uso local"
+}

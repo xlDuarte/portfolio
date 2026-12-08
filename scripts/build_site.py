@@ -1057,6 +1057,21 @@ REAL_SECTIONS = {
                  "ensaios reais de fresamento (NASA/UC Berkeley); a carga semanal e o prazo de reposição são hipóteses. "
                  "A previsão original, mais abaixo, usa DADOS 100% SINTÉTICOS.",
          "fact": "Desgaste real (NASA) + plano hipotético + pipeline sintético"},
+    80: {"fragment": ROOT / "scripts" / "fragments" / "080-uhcs.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> A análise principal usa 961 micrografias reais de "
+                 "aço de ultra-alto carbono (UHCSDB, CC BY 3.0 US). A demonstração original, mais abaixo, usa imagens e "
+                 "rótulos exclusivamente SINTÉTICOS.",
+         "fact": "Micrografias reais (UHCSDB) + demonstração sintética"},
+    76: {"fragment": ROOT / "scripts" / "fragments" / "076-neu.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> A análise principal usa as 1.800 imagens reais do "
+                 "banco NEU de defeitos de superfície de aço laminado a quente. A demonstração original, mais abaixo, usa "
+                 "imagens e rótulos exclusivamente SINTÉTICOS.",
+         "fact": "Imagens reais (NEU) + demonstração sintética"},
+    105: {"fragment": ROOT / "scripts" / "fragments" / "105-xray.html",
+          "note": "<strong>Simulação física, não dado real.</strong> Sem radiografias reais autorizadas de peças, as "
+                  "imagens são formadas pela lei de Beer–Lambert com o coeficiente de atenuação do alumínio medido pelo "
+                  "NIST; a probabilidade de detecção é medida sobre elas como num ensaio real.",
+          "fact": "Simulação física (Beer–Lambert, NIST)"},
     16: {"fragment": ROOT / "scripts" / "fragments" / "016-pitstops.html",
          "note": "<strong>Dados reais e sintéticos, separados.</strong> A análise principal usa todas as paradas de box "
                  "cronometradas da Fórmula 1 desde 1994 (F1DB, CC BY 4.0). Os tempos das tarefas da rede PERT são "

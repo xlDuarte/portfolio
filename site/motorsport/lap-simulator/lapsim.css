@@ -69,3 +69,4 @@
 @media (max-width:720px){.ls-three{grid-template-columns:1fr}}
 .ls,.ls-section{min-width:0}
 .ls .table-wrap{max-width:100%}
+.ls-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 10px}.ls-figs figure{margin:0}.ls-figs img{width:100%;height:auto;display:block;border:1px solid var(--rule)}.ls-figs figcaption{font-size:var(--step--1);color:var(--slate);margin-top:4px}

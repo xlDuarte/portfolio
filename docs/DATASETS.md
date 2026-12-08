@@ -56,6 +56,13 @@ As cadeias de Willems e o ensaio de fresamento não têm segunda fonte original 
 | `flights2015` | [hsanchezp/us-dot-flight-delays-2015](https://huggingface.co/datasets/hsanchezp/us-dot-flight-delays-2015) (voos, companhias, aeroportos, códigos de cancelamento) | #020, #059 | Domínio público (BTS, governo dos EUA) | Não versionado pelo tamanho (144 MB); mesmo SHA-256 em `binayak777/us-dot-flight-delays-2015`, cópia com o mesmo cartão |
 | `data/f1db/manifest.json` | GitHub `f1db/f1db` @ `39e0fde` (paradas de box) | #016 | CC BY 4.0 | Versionado (198 kB), gerado por `scripts/build_f1db_pitstops.py` |
 
+## Fase 6a, materiais e inspeção
+
+| Manifesto | Origem | Projetos | Licença | Situação |
+|---|---|---|---|---|
+| `data/uhcs/manifest.json` | GitHub `rydia001/UHCS_micrographs_mirror` @ `e2be912` (UHCSDB, 961 micrografias) | #080 | CC BY 3.0 US | Não versionado pelo tamanho (317 MB); `scripts/fetch_git_dataset.py uhcs` baixa e confere cada arquivo pelo manifesto do espelho. Duas micrografias recortadas e anotadas são publicadas na página com atribuição |
+| `data/neu/manifest.json` | GitHub `aviralchharia/Surface-Defect-Detection-in-Hot-Rolled-Steel-Strips` @ `2a1e01d` (NEU, 1.800 imagens) | #076 | Uso em pesquisa; redistribuição não declarada | Não versionar nem exibir; `scripts/fetch_git_dataset.py neu` baixa e confere o SHA-256 da lista de arquivos |
+
 **Avaliados e não adotados**
 
 | Repositório | Motivo |

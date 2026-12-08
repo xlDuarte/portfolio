@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/vision/">Visão computacional</a></li><li aria-current="page">#076</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,19 +26,64 @@
   <p class="kicker">Industrial · Visão computacional · Projeto #076</p>
   <h1>Detecção de Trincas Superficiais, Porosidade e Oxidação</h1>
   <p class="lede">Segmentação de defeitos metalúrgicos superficiais em cilindros laminadores e blocos.</p>
-  <div class="note">Imagens e rótulos exclusivamente SINTÉTICOS. Demonstração executável, não detector homologado para inspeção industrial, segurança do trabalho, OCR em relevo ou monitoramento de pessoas.</div>
+  <div class="note"><strong>Dados reais e sintéticos, separados.</strong> A análise principal usa as 1.800 imagens reais do banco NEU de defeitos de superfície de aço laminado a quente. A demonstração original, mais abaixo, usa imagens e rótulos exclusivamente SINTÉTICOS.</div>
 </section>
+<div class="wrap"><div class="ls" id="sd" data-state="loading">
+<section class="ls-section" aria-labelledby="sd-title">
+  <h2 id="sd-title">Defeitos de superfície em aço laminado a quente, com descritores físicos</h2>
+  <p class="ls-lede">O banco NEU, da Northeastern University, tem 1.800 imagens reais de seis defeitos de tiras de aço laminadas a quente. Em vez de uma rede neural de caixa-preta, a página descreve cada imagem com onze números de significado físico: a resposta do filtro de Frangi a linhas escuras e claras, a resposta a poros escuros e a coerência direcional da textura. E testa se o acerto vem do defeito ou de um atalho de aquisição.</p>
+  <dl class="ls-kpis">
+    <div><dt>Onze descritores físicos: divisão aleatória / por bloco</dt><dd data-k="phys">—</dd></div>
+    <div><dt>Físicos + textura: aleatória / bloco</dt><dd data-k="both">—</dd></div>
+    <div><dt>Atalho, só o histograma de cinza: aleatória / bloco</dt><dd data-k="hist">—</dd></div>
+    <div><dt>Descritor físico mais importante</dt><dd data-k="top">—</dd></div>
+  </dl>
+  <p class="ls-note">As imagens são numeradas dentro de cada classe (Cr_1 a Cr_300); números vizinhos podem vir da mesma tira. A divisão por bloco treina nos números 1 a 240 e testa nos 241 a 300 de cada classe.</p>
+  <p class="ls-note" id="sd-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="sd-res-title">
+  <h2 id="sd-res-title">Física, textura e atalho</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Acerto por conjunto de descritores"><table class="ls-table" id="sd-results"><caption>Acerto de uma regressão logística padronizada sobre cada conjunto de descritores</caption></table></div>
+  <p class="ls-note">Só o histograma de cinza, que não sabe nada de forma, já acerta bem acima do acaso (17 %) na divisão aleatória: cada classe tem alguma assinatura de iluminação. Na divisão por bloco esse atalho perde força, e os descritores físicos e de textura não: o acerto deles vem do defeito.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Matriz de confusão"><table class="ls-table" id="sd-confusion"><caption>Matriz de confusão dos onze descritores físicos na divisão por bloco (60 imagens por classe)</caption></table></div>
+</section>
+
+<section class="ls-section" aria-labelledby="sd-imp-title">
+  <h2 id="sd-imp-title">O que cada descritor enxerga</h2>
+  <figure class="ls-chart"><svg id="sd-imp" viewBox="0 0 760 400" role="img" aria-labelledby="sd-imp-cap"></svg>
+    <figcaption id="sd-imp-cap">Importância por permutação: quanto o acerto cai quando os valores de um descritor são embaralhados entre as imagens de teste.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Perfil por defeito"><table class="ls-table" id="sd-profile"><caption>Média de quatro descritores por defeito, em desvios-padrão da média geral</caption></table></div>
+  <p class="ls-note">O filtro de Frangi usa os autovalores da Hessiana: numa linha, um autovalor é quase zero (ao longo da linha) e o outro é grande (através dela), e o sinal diz se a linha é escura ou clara. Riscos aparecem como linhas claras numa direção só; craquelado, como uma rede fina de linhas escuras sem direção dominante. A resposta a poros escuros não separa os pites: ela é mais alta no craquelado e na carepa, e os pites são reconhecidos pela combinação dos outros descritores.</p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="sd-method-title">
+  <h2 id="sd-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: banco NEU de defeitos de superfície (Song e Yan, 2013), 1.800 imagens de 200 × 200 pixels, 300 por classe. Disponibilizado pelos autores para pesquisa e sem licença de redistribuição: as imagens não são versionadas nem exibidas; um script as baixa de um espelho no GitHub fixado por commit e confere o SHA-256 da lista de arquivos.</li>
+    <li>Descritores físicos: Frangi (β = 0,5, escalas 1 a 4 pixels) para linhas escuras e claras (média, percentil 99 e área acima de 0,2), determinante da Hessiana em σ = 2,5 restrito a poros escuros, coerência do tensor de estrutura, contraste local e em escala grossa. Textura: LBP uniforme invariante à rotação em raios 1, 2 e 4.</li>
+    <li>O banco mostra um defeito por imagem e só rótulos de classe: a página classifica, não localiza. O próprio banco é fácil para métodos modernos; o ponto aqui é o que os números significam e se o acerto resiste a uma divisão mais honesta.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_git_dataset.py neu
+python scripts/build_materials_6a.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/materials/surface.py">Código em materials/surface.py</a> · <a href="https://github.com/xlDuarte/portfolio/blob/main/data/neu/manifest.json">Manifesto dos dados</a> · <a href="/data/materials-6a.json">Resultados em JSON</a></details>
+</section>
+<section class="ls-section" aria-labelledby="sd-old-title">
+  <h2 id="sd-old-title">Demonstração original com imagens sintéticas</h2>
+  <p class="ls-note">Abaixo fica a primeira versão, com imagens e rótulos exclusivamente SINTÉTICOS gerados por código, mantida como teste do pipeline.</p>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><section data-evidence><h2>Resultados calculados</h2><p class="small muted">Gerado pelo próprio código do projeto e salvo em <code>metrics.json</code> ao lado desta página.</p><figure class="scene"><img src="input.png" alt="Imagem sintética de entrada gerada pelo projeto" width="240" height="240"><figcaption class="small muted">Imagem de entrada gerada pelo código (sintética).</figcaption></figure><dl class="metrics"><div><dt>Oxidized pixel ratio</dt><dd>0,000</dd></div></dl><ul><li><strong>Origem dos dados:</strong> SYNTHETIC OpenCV-rendered images</li><li><strong>Limitações:</strong> No field images, production detection metrics or safety certification</li><li><strong>Synthetic label:</strong> crack</li><li><strong>method:</strong> OpenCV HSV and component geometry</li></ul></section><p><strong>Implementação:</strong> OpenCV threshold + componentes.</p><h2>Executar e verificar</h2><pre class="mono" tabindex="0">python -m pip install -r requirements/vision.txt</pre></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #076</li><li>Visão computacional</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #076</li><li>Visão computacional</li><li>Exercício técnico</li><li>Imagens reais (NEU) + demonstração sintética</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/08-vision/076-surface-crack-oxidation-detection">Pasta do projeto no GitHub</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><a href="/cases/vision/075/"><span class="small muted">Anterior</span>#075 Reconhecimento Óptico (OCR) de Gravações em Relevo/Punção</a><a class="next" href="/cases/vision/077/"><span class="small muted">Próximo</span>#077 Reconhecimento de Sinalização para AGVs e Sistemas ADAS</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>

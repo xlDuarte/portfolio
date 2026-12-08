@@ -1,0 +1,27 @@
+{
+  "source": "UHCSDB: UltraHigh Carbon Steel Micrograph DataBase (DeCost, Hecht, Francis, Webler, Picard, Holm, 2017)",
+  "citation": "B. L. DeCost, M. D. Hecht, T. Francis, B. A. Webler, Y. N. Picard, E. A. Holm, UHCSDB: UltraHigh Carbon Steel Micrograph DataBase, Integrating Materials and Manufacturing Innovation 6, 197-205 (2017). doi:10.1007/s40192-017-0097-0",
+  "license": "Creative Commons Attribution 3.0 United States (CC BY 3.0 US)",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/us/",
+  "original": "https://hdl.handle.net/11256/940",
+  "original_snapshot": "https://web.archive.org/web/20230108232657/https://materialsdata.nist.gov/handle/11256/940",
+  "mirror": "https://github.com/rydia001/UHCS_micrographs_mirror",
+  "mirror_commit": "e2be912f1708c3a25402001402a6f2f12ea274bd",
+  "mirror_doi": "10.5281/zenodo.23050463",
+  "paths": [
+    "metadata.csv",
+    "manifest.json",
+    "micrographs"
+  ],
+  "verify": {
+    "manifest.json": "8a164a4497c30a0a9ebe27d321d4fa92cf3557b0dac638fe511d149f1692d6ea",
+    "metadata.csv": "0f7d05f3e99de20a4b2c70a50cf8826ef7efffd0e4cccdf478bbca5d06f46d2e",
+    "mode": "every micrographs/* file and metadata.csv must match the sha256 listed in the mirror's manifest.json (README.md changed after the manifest was written and is not used)"
+  },
+  "expected": {
+    "micrographs": 961,
+    "samples": 43
+  },
+  "cross_check": "Sem segunda fonte: o repositório original (hdl:11256/940) e o site uhcsdb.materials.cmu.edu não respondem; o espelho veio do Internet Archive. A conferência é de integridade contra o manifesto do espelho, não de origem.",
+  "redistribute": "CC BY 3.0 US permite; não versionado pelo tamanho (317 MB)"
+}

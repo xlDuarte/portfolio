@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="laboratorio">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind">Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/" data-section-current>Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/laboratorio/">Laboratório</a></li><li aria-current="page">#105</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,19 +26,61 @@
   <p class="kicker">Laboratório comum · Projeto #105</p>
   <h1>Inspeção radiográfica com CNN e Grad-CAM</h1>
   <p class="lede">Classificação de defeitos em radiografias geradas, com mapas de explicação visual.</p>
-  
+  <div class="note"><strong>Simulação física, não dado real.</strong> Sem radiografias reais autorizadas de peças, as imagens são formadas pela lei de Beer–Lambert com o coeficiente de atenuação do alumínio medido pelo NIST; a probabilidade de detecção é medida sobre elas como num ensaio real.</div>
 </section>
+<div class="wrap"><div class="ls" id="xr" data-state="loading">
+<section class="ls-section" aria-labelledby="xr-title">
+  <h2 id="xr-title">Radiografia de fundidos: que poro o ensaio enxerga</h2>
+  <p class="ls-lede">Em ensaio não destrutivo, a pergunta que importa não é "o algoritmo acerta?", e sim "qual o menor defeito que o ensaio detecta com confiança?". A resposta é a curva de probabilidade de detecção (POD) e o tamanho a90/95, padrão da indústria aeronáutica. Sem radiografias reais autorizadas de peças, a página forma as imagens pela física da atenuação de raios X, com coeficientes medidos do NIST, e mede a POD como se mede num ensaio de verdade.</p>
+  <dl class="ls-kpis">
+    <div><dt>a90: poro detectado em 90 % dos casos</dt><dd data-k="a90">—</dd></div>
+    <div><dt>a90/95: o mesmo, com 95 % de confiança</dt><dd data-k="a9095">—</dd></div>
+    <div><dt>Expoente de a90 com a dose (modelo de Rose: −0,25)</dt><dd data-k="dose">—</dd></div>
+    <div><dt>a90 com o dobro de falta de nitidez</dt><dd data-k="blur">—</dd></div>
+  </dl>
+  <p class="ls-note" id="xr-kpi-note">Carregando a simulação…</p>
+  <p class="ls-note" id="xr-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="xr-phys-title">
+  <h2 id="xr-phys-title">A física da imagem</h2>
+  <p class="ls-note">Pela lei de Beer–Lambert, um feixe que atravessa uma espessura x de alumínio sai com I = I₀·e<sup>−μx</sup>. Um poro esférico tira material ao longo da sua corda, e atrás dele chegam mais fótons: o contraste no centro é e<sup>μd</sup> − 1, cerca de 4,7 % para um poro de 1 mm a 100 keV. Três efeitos apagam esse contraste: o espalhamento soma fótons que não carregam a imagem do poro, a falta de nitidez do detector espalha o sinal por vários pixels, e a contagem de fótons tem ruído de Poisson. Detectar é ver um sinal de poucos por cento num ruído que cai com a raiz da dose.</p>
+</section>
+
+<section class="ls-section" aria-labelledby="xr-pod-title">
+  <h2 id="xr-pod-title">A curva de probabilidade de detecção</h2>
+  <figure class="ls-chart"><svg id="xr-pod" viewBox="0 0 760 300" role="img" aria-labelledby="xr-pod-cap"></svg>
+    <figcaption id="xr-pod-cap">POD ajustada pelo modelo log-logístico de acerto/erro do MIL-HDBK-1823A, 1.500 janelas por cenário com poros de tamanho log-uniforme entre 0,05 e 1,5 mm; pontos: fração detectada por faixa de tamanho no cenário de referência.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Tamanhos detectáveis por cenário"><table class="ls-table" id="xr-table"><caption>Tamanho detectado em 50 % e 90 % dos casos, e a90 com 95 % de confiança por bootstrap paramétrico do ajuste</caption></table></div>
+  <figure class="ls-chart"><svg id="xr-dose" viewBox="0 0 760 240" role="img" aria-labelledby="xr-dose-cap"></svg>
+    <figcaption id="xr-dose-cap">a90 contra a dose. Para um poro maior que o borrão, o sinal cresce com a área (d²) e o ruído cai com a raiz da dose, então o tamanho detectável cai com a dose elevada a −1/4.</figcaption></figure>
+  <p class="ls-note">Quadruplicar a dose reduz o a90 em cerca de 28 %; dobrar a falta de nitidez ou a espessura da parede o aumenta em 20 %. O expoente medido na simulação fica perto do −1/4 do modelo de Rose. Fica um pouco abaixo porque os menores poros já são do tamanho do borrão, onde o sinal deixa de crescer com a área.</p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="xr-method-title">
+  <h2 id="xr-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Simulação física, sem radiografias reais: coeficiente de atenuação do alumínio a 100 keV da tabela do NIST (Hubbell e Seltzer), densidade 2,70 g/cm³. Feixe monoenergético: um tubo real tem espectro largo, que endurece ao atravessar a peça e reduz o contraste efetivo.</li>
+    <li>Imagem: janela de 64 × 64 pixels de 0,1 mm, poro esférico no centro, espalhamento uniforme proporcional ao primário, borrão gaussiano e ruído de Poisson.</li>
+    <li>Detecção: imagem menos fundo local, filtro casado ao borrão, estatística no centro em unidades do ruído da janela; limiar fixado em 2.000 janelas sem defeito para uma chamada falsa a cada 100.</li>
+    <li>POD: modelo log-logístico ajustado por máxima verossimilhança; a90/95 pelo percentil 95 de 300 reajustes com dados simulados pela curva ajustada. O MIL-HDBK-1823A usa limites de razão de verossimilhança; o bootstrap é uma alternativa aceita e mais simples de auditar.</li>
+    <li>Em peças reais, o a90/95 sai de ensaios com defeitos conhecidos, e a posição do defeito não é sabida de antemão. Aqui o detector olha no ponto certo, o que torna a curva otimista.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/build_materials_6a.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/materials/radiography.py">Código em materials/radiography.py</a> · <a href="https://physics.nist.gov/PhysRefData/XrayMassCoef/ElemTab/z13.html">Coeficientes do alumínio (NIST)</a> · <a href="/data/materials-6a.json">Resultados em JSON</a></details>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><section data-lab="105" id="demo"><h2>Fonte necessária</h2><p>FastF1 e OpenF1 não fornecem radiografias de componentes das equipes. A análise exige imagens autorizadas e rótulos de inspeção; não se inventam defeitos de peças reais.</p><p role="status">Sem dados adequados disponíveis para executar esta análise.</p></section><p><a href="/motorsport/f1-pip/">Consultar modelos com dados reais da F1 ↗</a></p></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #105</li><li>Aplicação: Peças fundidas e soldas; componentes de chassi</li></ul>
+    <ul><li>Projeto #105</li><li>Aplicação: Peças fundidas e soldas; componentes de chassi</li><li>Simulação física (Beer–Lambert, NIST)</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/11-motorsport-f1-mlops/105-industrial-x-ray-ndt-defect-detection-with-cnn-grad-cam">Pasta do projeto no GitHub</a></li></ul>
   </aside>
 </div>
 <div class="wrap"></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>
