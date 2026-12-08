@@ -1,0 +1,38 @@
+<div class="ls" id="vr" data-state="loading">
+<section class="ls-section" aria-labelledby="vr-title">
+  <h2 id="vr-title">Risco de ações de aço e automóveis com preços reais</h2>
+  <p class="ls-lede">Volatilidade "simples", o desvio padrão de uma janela, é o primeiro número que se calcula para uma ação e o pior para medir risco: trata a calmaria e a crise como iguais. A página testa cinco modelos de Value-at-Risk em preços diários reais de duas siderúrgicas e duas montadoras dos EUA, um dia por vez, de 2005 a 2024.</p>
+  <dl class="ls-kpis">
+    <div><dt>Violações do VaR 1 % na crise de 2008, Nucor: constante / GARCH-t</dt><dd data-k="crisis">—</dd></div>
+    <div><dt>Ações em que o GARCH-t passa nos dois testes de VaR 1 %</dt><dd data-k="pass">—</dd></div>
+    <div><dt>Ações em que a volatilidade constante passa</dt><dd data-k="passc">—</dd></div>
+    <div><dt>Persistência típica do choque (α + β)</dt><dd data-k="pers">—</dd></div>
+  </dl>
+  <p class="ls-note" id="vr-kpi-note">Carregando os preços…</p>
+  <p class="ls-note" id="vr-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="vr-bt-title">
+  <h2 id="vr-bt-title">Teste dos modelos, ação por ação</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Backtest por ação"><table class="ls-table" id="vr-table"><caption>Taxa de violação do VaR 1 % (esperado: 1 %), com p de Kupiec e de Christoffersen; em negrito, os modelos que passam nos dois testes (p ≥ 0,05)</caption></table></div>
+  <p class="ls-note" id="vr-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="vr-crisis-title">
+  <h2 id="vr-crisis-title">Onde o modelo errado custa caro</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Violações em crises"><table class="ls-table" id="vr-stress"><caption>Dias com perda acima do VaR 1 % na crise de 2008 (set/2008–mar/2009) e na covid-19 (fev–mai/2020); o esperado é cerca de 1 % dos dias</caption></table></div>
+  <p class="ls-note" id="vr-crisis-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="vr-method-title">
+  <h2 id="vr-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: fechamento ajustado diário de Nucor (NUE) e Steel Dynamics (STLD), siderúrgicas, e de Ford (F) e General Motors (GM), montadoras, de um espelho público dos componentes do S&amp;P 500 (1980 a mar/2024, originalmente do Yahoo Finance). O espelho não declara licença: os preços não são redistribuídos, e a página publica só estatísticas derivadas.</li>
+    <li>Ações brasileiras de aço e automóveis não têm fonte aberta alcançável deste ambiente. O conjunto também só tem as empresas que estão hoje no S&amp;P 500, e as que saíram do índice, como a US Steel, ficam de fora (viés de sobrevivência).</li>
+    <li>Mesmo procedimento do câmbio (#068): janela de 1.500 dias, reestimação a cada 21 pregões, VaR e ES de um dia, testes de Kupiec, Christoffersen e Acerbi–Székely. A GM só abriu capital em nov/2010, e por isso o teste dela começa em 2016.</li>
+    <li>A perda é a de quem tem a ação (cauda esquerda). VaR de um dia não captura o risco de liquidez nem perdas acumuladas em vários dias.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch sp500-daily
+python scripts/build_markets_8a.py 018</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/markets/risk.py">Código em markets/risk.py</a> · <a href="/data/markets-8a.json">Resultados em JSON</a></details>
+</section>
+</div>

@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/eda/">Análise exploratória</a></li><li aria-current="page">#018</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,19 +26,58 @@
   <p class="kicker">Industrial · Análise exploratória · Projeto #018</p>
   <h1>Volatilidade de Ações Siderúrgicas e Automotivas</h1>
   <p class="lede">Correlação entre preço do aço/energia, margens de OEMs/Tier-1 e ciclos macroeconômicos.</p>
-  <div class="note"><strong>Dados integralmente sintéticos.</strong> O estudo utiliza código executado de verdade; não representa desempenho industrial observado, dados externos nem impactos causais comprovados. A visualização Plotly depende de conexão com a CDN do Plotly.</div>
+  <div class="note"><strong>Dados reais e sintéticos, separados.</strong> Os testes de risco usam preços diários reais de ações do S&amp;P 500 (Nucor, Steel Dynamics, Ford, GM). A análise exploratória original, mais abaixo, usa DADOS 100% SINTÉTICOS.</div>
 </section>
+<div class="wrap"><div class="ls" id="vr" data-state="loading">
+<section class="ls-section" aria-labelledby="vr-title">
+  <h2 id="vr-title">Risco de ações de aço e automóveis com preços reais</h2>
+  <p class="ls-lede">Volatilidade "simples", o desvio padrão de uma janela, é o primeiro número que se calcula para uma ação e o pior para medir risco: trata a calmaria e a crise como iguais. A página testa cinco modelos de Value-at-Risk em preços diários reais de duas siderúrgicas e duas montadoras dos EUA, um dia por vez, de 2005 a 2024.</p>
+  <dl class="ls-kpis">
+    <div><dt>Violações do VaR 1 % na crise de 2008, Nucor: constante / GARCH-t</dt><dd data-k="crisis">—</dd></div>
+    <div><dt>Ações em que o GARCH-t passa nos dois testes de VaR 1 %</dt><dd data-k="pass">—</dd></div>
+    <div><dt>Ações em que a volatilidade constante passa</dt><dd data-k="passc">—</dd></div>
+    <div><dt>Persistência típica do choque (α + β)</dt><dd data-k="pers">—</dd></div>
+  </dl>
+  <p class="ls-note" id="vr-kpi-note">Carregando os preços…</p>
+  <p class="ls-note" id="vr-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="vr-bt-title">
+  <h2 id="vr-bt-title">Teste dos modelos, ação por ação</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Backtest por ação"><table class="ls-table" id="vr-table"><caption>Taxa de violação do VaR 1 % (esperado: 1 %), com p de Kupiec e de Christoffersen; em negrito, os modelos que passam nos dois testes (p ≥ 0,05)</caption></table></div>
+  <p class="ls-note" id="vr-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="vr-crisis-title">
+  <h2 id="vr-crisis-title">Onde o modelo errado custa caro</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Violações em crises"><table class="ls-table" id="vr-stress"><caption>Dias com perda acima do VaR 1 % na crise de 2008 (set/2008–mar/2009) e na covid-19 (fev–mai/2020); o esperado é cerca de 1 % dos dias</caption></table></div>
+  <p class="ls-note" id="vr-crisis-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="vr-method-title">
+  <h2 id="vr-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: fechamento ajustado diário de Nucor (NUE) e Steel Dynamics (STLD), siderúrgicas, e de Ford (F) e General Motors (GM), montadoras, de um espelho público dos componentes do S&amp;P 500 (1980 a mar/2024, originalmente do Yahoo Finance). O espelho não declara licença: os preços não são redistribuídos, e a página publica só estatísticas derivadas.</li>
+    <li>Ações brasileiras de aço e automóveis não têm fonte aberta alcançável deste ambiente. O conjunto também só tem as empresas que estão hoje no S&amp;P 500, e as que saíram do índice, como a US Steel, ficam de fora (viés de sobrevivência).</li>
+    <li>Mesmo procedimento do câmbio (#068): janela de 1.500 dias, reestimação a cada 21 pregões, VaR e ES de um dia, testes de Kupiec, Christoffersen e Acerbi–Székely. A GM só abriu capital em nov/2010, e por isso o teste dela começa em 2016.</li>
+    <li>A perda é a de quem tem a ação (cauda esquerda). VaR de um dia não captura o risco de liquidez nem perdas acumuladas em vários dias.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch sp500-daily
+python scripts/build_markets_8a.py 018</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/markets/risk.py">Código em markets/risk.py</a> · <a href="/data/markets-8a.json">Resultados em JSON</a></details>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><h2>Problema</h2><p>Estudar riscos e volatilidade em séries sintéticas de ações industriais.</p><h2>Metodologia</h2><p>Retornos log, volatilidade anualizada (252 pregões), drawdown e cobertura por ativo.</p><h2>Resultados reproduzíveis do dataset</h2><dl class="metrics"><div><dt>quotes</dt><dd>756</dd></div><div><dt>instruments</dt><dd>3</dd></div></dl><h2>Gráfico gerado por Seaborn / Matplotlib</h2><img alt="Gráfico descritivo #018 calculado a partir dos dados sintéticos" loading="lazy" src="chart.svg"/><a class="btn" href="interactive.html">Abrir gráfico interativo Plotly ↗</a><a class="btn" href="metrics.json">Métricas estruturadas (JSON) ↗</a><h2>Interpretação</h2><p>Preços gerados por random walk, não cotações; não fazer previsão de retorno.</p><h2>Decisão possível</h2><p>Reproduzir em séries ajustadas reais apenas com fonte licenciada e tratamento de eventos corporativos.</p><h2>Código, notebook e origem dos dados</h2><footer>Gabriel Duarte · EDA industrial e Motorsport · 2026 · Dados sintéticos</footer></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #018</li><li>Análise exploratória</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #018</li><li>Análise exploratória</li><li>Exercício técnico</li><li>Preços reais (S&amp;P 500) + EDA sintética</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/02-eda/018-automotive-steel-equity-market-eda">Pasta do projeto no GitHub</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/analytics_eda/data/018.csv">Dataset sintético</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/analytics_eda/notebooks/018.ipynb">Notebook Jupyter</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><a href="/cases/017/"><span class="small muted">Anterior</span>#017 Mapeamento de Competências em Engenharia e Indústria 4.0</a><a class="next" href="/cases/019/"><span class="small muted">Próximo</span>#019 Tempos de Despacho e Logística Inbound/Outbound</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>

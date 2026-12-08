@@ -1,0 +1,45 @@
+<div class="ls" id="fx" data-state="loading">
+<section class="ls-section" aria-labelledby="fx-title">
+  <h2 id="fx-title">Risco cambial do importador com o dólar real, 1995–2026</h2>
+  <p class="ls-lede">Um importador com contas em dólar perde quando o dólar sobe. A pergunta de risco não é para onde vai o câmbio amanhã, que ninguém prevê, e sim quanto ele pode subir num dia ruim e com que frequência isso acontece. A página testa cinco modelos de risco em 22 anos de cotações diárias reais, um dia por vez, sem olhar o futuro.</p>
+  <dl class="ls-kpis">
+    <div><dt>Dias com alta acima do VaR 1 %: GARCH-t (esperado 1 %)</dt><dd data-k="garch">—</dd></div>
+    <div><dt>EWMA normal, o padrão de mercado</dt><dd data-k="ewma">—</dd></div>
+    <div><dt>Volatilidade constante, na crise de 2008 (144 dias)</dt><dd data-k="crisis">—</dd></div>
+    <div><dt>Erro de previsão a 21 dias: passeio aleatório / Holt-Winters</dt><dd data-k="point">—</dd></div>
+  </dl>
+  <p class="ls-note" id="fx-kpi-note">Carregando as cotações…</p>
+  <p class="ls-note" id="fx-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="fx-vol-title">
+  <h2 id="fx-vol-title">A volatilidade muda, e se agrupa</h2>
+  <figure class="ls-chart"><svg id="fx-vol" viewBox="0 0 760 280" role="img" aria-labelledby="fx-vol-cap"></svg>
+    <figcaption id="fx-vol-cap">Desvio padrão diário do câmbio previsto pelo GARCH-t na véspera (média do mês) e volatilidade realizada no mês (média do retorno absoluto × √(π/2)), em %.</figcaption></figure>
+  <p class="ls-note">No GARCH(1,1), a variância de amanhã é ω + α·(choque de hoje)² + β·(variância de hoje). Com α + β perto de 1, um choque eleva o risco por semanas. Um modelo de volatilidade constante ignora isso: subestima o risco depois do choque e superestima na calmaria.</p>
+</section>
+
+<section class="ls-section" aria-labelledby="fx-bt-title">
+  <h2 id="fx-bt-title">Teste de cada modelo nos dois lados</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Backtest do VaR por modelo"><table class="ls-table" id="fx-table"><caption>Previsões de um dia de 2005 a 2026, parâmetros reestimados a cada 21 dias úteis em janela de 1.500. Taxa de violação do VaR 1 % (esperado: 1 %); p de Kupiec (cobertura) e de Christoffersen (violações em sequência); Z2 de Acerbi–Székely (Expected Shortfall: negativo = perda maior que a prevista)</caption></table></div>
+  <p class="ls-note" id="fx-bt-note"></p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Violações em crises"><table class="ls-table" id="fx-stress"><caption>Dias em que a alta do dólar passou do VaR 1 % em três crises</caption></table></div>
+</section>
+
+<section class="ls-section" aria-labelledby="fx-pt-title">
+  <h2 id="fx-pt-title">Prever o nível: o passeio aleatório como linha de base honesta</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Erro de previsão do nível"><table class="ls-table" id="fx-point"><caption>Erro quadrático médio da previsão do câmbio (% do nível), origens mensais de 2005 a 2026; teste de Diebold–Mariano contra o passeio aleatório (negativo = pior que o passeio)</caption></table></div>
+  <p class="ls-note" id="fx-pt-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="fx-method-title">
+  <h2 id="fx-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: reais por dólar da série H.10 do Federal Reserve (DEXBZUS no FRED), dias úteis de jan/1995 a nov/2026, pelo pacote aberto datasets/exchange-rates (ODC-PDDL). Não é a PTAX do Banco Central, cujo portal não é alcançável deste ambiente; a H.10 é a cotação de Nova York ao meio-dia.</li>
+    <li>Retornos logarítmicos diários em %. O câmbio só flutua desde jan/1999, e por isso a avaliação começa em 2005, com 1.500 dias de histórico.</li>
+    <li>Modelos: volatilidade constante da janela, simulação histórica de 500 dias, EWMA (λ = 0,94), GARCH(1,1) normal e com t de Student, estimados por máxima verossimilhança em implementação própria (NumPy/SciPy) e conferidos em série simulada.</li>
+    <li>Todos os modelos são simétricos, exceto a simulação histórica. O câmbio brasileiro tem caudas assimétricas: as altas do dólar são mais bruscas que as quedas, e os testes mostram isso.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/build_markets_8a.py 068</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/markets/risk.py">Código em markets/risk.py</a> · <a href="https://github.com/datasets/exchange-rates">datasets/exchange-rates</a> · <a href="/data/markets-8a.json">Resultados em JSON</a></details>
+</section>
+</div>

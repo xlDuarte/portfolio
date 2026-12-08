@@ -41,6 +41,9 @@ const pages = [
   ['sp', () => import('./vision6c.js').then(m => ({ init: m.initSpectra }))],
   ['hu', () => import('./vision6d.js').then(m => ({ init: m.initHu }))],
   ['rf', () => import('./vision6d.js').then(m => ({ init: m.initRelief }))],
+  ['fx', () => import('./markets8a.js').then(m => ({ init: m.initFx }))],
+  ['vr', () => import('./markets8a.js').then(m => ({ init: m.initStocks }))],
+  ['mt', () => import('./markets8a.js').then(m => ({ init: m.initMetals }))],
 ];
 for (const [id, load] of pages) {
   const root = document.getElementById(id);

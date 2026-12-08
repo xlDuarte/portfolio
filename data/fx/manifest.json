@@ -1,0 +1,14 @@
+{
+  "source": "Federal Reserve H.10 (taxa de compra ao meio-dia em Nova York), série DEXBZUS do FRED: reais por dólar, dias úteis desde 1995",
+  "mirror": "https://github.com/datasets/exchange-rates",
+  "mirror_commit": "187f9428eab77b2bd169663fe877a77205a65130",
+  "path": "data/daily.csv",
+  "mirror_sha256": "10f6d1b9d665b282876858c76999517c7a130547b1eccb0f9be81a4f21731738",
+  "license": "ODC-PDDL 1.0 (pacote de dados); dados de origem: Federal Reserve, domínio público",
+  "files": {
+    "usdbrl_daily.csv": "04a2a241111ce5b7d10aafc108bb839390405ddb7dcdb345696b7a982b7a8e74"
+  },
+  "rows": 8321,
+  "missing": 323,
+  "notes": "Não é a PTAX do Banco Central do Brasil (o portal do BCB não é alcançável deste ambiente): a H.10 é cotada em Nova York ao meio-dia e difere da PTAX em frações de centavo; o regime de câmbio flutuante começa em jan/1999. Dias sem cotação (feriados nos EUA) vêm vazios."
+}

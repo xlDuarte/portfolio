@@ -1107,6 +1107,21 @@ REAL_SECTIONS = {
                  "por um modelo de superfície fosca; não há base aberta de fotos de gravações com iluminação "
                  "controlada. A demonstração original, mais abaixo, também é sintética.",
          "fact": "Simulação física (estéreo fotométrico) + demonstração sintética"},
+    68: {"fragment": ROOT / "scripts" / "fragments" / "068-fx.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> A análise de risco usa a cotação diária real do "
+                 "dólar em reais (Federal Reserve H.10, 1995–2026). A demonstração original, mais abaixo, usa uma série "
+                 "exclusivamente SINTÉTICA.",
+         "fact": "Câmbio real (Federal Reserve H.10) + demonstração sintética"},
+    18: {"fragment": ROOT / "scripts" / "fragments" / "018-stocks.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> Os testes de risco usam preços diários reais de "
+                 "ações do S&amp;P 500 (Nucor, Steel Dynamics, Ford, GM). A análise exploratória original, mais abaixo, "
+                 "usa DADOS 100% SINTÉTICOS.",
+         "fact": "Preços reais (S&P 500) + EDA sintética"},
+    61: {"fragment": ROOT / "scripts" / "fragments" / "061-metals.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> As previsões usam o índice real de preços ao "
+                 "produtor de metais dos EUA (FRED-MD, 1959–2025). A demonstração original, mais abaixo, usa uma série "
+                 "exclusivamente SINTÉTICA.",
+         "fact": "Índice real (FRED-MD) + demonstração sintética"},
     103: {"fragment": ROOT / "scripts" / "fragments" / "103-calibration.html",
           "note": "<strong>Dados reais, sem vídeo onboard.</strong> A calibração usa as fotos reais de tabuleiro de um par "
                   "estéreo que acompanham o OpenCV (Apache 2.0). Vídeo onboard da F1 continua indisponível, como explica "

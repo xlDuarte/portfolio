@@ -1,0 +1,26 @@
+{
+  "repo_id": "autogluon/fev_datasets",
+  "title": "FRED-MD (vintage 2025): 126 séries macroeconômicas mensais dos EUA de 1959 a jun/2025, entre elas o PPI de metais (PPICMM) e a produção industrial de materiais duráveis (IPDMAT)",
+  "projects": [
+    61,
+    27
+  ],
+  "license": "Termos da fonte original (Federal Reserve Bank of St. Louis, McCracken e Ng); PPI do BLS e produção industrial do Federal Reserve são de domínio público",
+  "license_note": "O espelho declara 'other' e remete à fonte; não redistribuir o arquivo, publicar só resultados.",
+  "redistribute": false,
+  "source": {
+    "original": "https://www.stlouisfed.org/research/economists/mccracken/fred-databases",
+    "citation": "M. W. McCracken, S. Ng. FRED-MD: A Monthly Database for Macroeconomic Research. Journal of Business & Economic Statistics 34(4):574–589, 2016"
+  },
+  "expected": {
+    "months": 798,
+    "series": 126
+  },
+  "include": [
+    "fred_md_2025/train-*.parquet"
+  ],
+  "revision": "d3e7e720f4158eab03ebcb021f1cce779cd92acc",
+  "tree_sha256": "b0033a764d8ae4f96d720a1fb1e98133996f9e6195510788503349d8047da39c",
+  "n_files": 1,
+  "bytes": 517814
+}

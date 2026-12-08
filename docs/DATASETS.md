@@ -91,6 +91,16 @@ As cadeias de Willems e o ensaio de fresamento não têm segunda fonte original 
 
 #075 não tem base real: a busca não achou fotos abertas de gravações com iluminação controlada, e a página é uma simulação física rotulada.
 
+## Fase 8a, mercados
+
+| Manifesto | Origem | Projetos | Licença | Situação |
+|---|---|---|---|---|
+| `data/fx/manifest.json` | GitHub `datasets/exchange-rates` @ `187f942` (Federal Reserve H.10, série DEXBZUS) | #068 | ODC-PDDL 1.0; Federal Reserve, domínio público | Versionado o subconjunto do real (39 kB), SHA-256 do arquivo de origem e do subconjunto |
+| `data/hf/fred-md.json` | [autogluon/fev_datasets](https://huggingface.co/datasets/autogluon/fev_datasets) @ `d3e7e72`, `fred_md_2025` | #061 (e #027 na 8b) | Termos da fonte (FRED-MD, St. Louis Fed); PPI do BLS em domínio público | Baixar no build (0,5 MB), não versionar |
+| `data/hf/sp500-daily.json` | [jwigginton/timeseries-daily-sp500](https://huggingface.co/datasets/jwigginton/timeseries-daily-sp500) @ `9a3bb40` | #018 | Não declarada (preços de mercado do Yahoo Finance) | Baixar no build (153 MB), não versionar; só estatísticas derivadas na página |
+
+`datasets/commodity-prices` (FMI) foi descartado: termos do FMI proíbem redistribuição e o arquivo `_v2` tem colunas desalinhadas. O portal do BCB (PTAX) e o FRED não são alcançáveis deste ambiente.
+
 **Avaliados e não adotados**
 
 | Repositório | Motivo |
