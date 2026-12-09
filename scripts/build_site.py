@@ -1122,6 +1122,21 @@ REAL_SECTIONS = {
                  "produtor de metais dos EUA (FRED-MD, 1959–2025). A demonstração original, mais abaixo, usa uma série "
                  "exclusivamente SINTÉTICA.",
          "fact": "Índice real (FRED-MD) + demonstração sintética"},
+    27: {"fragment": ROOT / "scripts" / "fragments" / "027-statespace.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> As previsões usam a produção industrial real de "
+                 "materiais duráveis e as encomendas de bens duráveis dos EUA (FRED-MD, 1959–2025), como indicador "
+                 "público do volume de forjados. A regressão original, mais abaixo, usa dados sintéticos.",
+         "fact": "Índices reais (FRED-MD) + regressão sintética"},
+    62: {"fragment": ROOT / "scripts" / "fragments" / "062-hierarchy.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> A reconciliação usa vendas reais de 118 SKUs de "
+                 "massa (UCI, CC BY 4.0, 2014–2018). A demonstração original, mais abaixo, usa uma série "
+                 "exclusivamente SINTÉTICA.",
+         "fact": "Vendas reais (UCI) + demonstração sintética"},
+    65: {"fragment": ROOT / "scripts" / "fragments" / "065-traffic.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> Os modelos de chegada usam 16,8 milhões de "
+                 "requisições reais a uma API do Azure (CC BY 4.0, maio de 2024). A demonstração original, mais "
+                 "abaixo, usa uma série exclusivamente SINTÉTICA.",
+         "fact": "Tráfego real (Azure) + demonstração sintética"},
     103: {"fragment": ROOT / "scripts" / "fragments" / "103-calibration.html",
           "note": "<strong>Dados reais, sem vídeo onboard.</strong> A calibração usa as fotos reais de tabuleiro de um par "
                   "estéreo que acompanham o OpenCV (Apache 2.0). Vídeo onboard da F1 continua indisponível, como explica "

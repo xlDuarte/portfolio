@@ -1,0 +1,39 @@
+<div class="ls" id="hs" data-state="loading">
+<section class="ls-section" aria-labelledby="hs-title">
+  <h2 id="hs-title">S&amp;OP hierárquico com vendas reais: total, marca e SKU coerentes</h2>
+  <p class="ls-lede">No S&amp;OP, a diretoria decide pelo total, o comercial pela marca e a fábrica pelo SKU. Previsões feitas em separado não somam: a soma dos SKUs não bate com o total previsto. A página usa cinco anos de vendas reais de 118 SKUs de massa de quatro marcas. Ela compara as formas de tornar as previsões coerentes, entre elas a reconciliação de traço mínimo (MinT).</p>
+  <dl class="ls-kpis">
+    <div><dt>Diferença média entre a soma dos SKUs e o total previsto</dt><dd data-k="incoh">—</dd></div>
+    <div><dt>MinT contra as previsões separadas, no total</dt><dd data-k="vsbase">—</dd></div>
+    <div><dt>MinT contra a soma dos SKUs (bottom-up), no total</dt><dd data-k="vsbu">—</dd></div>
+    <div><dt>Melhor método em todas as séries, 1 a 8 semanas</dt><dd data-k="best">—</dd></div>
+  </dl>
+  <p class="ls-note" id="hs-kpi-note">Carregando as vendas…</p>
+  <p class="ls-note" id="hs-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="hs-chart-title">
+  <h2 id="hs-chart-title">Vendas totais e previsões de uma semana</h2>
+  <figure class="ls-chart"><svg id="hs-chart" viewBox="0 0 760 300" role="img" aria-labelledby="hs-chart-cap"></svg>
+    <figcaption id="hs-chart-cap">Vendas semanais totais nas últimas 104 semanas de teste e a previsão feita uma semana antes por três métodos: o total previsto sozinho, a soma das previsões dos SKUs e a reconciliação MinT.</figcaption></figure>
+</section>
+
+<section class="ls-section" aria-labelledby="hs-res-title">
+  <h2 id="hs-res-title">Erro por nível da hierarquia</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="MASE por método e nível"><table class="ls-table" id="hs-table"><caption>MASE médio de 1 a 8 semanas à frente (erro absoluto dividido pelo erro da previsão ingênua dentro da amostra; menor é melhor), 104 origens semanais</caption></table></div>
+  <p class="ls-note" id="hs-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="hs-method-title">
+  <h2 id="hs-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: Hierarchical Sales Data (Mancuso, Piccialli e Sudoso, 2021; UCI nº 611, CC BY 4.0), vendas diárias de 118 SKUs de massa de quatro marcas numa mercearia italiana de 2014 a 2018. Obtidas pelo espelho autogluon/fev_datasets fixado por commit, com o SHA-256 conferido, e versionadas no repositório.</li>
+    <li>Os 27 dias sem nenhuma venda registrada são feriados com a loja fechada (Páscoa, 1º de maio, 15 de agosto, Natal e Ano-Novo) e entram como zero. As vendas são somadas por semana, de segunda a domingo; semanas incompletas nas pontas são descartadas.</li>
+    <li>É varejo, não indústria: a estrutura do problema (total, família, item) é a mesma do S&amp;OP de uma fábrica, mas o padrão de demanda não.</li>
+    <li>Previsões-base: suavização exponencial simples por série, com α escolhido pelo erro dentro da amostra. A reconciliação usa os resíduos de um passo; o MinT usa a covariância encolhida para a diagonal (Schäfer e Strimmer). Os métodos usam só dados até a semana da previsão.</li>
+    <li>Intervalos das diferenças por bootstrap em blocos de 8 origens. A flag de promoção da base original não está no espelho e não é usada.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hier_sales.py --verify
+python scripts/build_planning_8b.py 062</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/planning/hierarchy.py">Código em planning/hierarchy.py</a> · <a href="https://archive.ics.uci.edu/dataset/611/hierarchical+sales+data">Base na UCI</a> · <a href="/data/planning-8b.json">Resultados em JSON</a></details>
+</section>
+</div>

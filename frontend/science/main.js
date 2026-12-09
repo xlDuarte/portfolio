@@ -44,6 +44,9 @@ const pages = [
   ['fx', () => import('./markets8a.js').then(m => ({ init: m.initFx }))],
   ['vr', () => import('./markets8a.js').then(m => ({ init: m.initStocks }))],
   ['mt', () => import('./markets8a.js').then(m => ({ init: m.initMetals }))],
+  ['fg', () => import('./planning8b.js').then(m => ({ init: m.initForgings }))],
+  ['hs', () => import('./planning8b.js').then(m => ({ init: m.initHierarchy }))],
+  ['tr', () => import('./planning8b.js').then(m => ({ init: m.initTraffic }))],
 ];
 for (const [id, load] of pages) {
   const root = document.getElementById(id);

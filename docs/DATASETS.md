@@ -101,6 +101,16 @@ As cadeias de Willems e o ensaio de fresamento não têm segunda fonte original 
 
 `datasets/commodity-prices` (FMI) foi descartado: termos do FMI proíbem redistribuição e o arquivo `_v2` tem colunas desalinhadas. O portal do BCB (PTAX) e o FRED não são alcançáveis deste ambiente.
 
+## Fase 8b, demanda e tráfego
+
+| Manifesto | Origem | Projetos | Licença | Situação |
+|---|---|---|---|---|
+| `data/hf/fred-md.json` | o mesmo da fase 8a (IPDMAT e AMDMNOx) | #027 | Termos da fonte | Baixar no build, não versionar |
+| `data/hier-sales/manifest.json` | UCI nº 611 (Mancuso, Piccialli e Sudoso, 2021), pelo espelho `autogluon/fev_datasets` @ `d3e7e72`, `hierarchical_sales/1D` | #062 | CC BY 4.0 | Versionado em CSV gzip (126 kB); SHA-256 do parquet igual ao objeto LFS |
+| `data/azure-llm/manifest.json` | Azure Public Dataset, LLM inference trace 2024, serviço de código (release `dataset-llm-2024`) | #065 | CC BY 4.0 | Original de 692 MB só baixado (SHA-256 no manifesto); contagens por segundo versionadas (4,8 MB) |
+
+Avaliados e não adotados: Azure Functions 2021 (RAR, sem descompactador aqui) e Azure LLM 2023 (uma hora só).
+
 **Avaliados e não adotados**
 
 | Repositório | Motivo |

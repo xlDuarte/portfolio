@@ -1,0 +1,48 @@
+<div class="ls" id="tr" data-state="loading">
+<section class="ls-section" aria-labelledby="tr-title">
+  <h2 id="tr-title">Rajadas de requisições reais: Poisson, binomial negativa e processo modulado por Markov</h2>
+  <p class="ls-lede">Para dimensionar um broker de mensagens ou um gateway de API, a pergunta não é a média, é o pico. A hipótese comum é a chegada de Poisson, em que a variância das contagens é igual à média. A página testa essa hipótese numa semana de requisições reais a um serviço de API em nuvem, 16,8 milhões de chamadas, e compara modelos para a capacidade necessária a cada 10 segundos.</p>
+  <dl class="ls-kpis">
+    <div><dt>Variância / média das contagens por minuto (Poisson = 1)</dt><dd data-k="idc">—</dd></div>
+    <div><dt>Janelas de 10 s acima do percentil 99 previsto: Poisson com ciclo / MMPP</dt><dd data-k="exceed">—</dd></div>
+    <div><dt>Duração média de um regime de carga</dt><dd data-k="sojourn">—</dd></div>
+    <div><dt>Ganho de log score do MMPP sobre a binomial negativa</dt><dd data-k="ls">—</dd></div>
+  </dl>
+  <p class="ls-note" id="tr-kpi-note">Carregando o tráfego…</p>
+  <p class="ls-note" id="tr-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="tr-day-title">
+  <h2 id="tr-day-title">A semana hora a hora</h2>
+  <figure class="ls-chart"><svg id="tr-week" viewBox="0 0 760 240" role="img" aria-labelledby="tr-week-cap"></svg>
+    <figcaption id="tr-week-cap">Requisições por segundo, média de cada hora, de sexta, 10 de maio de 2024, a quinta seguinte (UTC). Os cinco primeiros dias servem para estimar; quarta e quinta são o teste.</figcaption></figure>
+</section>
+
+<section class="ls-section" aria-labelledby="tr-zoom-title">
+  <h2 id="tr-zoom-title">Três horas a cada 10 segundos e a capacidade prevista</h2>
+  <figure class="ls-chart"><svg id="tr-zoom" viewBox="0 0 760 300" role="img" aria-labelledby="tr-zoom-cap"></svg>
+    <figcaption id="tr-zoom-cap">Requisições a cada 10 segundos na quarta de teste, das 14h às 17h UTC, com o percentil 99 previsto 10 segundos antes por dois modelos: Poisson com o ciclo diário e MMPP.</figcaption></figure>
+</section>
+
+<section class="ls-section" aria-labelledby="tr-res-title">
+  <h2 id="tr-res-title">Notas fora da amostra</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Notas por modelo"><table class="ls-table" id="tr-table"><caption>Dois dias de teste, 17.280 janelas de 10 segundos, previsão de um passo</caption></table></div>
+  <p class="ls-note" id="tr-note"></p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Dispersão por escala de tempo"><table class="ls-table" id="tr-idc"><caption>Dispersão em torno do ciclo diário por escala de tempo (1 para Poisson) e autocorrelação dos resíduos, dados reais contra 20 simulações de cada modelo</caption></table></div>
+  <p class="ls-note" id="tr-idc-note"></p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Estados do MMPP"><table class="ls-table" id="tr-states"><caption>Regimes do MMPP escolhido pelo BIC: multiplicador da taxa do ciclo diário, fração do tempo e duração média</caption></table></div>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="tr-method-title">
+  <h2 id="tr-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: Azure LLM inference trace 2024, serviço de código (Stojkovic et al., HPCA 2025; Azure Public Dataset, CC BY 4.0), com o instante de cada requisição de 10 a 16 de maio de 2024. O original de 692 MB não é versionado; o repositório guarda as contagens por segundo derivadas dele e o SHA-256 do original.</li>
+    <li>É tráfego de uma API de inferência, não de sensores industriais. Não há base aberta e alcançável de mensagens MQTT de uma planta; a estrutura de rajadas sobre um ciclo diário é a mesma que um broker IIoT enfrenta.</li>
+    <li>O ciclo diário (dias úteis e fim de semana) é estimado só nos dias de treino, por minuto do dia, com média móvel circular de 31 minutos. O MMPP multiplica esse ciclo por K regimes de uma cadeia de Markov oculta, com K de 1 a 6 escolhido pelo BIC e ajuste por EM (Baum–Welch).</li>
+    <li>A previsão de cada janela usa só o que veio antes: o MMPP propaga as probabilidades filtradas dos regimes. O intervalo da diferença de log score usa bootstrap em blocos de uma hora.</li>
+    <li>A demonstração original, mais abaixo, usa séries SINTÉTICAS.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_azure_llm.py --verify
+python scripts/build_planning_8b.py 065</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/planning/arrivals.py">Código em planning/arrivals.py</a> · <a href="https://github.com/Azure/AzurePublicDataset/blob/master/AzureLLMInferenceDataset2024.md">Azure Public Dataset</a> · <a href="/data/planning-8b.json">Resultados em JSON</a></details>
+</section>
+</div>

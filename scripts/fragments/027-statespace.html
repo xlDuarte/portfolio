@@ -1,0 +1,43 @@
+<div class="ls" id="fg" data-state="loading">
+<section class="ls-section" aria-labelledby="fg-title">
+  <h2 id="fg-title">Volume de materiais duráveis previsto com espaço de estados e encomendas reais</h2>
+  <p class="ls-lede">Não há série pública de vendas de forjados. O indicador público mais próximo é o índice de produção industrial de materiais duráveis dos EUA, onde estão aço forjado, fundidos e peças metálicas. A página testa duas perguntas de planejamento em 25 anos de previsões fora da amostra. Primeiro: um modelo de espaço de estados com filtro de Kalman prevê melhor que repetir o último mês? Segundo: as encomendas de bens duráveis antecipam a produção?</p>
+  <dl class="ls-kpis">
+    <div><dt>CRPS a 12 meses: melhor modelo / passeio aleatório</dt><dd data-k="best">—</dd></div>
+    <div><dt>Ganho das encomendas sobre o AR(2) a 12 meses</dt><dd data-k="orders">—</dd></div>
+    <div><dt>Correlação das variações: mesmo mês / encomendas 1 mês antes</dt><dd data-k="xcorr">—</dd></div>
+    <div><dt>Cobertura do intervalo de 80 % na crise de 2008, a 6 meses</dt><dd data-k="crisis">—</dd></div>
+  </dl>
+  <p class="ls-note" id="fg-kpi-note">Carregando o índice…</p>
+  <p class="ls-note" id="fg-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="fg-chart-title">
+  <h2 id="fg-chart-title">Índice e previsão de 12 meses</h2>
+  <figure class="ls-chart"><svg id="fg-chart" viewBox="0 0 760 300" role="img" aria-labelledby="fg-chart-cap"></svg>
+    <figcaption id="fg-chart-cap">Produção industrial de materiais duráveis (2017 = 100) desde 2005. A previsão do VAR com encomendas foi feita 12 meses antes do fim da série, com faixas de 80 % e 95 %.</figcaption></figure>
+  <figure class="ls-chart"><svg id="fg-slope" viewBox="0 0 760 240" role="img" aria-labelledby="fg-slope-cap"></svg>
+    <figcaption id="fg-slope-cap">Inclinação da tendência local estimada pelo suavizador de Kalman, em % ao ano, com faixa de ±2 desvios: o estado que o filtro acompanha e que o planejamento lê como ritmo do mercado.</figcaption></figure>
+  <p class="ls-note" id="fg-slope-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="fg-res-title">
+  <h2 id="fg-res-title">Notas por modelo e horizonte</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="CRPS e cobertura por modelo"><table class="ls-table" id="fg-table"><caption>CRPS médio no logaritmo do índice (0,01 ≈ 1 % do nível; menor é melhor), diferença para o passeio aleatório com IC 95 % e cobertura do intervalo de 80 %</caption></table></div>
+  <p class="ls-note" id="fg-note"></p>
+  <p class="ls-note" id="fg-orders-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="fg-method-title">
+  <h2 id="fg-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: séries IPDMAT (produção industrial de materiais duráveis, Federal Reserve) e AMDMNOx (novas encomendas de bens duráveis, Census, deflacionadas) da base FRED-MD, safra de 2025 (McCracken e Ng, 2016), mensais de jan/1959 a jun/2025, pelo espelho autogluon/fev_datasets. O arquivo não é redistribuído.</li>
+    <li>É um indicador dos EUA, agregado e dessazonalizado, não a carteira de uma forjaria. Serve para medir o quanto se consegue prever um volume industrial e quanto um indicador antecedente público acrescenta.</li>
+    <li>Modelos no logaritmo do índice, janela móvel de 30 anos, uma origem por mês de 2000 a meados de 2024, horizontes de 1 a 12 meses. Nível local e tendência local por filtro de Kalman (statsmodels), reestimados a cada 12 origens e refiltrados entre elas. AR(2) e VAR(2) nas variações mensais; a variância da previsão acumulada vem dos pesos de médias móveis.</li>
+    <li>Uma variante com ciclo AR(1) foi descartada: as variâncias do ciclo e do ruído saem estimadas em zero, e ela vira o nível local.</li>
+    <li>Intervalos das diferenças de CRPS por bootstrap em blocos de 12 origens, porque previsões longas feitas em meses vizinhos se sobrepõem.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch fred-md
+python scripts/build_planning_8b.py 027</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/planning/statespace.py">Código em planning/statespace.py</a> · <a href="https://www.stlouisfed.org/research/economists/mccracken/fred-databases">FRED-MD</a> · <a href="/data/planning-8b.json">Resultados em JSON</a></details>
+</section>
+</div>
