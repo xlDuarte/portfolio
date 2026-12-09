@@ -60,6 +60,7 @@ const pages = [
   ['rv', () => import('./fleet9e.js').then(m => ({ init: m.initResidual }))],
   ['df', () => import('./credit9f.js').then(m => ({ init: m.initDefault }))],
   ['ap', () => import('./credit9f.js').then(m => ({ init: m.initApproval }))],
+  ['et', () => import('./eta9g.js').then(m => ({ init: m.initETA }))],
 ];
 for (const [id, load] of pages) {
   const root = document.getElementById(id);

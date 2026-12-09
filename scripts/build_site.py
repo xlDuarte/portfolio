@@ -1201,6 +1201,11 @@ REAL_SECTIONS = {
                  "créditos reais com a matriz de custos da UCI (Statlog German Credit, CC BY 4.0); as taxas de maus da "
                  "carteira são cenários. O classificador original, mais abaixo, usa dados exclusivamente SINTÉTICOS.",
          "fact": "Créditos reais (Statlog) + cenários de prevalência + classificador sintético"},
+    30: {"fragment": ROOT / "scripts" / "fragments" / "030-eta.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> Prazos e limites conformes são estimados em cerca de "
+                 "95 mil pedidos reais da Olist (2017–2018; só agregados são publicados). A regressão original, mais "
+                 "abaixo, usa dados sintéticos.",
+         "fact": "Pedidos reais (Olist) + regressão sintética"},
     103: {"fragment": ROOT / "scripts" / "fragments" / "103-calibration.html",
           "note": "<strong>Dados reais, sem vídeo onboard.</strong> A calibração usa as fotos reais de tabuleiro de um par "
                   "estéreo que acompanham o OpenCV (Apache 2.0). Vídeo onboard da F1 continua indisponível, como explica "
