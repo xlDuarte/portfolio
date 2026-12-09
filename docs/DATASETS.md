@@ -149,6 +149,13 @@ Avaliados e não adotados: Telco Customer Churn da IBM (empresa fictícia, não 
 | `ybli/yolo-neu-det-*` | O repositório só aponta para um site externo de download |
 | Microestrutura metalográfica (#080) | Nenhum conjunto com origem e licença claras no Hub; o UHCS (NIST/CMU) segue como alvo, por outra via |
 
+## Fase 9e, valor residual de frota
+
+| Manifesto | Origem | Projetos | Licença | Situação |
+|---|---|---|---|---|
+| `data/hf/usa-used-cars.json` | Anúncios do Cars.com coletados em 17/10/2026, `KTHESAT/usa-used-car-market-cars-com` @ `fc92bc4` | #022 | CC BY 4.0 declarada; coleta de anúncios de terceiros | Só baixado (139 MB); o site publica coeficientes e médias |
+| `data/nasa-rw/manifest.json` | NASA Randomized Battery Usage (Zenodo 10.5281/zenodo.15277374), pelo espelho `bsebench-org/nasa-randomized-battery-usage-2014-raw` @ `54aeec8`; SHA-256 do Hub e MD5 do Zenodo conferidos | #022 | CC BY 4.0 | ZIPs só baixados (150 MB); tabela derivada versionada (11 kB) |
+
 ## Adicionar um dataset
 
 1. Ler o cartão no Hub: licença, origem, citação, divisão treino/teste e contagens.

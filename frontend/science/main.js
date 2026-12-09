@@ -57,6 +57,7 @@ const pages = [
   ['ev', () => import('./business9d.js').then(m => ({ init: m.initDiffusion }))],
   ['bf', () => import('./business9d.js').then(m => ({ init: m.initBenford }))],
   ['mu', () => import('./business9d.js').then(m => ({ init: m.initMUS }))],
+  ['rv', () => import('./fleet9e.js').then(m => ({ init: m.initResidual }))],
 ];
 for (const [id, load] of pages) {
   const root = document.getElementById(id);

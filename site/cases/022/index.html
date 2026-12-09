@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/regression/">Regressão</a></li><li aria-current="page">#022</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,19 +26,75 @@
   <p class="kicker">Industrial · Regressão · Projeto #022</p>
   <h1>Valor Residual e Depreciação de Frota Automotiva</h1>
   <p class="lede">Predição de valor de revenda/depreciação considerando quilometragem, telemetria de uso e manutenções.</p>
-  <div class="note"><strong>Dados 100% sintéticos:</strong> Modelos realmente ajustados e avaliados em datasets artificiais versionados. Resultados não demonstram acurácia em dados empresariais, custo evitado ou ROI real.</div>
+  <div class="note"><strong>Dados reais e sintéticos, separados.</strong> A depreciação é estimada em cerca de 41 mil anúncios reais de usados nos EUA (Cars.com, 2026; só coeficientes são publicados) e a perda de bateria em células reais da NASA (CC BY 4.0). A regressão original, mais abaixo, usa dados sintéticos.</div>
 </section>
+<div class="wrap"><div class="ls" id="rv" data-state="loading">
+<section class="ls-section" aria-labelledby="rv-title">
+  <h2 id="rv-title">Valor residual de frota: quanto um elétrico perde por ano, e quanto disso é a bateria</h2>
+  <p class="ls-lede">Para orçar a troca de uma frota, o número que importa é quanto o carro vale depois de alguns anos de uso. A página estima a perda anual de valor de 14 modelos, 5 elétricos e 9 a combustão, em cerca de 41 mil anúncios reais de usados nos EUA com até 5 anos. Depois compara cada elétrico com o modelo a combustão da mesma marca, para separar o efeito do motor do efeito da marca. Por fim, mede em células reais de laboratório quanto a bateria perde de capacidade a cada ampère-hora e se o calor acelera essa perda.</p>
+  <dl class="ls-kpis">
+    <div><dt>Perda anual com uso típico: elétricos / combustão (média por modelo)</dt><dd data-k="gap">—</dd></div>
+    <div><dt>Diferença dentro da mesma marca (média de 3 pares)</dt><dd data-k="pairs">—</dd></div>
+    <div><dt>Perda de capacidade por 100 Ah: célula a 47 °C / a 24 °C</dt><dd data-k="fade">—</dd></div>
+    <div><dt>Aceleração pelo calor: observada / pela regra de dobrar a cada 10 °C</dt><dd data-k="arr">—</dd></div>
+  </dl>
+  <p class="ls-note" id="rv-kpi-note">Carregando os anúncios…</p>
+  <p class="ls-note" id="rv-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="rv-curve-title">
+  <h2 id="rv-curve-title">Valor por ano de modelo</h2>
+  <figure class="ls-chart"><svg id="rv-curve" viewBox="0 0 760 300" role="img" aria-labelledby="rv-curve-cap"></svg>
+    <figcaption id="rv-curve-cap">Preço médio por idade, já descontadas as diferenças de versão e com a quilometragem ajustada para uso típico (12 mil milhas por ano), relativo ao mesmo carro com 1 ano. Uma linha por modelo, só idades com pelo menos 20 anúncios.</figcaption></figure>
+  <p class="ls-note" id="rv-curve-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="rv-models-title">
+  <h2 id="rv-models-title">Perda anual por modelo</h2>
+  <figure class="ls-chart"><svg id="rv-forest" viewBox="0 0 760 340" role="img" aria-labelledby="rv-forest-cap"></svg>
+    <figcaption id="rv-forest-cap">Perda anual de valor com uso típico, de 0 a 5 anos, com intervalo de 95 % (erros robustos). Elétricos em azul, combustão em cinza.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Pares da mesma marca"><table class="ls-table" id="rv-pairs"><caption>Elétrico contra o modelo a combustão da mesma marca e do mesmo segmento (perda anual com uso típico, 0 a 5 anos)</caption></table></div>
+  <p class="ls-note" id="rv-pairs-note"></p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Sensibilidade à janela de idade"><table class="ls-table" id="rv-sens"><caption>A comparação depende da faixa de idade: de 0 a 5 anos (principal) e com todos os anos de modelo desde 2016</caption></table></div>
+  <p class="ls-note" id="rv-sens-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="rv-bat-title">
+  <h2 id="rv-bat-title">Bateria: perda de capacidade por uso, a 47 °C e a 24 °C</h2>
+  <figure class="ls-chart"><svg id="rv-bat" viewBox="0 0 760 300" role="img" aria-labelledby="rv-bat-cap"></svg>
+    <figcaption id="rv-bat-cap">Capacidade medida nas descargas de referência, relativa à primeira medida de cada célula, contra a carga acumulada nas descargas aleatórias. Quatro células por grupo. A linha tracejada marca 80 %, o limite usual de fim de vida em veículos.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Células"><table class="ls-table" id="rv-cells"><caption>Perda por célula</caption></table></div>
+  <p class="ls-note" id="rv-bat-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="rv-method-title">
+  <h2 id="rv-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Preços: anúncios de concessionárias no Cars.com coletados num único dia de outubro de 2026, publicados no Hugging Face (KTHESAT/usa-used-car-market-cars-com, fixado por commit, licença CC BY 4.0 declarada pelo publicador). Como é uma coleta de anúncios de terceiros, o arquivo não é redistribuído aqui: o script baixa e confere o hash, e o site publica só coeficientes e médias. São preços pedidos, não preços de venda.</li>
+    <li>Entram usados de 2016 a 2026, um anúncio por chassi (VIN), preço de US$ 2 mil a US$ 150 mil e de 100 a 250 mil milhas. A contagem de cada filtro está no JSON. Os elétricos de 2016 a 2020 são poucos, por isso a comparação principal fica nos carros com até 5 anos, onde estão 86 % dos anúncios de elétricos.</li>
+    <li>Para cada modelo: log do preço por mínimos quadrados com efeito de versão, idade e quilometragem, erros robustos (HC1). Idade e quilometragem andam juntas (correlação de 0,5 a 0,8), por isso o número principal é a combinação das duas com 12 mil milhas por ano. Os intervalos por modelo só refletem a variação entre anúncios, sem a correlação entre anúncios da mesma loja nem a incerteza da forma do modelo, por isso a comparação entre grupos trata cada modelo como uma observação: teste de Welch e teste de permutação exato sobre todas as divisões dos 14 modelos.</li>
+    <li>Um só dia de anúncios é uma escada de preços entre anos de modelo, não a trajetória de um carro. Ela mistura depreciação com mudanças de preço do carro novo (como os cortes de preço dos elétricos em 2023) e com trocas de geração do modelo. Sem o preço de tabela original (só 7 % dos anúncios trazem), não há como medir a perda desde o zero quilômetro.</li>
+    <li>Bateria: NASA Randomized Battery Usage (Bole, Kulkarni e Daigle, 2014; Zenodo 10.5281/zenodo.15277374, CC BY 4.0), espelho no Hugging Face fixado por commit. O SHA-256 dos arquivos confere com o do Hub e o MD5 com o do registro do Zenodo. Células 18650 descarregadas com corrente aleatória, enviesada para cargas altas, em estufa a 40 °C (RW25 a RW28) e em temperatura ambiente (RW17 a RW20). As temperaturas da página são as medidas na superfície da célula durante as descargas. A tabela derivada de 161 descargas de referência é versionada no repositório; 3 descargas abortadas ficam de fora.</li>
+    <li>São células de laboratório em ciclo completo de 4,2 V a 3,2 V e com cargas pesadas. Uma bateria de veículo trabalha em faixa parcial de carga, com gerenciamento térmico, e envelhece também parada. Os números de ciclos não se transferem para anos de uso de um carro, e não há dado de saúde da bateria por veículo para ligar as duas partes.</li>
+    <li>A regressão original, mais abaixo, usa dados sintéticos.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch usa-used-cars
+python scripts/fetch_nasa_rw.py --verify
+python scripts/build_fleet_9e.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/fleet/depreciation.py">Código em fleet/</a> · <a href="https://zenodo.org/records/15277374">NASA Randomized Battery Usage (Zenodo)</a> · <a href="https://huggingface.co/datasets/KTHESAT/usa-used-car-market-cars-com">Anúncios (Hugging Face)</a> · <a href="/data/fleet-9e.json">Resultados em JSON</a></details>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><dl class="metrics"><div><dt>Baseline · MAE</dt><dd>39.257</dd></div><div><dt>XGBoost · MAE</dt><dd>10.134</dd></div><div><dt>R² (holdout)</dt><dd>0,937</dd></div><div><dt>Unidade de saída</dt><dd>BRL</dd></div></dl><h2>Método e evidências</h2><p>Divisão determinística 60/20/20 (treino, calibração e teste) em observações sintéticas independentes. Pré-processamento ajustado somente aos dados de treino. Modelos: DummyRegressor, Ridge e XGBRegressor (quando disponível).</p><div class="table-wrap"><table><tbody><tr><th>Train rows</th><td>252</td></tr><tr><th>Calibration rows</th><td>84</td></tr><tr><th>Test rows</th><td>84</td></tr><tr><th>Baseline mae</th><td class="r num">39,26</td></tr><tr><th>Ridge mae</th><td class="r num">12,95</td></tr><tr><th>Xgboost mae</th><td class="r num">10,13</td></tr><tr><th>Xgboost rmse</th><td class="r num">12,32</td></tr><tr><th>Xgboost r2</th><td class="r num">0,937</td></tr><tr><th>Xgboost wape pct</th><td class="r num">11,21</td></tr><tr><th>Interval empirical coverage</th><td class="r num">0,893</td></tr><tr><th>Interval width</th><td class="r num">41,52</td></tr></tbody></table></div><h2>Variáveis preditoras</h2><ul><li><code>age_years</code></li><li><code>odometer_km</code></li><li><code>service_score</code></li><li><code>incident_count</code></li><li><code>battery_health_pct</code></li><li><code>original_price_brl</code></li><li><code>powertrain</code></li></ul><figure><img alt="Dispersão observado versus previsto e análise de resíduos, calculados no holdout sintético" loading="lazy" src="/assets/regression/022.svg"/><figcaption>Diagnóstico da avaliação holdout e dos resíduos: valores sintéticos.</figcaption></figure><h2>Código, dados e reprodução</h2><div class="buttons"><a href="/assets/regression/022.csv">Baixar CSV de demonstração</a></div><h2>Limitações e próximos passos</h2><p>Para uso industrial: coletar séries e eventos reais com consentimento/licença, validar schema e identificadores, conferir vieses, monitorar drift, realizar backtesting e controlar versões. Não usar as estimativas publicadas em decisões operacionais ou financeiras reais.</p><div class="footer">© 2026 Gabriel Duarte · Estudo de caso demonstrativo verificável.</div></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #022</li><li>Regressão</li><li>Mais completo do grupo</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #022</li><li>Regressão</li><li>Mais completo do grupo</li><li>Anúncios reais (Cars.com) + células reais (NASA) + regressão sintética</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/03-regression/022-fleet-vehicle-residual-value-model">Pasta do projeto no GitHub</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/projetos/03-regression/022-fleet-vehicle-residual-value-model/main.py">Código Python no GitHub</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/regression_batch/data/022.csv">CSV sintético</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/regression_batch/notebooks/022.ipynb">Notebook</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><a href="/cases/021/"><span class="small muted">Anterior</span>#021 Estimativa de CAPEX para Instalações Industriais</a><a class="next" href="/cases/023/"><span class="small muted">Próximo</span>#023 Modelagem de Custos de Mão de Obra e Especialidades</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>
