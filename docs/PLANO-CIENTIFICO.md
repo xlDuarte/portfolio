@@ -207,7 +207,8 @@ Legenda de prioridade: **A** = fenômeno físico com dado real disponível; **B*
 | 9a ✔ | Base de clientes | #039, #081, #084 (feito) | Transações reais de atacado (UCI, CC BY 4.0) com BG/NBD, MBG/NBD, gama-gama e segmentação RFM validada por silhueta, bootstrap e validade preditiva ([método](physics/CUSTOMERS.md)) |
 | 9b ✔ | Controle estatístico de processo | #015, #092 (feito) | Sequência real de aprovações de uma linha de semicondutores (SECOM, UCI, CC BY 4.0) com carta p, beta-binomial, carta p′ de Laney, CUSUM e EWMA de Bernoulli com ARL medido por simulação e segmentação ótima ([método](physics/QUALITY.md)) |
 | 9c ✔ | Seguros: frequência, severidade e Tweedie | #025, #026 (feito) | 678 mil apólices reais de automóveis (freMTPL2, CASdatasets) com GLM de Poisson com exposição, GLM gama, Tweedie com p por perfil de verossimilhança, curva de Lorenz e cargas de grandes sinistros e de segurança ([método](physics/ACTUARIAL.md)) |
-| 9 | Estatística aplicada a negócio (restante) | #001, #003, #005–#007, #009, #011, #012, #017, #021–#024, #028, #030–#035, #038, #040, #082, #083, #085–#089, #091, #093, #095, #098–#100 | GLM, sobrevivência, inferência causal e calibração |
+| 9d ✔ | Difusão e auditoria | #011, #038, #085 (feito) | Participação real dos elétricos em 24 mercados (IEA, CC BY 4.0) com logística e Bass testados fora da amostra; testes de Benford, excesso de massa e MUS na população real de faturas (UCI, CC BY 4.0) ([método](physics/BUSINESS-9D.md)) |
+| 9 | Estatística aplicada a negócio (restante) | #001, #003, #005–#007, #009, #012, #017, #021–#024, #028, #030–#035, #040, #082, #083, #086–#089, #091, #093, #095, #098–#100 | GLM, sobrevivência, inferência causal e calibração |
 | 10 | NLP, recomendação e MLOps | #041–#051, #053–#058, #106–#108 | Protocolos de avaliação com IC |
 | 11 | Páginas de caso com resultado | todos | Gráfico SVG gerado no build, equações em MathML e números reproduzíveis em cada página |
 

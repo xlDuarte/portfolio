@@ -1,0 +1,38 @@
+<div class="ls" id="mu" data-state="loading">
+<section class="ls-section" aria-labelledby="mu-title">
+  <h2 id="mu-title">Amostragem por unidade monetária: quanto o auditor arrisca com 150 faturas</h2>
+  <p class="ls-lede">O auditor não confere todas as faturas: sorteia algumas e decide se o erro total pode passar do tolerável. Na amostragem por unidade monetária (MUS), cada libra tem a mesma chance de ser sorteada, então as faturas grandes entram mais. A página aplica o desenho padrão a 36.594 faturas reais e planta erros simulados de dois tipos. Depois mede, em 500 auditorias simuladas por cenário, os dois riscos do auditor e compara com o sorteio simples de faturas.</p>
+  <dl class="ls-kpis">
+    <div><dt>Tamanho de amostra (95 %, tolerável de 2 % do total)</dt><dd data-k="n">—</dd></div>
+    <div><dt>Aceitar indevidamente com 3 % de faturas grandes fictícias: MUS / sorteio simples</dt><dd data-k="beta">—</dd></div>
+    <div><dt>Rejeitar indevidamente com 0,5 % de erros espalhados: sem / com erro esperado</dt><dd data-k="alpha">—</dd></div>
+    <div><dt>Receita no 1 % maior das faturas</dt><dd data-k="top">—</dd></div>
+  </dl>
+  <p class="ls-note" id="mu-kpi-note">Carregando as faturas…</p>
+  <p class="ls-note" id="mu-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="mu-chart-title">
+  <h2 id="mu-chart-title">Chance de rejeitar o saldo conforme o erro real</h2>
+  <figure class="ls-chart"><svg id="mu-chart" viewBox="0 0 760 300" role="img" aria-labelledby="mu-chart-cap"></svg>
+    <figcaption id="mu-chart-cap">Proporção das 500 auditorias simuladas em que o limite superior de erro passa do tolerável (2 % do total, linha vertical), pelo erro real plantado, com 150 faturas. Erro concentrado: faturas acima de £ 2.000 inteiramente fictícias. Erro espalhado: faturas sorteadas superfaturadas em 20 %.</figcaption></figure>
+</section>
+
+<section class="ls-section" aria-labelledby="mu-res-title">
+  <h2 id="mu-res-title">Os dois riscos por desenho</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Riscos"><table class="ls-table" id="mu-table"><caption>Proporção de rejeições do saldo em 500 auditorias simuladas: abaixo do tolerável é rejeição indevida, acima é acerto (o complemento é a aceitação indevida)</caption></table></div>
+  <p class="ls-note" id="mu-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="mu-method-title">
+  <h2 id="mu-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>População real: 36.594 faturas da Online Retail II (UCI nº 502, CC BY 4.0), £ 17,1 mi em valor contábil. Os erros são simulados e plantados na população real; o resultado depende da forma real dos valores, com cauda pesada.</li>
+    <li>MUS com seleção sistemática por valor acumulado e início aleatório. Tamanho n = VC · R / (TM − 1,6 · EE), com R = 3,0 (fator de Poisson para zero erros a 95 %) e expansão de 1,6 para o erro esperado EE (AICPA). O limite superior de erro vem do limite de Stringer com fatores de Poisson e taints ordenados.</li>
+    <li>Sorteio simples com o mesmo número de faturas; limite superior pela média das diferenças com t de Student e correção de população finita.</li>
+    <li>O auditor real também testa subestimação, usa estratificação e confirma erros. Aqui só há superestimação, e os erros são descobertos sem falha no item sorteado.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_online_retail.py --verify
+python scripts/build_business_9d.py 085</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/adoption/audit.py">Código em adoption/audit.py</a> · <a href="/data/business-9d.json">Resultados em JSON</a></details>
+</section>
+</div>

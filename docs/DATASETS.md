@@ -133,6 +133,13 @@ Avaliado e não adotado: Condition monitoring of hydraulic systems (UCI nº 447,
 
 Avaliados e não adotados: Telco Customer Churn da IBM (empresa fictícia, não é dado real) e a recompra do Online Retail II como sobrevivência (62 % dos clientes compram uma vez só, o que concentra os tempos em zero; o #031 fica para quando houver uma base contratual real).
 
+## Fase 9d, difusão e auditoria
+
+| Manifesto | Origem | Projetos | Licença | Situação |
+|---|---|---|---|---|
+| `data/iea-ev/manifest.json` | IEA Global EV Data Explorer (edição 2024), pelo espelho `poncest/MakeoverMonday` @ `16f29e5`; comparado com a edição 2023 de `Kyouma45/Eletronic-Vehicle-Market-Segmentation` @ `3c3d5b4` | #011 | CC BY 4.0 | Versionado (230 kB) |
+| `data/online-retail/manifest.json` | o mesmo da fase 9a | #038, #085 | CC BY 4.0 | Versionado |
+
 **Avaliados e não adotados**
 
 | Repositório | Motivo |

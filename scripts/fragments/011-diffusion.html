@@ -1,0 +1,47 @@
+<div class="ls" id="ev" data-state="loading">
+<section class="ls-section" aria-labelledby="ev-title">
+  <h2 id="ev-title">Difusão do carro elétrico: o que uma curva logística consegue prever, e o que não consegue</h2>
+  <p class="ls-lede">A participação dos elétricos nas vendas de carros novos segue, em muitos países, o formato em S das curvas de difusão. A pergunta de planejamento é até onde dá para extrapolar essa curva. A página testa logística e Bass contra previsões ingênuas em 354 previsões fora da amostra, de 1 a 3 anos à frente, em 24 mercados reais. Depois mostra por que o teto da curva não pode ser estimado antes da metade do caminho.</p>
+  <dl class="ls-kpis">
+    <div><dt>Erro médio a 3 anos: logística com teto de 100 % / teto livre</dt><dd data-k="mae3">—</dd></div>
+    <div><dt>Erro médio a 1 ano: deriva no logit / logística</dt><dd data-k="mae1">—</dd></div>
+    <div><dt>Teto estimado na Noruega com dados até 2016 / até 2023</dt><dd data-k="nor">—</dd></div>
+    <div><dt>Participação no Brasil em 2023</dt><dd data-k="br">—</dd></div>
+  </dl>
+  <p class="ls-note" id="ev-kpi-note">Carregando as vendas…</p>
+  <p class="ls-note" id="ev-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="ev-nor-title">
+  <h2 id="ev-nor-title">Noruega: o teto estimado persegue o último valor</h2>
+  <figure class="ls-chart"><svg id="ev-nor" viewBox="0 0 760 280" role="img" aria-labelledby="ev-nor-cap"></svg>
+    <figcaption id="ev-nor-cap">Teto da logística com teto livre estimado com os dados disponíveis até cada ano, com faixa de 80 % por bootstrap dos resíduos, e a participação observada naquele ano. A Noruega chegou a 93 % em 2023.</figcaption></figure>
+  <p class="ls-note" id="ev-nor-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="ev-proj-title">
+  <h2 id="ev-proj-title">Projeções até 2030</h2>
+  <figure class="ls-chart"><svg id="ev-proj" viewBox="0 0 760 300" role="img" aria-labelledby="ev-proj-cap"></svg>
+    <figcaption id="ev-proj-cap">Participação observada até 2023 e logística com teto de 100 % até 2030, com faixa de 80 % por bootstrap dos resíduos (só a incerteza do ajuste, não a de mudanças de política ou de preço).</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Projeções"><table class="ls-table" id="ev-proj-t"><caption>Participação em 2030 pela logística com teto de 100 % e teto estimado quando ele fica livre</caption></table></div>
+</section>
+
+<section class="ls-section" aria-labelledby="ev-res-title">
+  <h2 id="ev-res-title">Teste fora da amostra</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Erro por modelo"><table class="ls-table" id="ev-table"><caption>Erro absoluto médio em pontos percentuais da participação, origens de 2016 a 2020, 24 mercados</caption></table></div>
+  <p class="ls-note" id="ev-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="ev-method-title">
+  <h2 id="ev-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: IEA Global EV Data Explorer, edição 2024 (CC BY 4.0), participação dos elétricos (100 % a bateria e híbridos plug-in) nas vendas de carros novos, de 2010 a 2023. O site da IEA não é alcançável daqui. O arquivo vem de um espelho no GitHub fixado por commit e é comparado com a edição de 2023, de outra fonte: 93 % dos valores em comum diferem menos de 15 %, o tamanho das revisões da IEA.</li>
+    <li>Entram os 24 mercados com participação de pelo menos 10 % em algum ano e pelo menos 10 anos de dados. Para cada origem de 2016 a 2020, os modelos usam só os anos até a origem e preveem os 3 seguintes.</li>
+    <li>Todos os modelos são ajustados por mínimos quadrados no log da participação. A logística com teto de 100 % é uma reta no logit. A deriva no logit soma ao último logit a variação média dos 3 últimos anos. Os intervalos das diferenças vêm de bootstrap por mercado (reamostrando países, não previsões).</li>
+    <li>A participação nas vendas não é a frota: a frota elétrica segue a participação com anos de atraso. Subsídios, tarifas e preços de bateria mudam o ritmo de um ano para o outro e não estão no modelo.</li>
+    <li>A análise exploratória original, mais abaixo, usa DADOS 100% SINTÉTICOS.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_iea_ev.py --verify
+python scripts/build_business_9d.py 011</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/adoption/diffusion.py">Código em adoption/diffusion.py</a> · <a href="https://www.iea.org/data-and-statistics/data-tools/global-ev-data-explorer">IEA Global EV Data Explorer</a> · <a href="/data/business-9d.json">Resultados em JSON</a></details>
+</section>
+</div>

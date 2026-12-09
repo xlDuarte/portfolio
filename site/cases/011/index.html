@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/eda/">Análise exploratória</a></li><li aria-current="page">#011</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,19 +26,67 @@
   <p class="kicker">Industrial · Análise exploratória · Projeto #011</p>
   <h1>Demografia de Frota Global e Eletrificação</h1>
   <p class="lede">Distribuição regional de frotas leves/pesadas, envelhecimento veicular e taxa de adoção híbrida/elétrica.</p>
-  <div class="note"><strong>Dados integralmente sintéticos.</strong> O estudo utiliza código executado de verdade; não representa desempenho industrial observado, dados externos nem impactos causais comprovados. A visualização Plotly depende de conexão com a CDN do Plotly.</div>
+  <div class="note"><strong>Dados reais e sintéticos, separados.</strong> As curvas de difusão usam a participação real dos elétricos nas vendas de 24 mercados (IEA, CC BY 4.0, 2010–2023). A análise exploratória original, mais abaixo, usa DADOS 100% SINTÉTICOS.</div>
 </section>
+<div class="wrap"><div class="ls" id="ev" data-state="loading">
+<section class="ls-section" aria-labelledby="ev-title">
+  <h2 id="ev-title">Difusão do carro elétrico: o que uma curva logística consegue prever, e o que não consegue</h2>
+  <p class="ls-lede">A participação dos elétricos nas vendas de carros novos segue, em muitos países, o formato em S das curvas de difusão. A pergunta de planejamento é até onde dá para extrapolar essa curva. A página testa logística e Bass contra previsões ingênuas em 354 previsões fora da amostra, de 1 a 3 anos à frente, em 24 mercados reais. Depois mostra por que o teto da curva não pode ser estimado antes da metade do caminho.</p>
+  <dl class="ls-kpis">
+    <div><dt>Erro médio a 3 anos: logística com teto de 100 % / teto livre</dt><dd data-k="mae3">—</dd></div>
+    <div><dt>Erro médio a 1 ano: deriva no logit / logística</dt><dd data-k="mae1">—</dd></div>
+    <div><dt>Teto estimado na Noruega com dados até 2016 / até 2023</dt><dd data-k="nor">—</dd></div>
+    <div><dt>Participação no Brasil em 2023</dt><dd data-k="br">—</dd></div>
+  </dl>
+  <p class="ls-note" id="ev-kpi-note">Carregando as vendas…</p>
+  <p class="ls-note" id="ev-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="ev-nor-title">
+  <h2 id="ev-nor-title">Noruega: o teto estimado persegue o último valor</h2>
+  <figure class="ls-chart"><svg id="ev-nor" viewBox="0 0 760 280" role="img" aria-labelledby="ev-nor-cap"></svg>
+    <figcaption id="ev-nor-cap">Teto da logística com teto livre estimado com os dados disponíveis até cada ano, com faixa de 80 % por bootstrap dos resíduos, e a participação observada naquele ano. A Noruega chegou a 93 % em 2023.</figcaption></figure>
+  <p class="ls-note" id="ev-nor-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="ev-proj-title">
+  <h2 id="ev-proj-title">Projeções até 2030</h2>
+  <figure class="ls-chart"><svg id="ev-proj" viewBox="0 0 760 300" role="img" aria-labelledby="ev-proj-cap"></svg>
+    <figcaption id="ev-proj-cap">Participação observada até 2023 e logística com teto de 100 % até 2030, com faixa de 80 % por bootstrap dos resíduos (só a incerteza do ajuste, não a de mudanças de política ou de preço).</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Projeções"><table class="ls-table" id="ev-proj-t"><caption>Participação em 2030 pela logística com teto de 100 % e teto estimado quando ele fica livre</caption></table></div>
+</section>
+
+<section class="ls-section" aria-labelledby="ev-res-title">
+  <h2 id="ev-res-title">Teste fora da amostra</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Erro por modelo"><table class="ls-table" id="ev-table"><caption>Erro absoluto médio em pontos percentuais da participação, origens de 2016 a 2020, 24 mercados</caption></table></div>
+  <p class="ls-note" id="ev-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="ev-method-title">
+  <h2 id="ev-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: IEA Global EV Data Explorer, edição 2024 (CC BY 4.0), participação dos elétricos (100 % a bateria e híbridos plug-in) nas vendas de carros novos, de 2010 a 2023. O site da IEA não é alcançável daqui. O arquivo vem de um espelho no GitHub fixado por commit e é comparado com a edição de 2023, de outra fonte: 93 % dos valores em comum diferem menos de 15 %, o tamanho das revisões da IEA.</li>
+    <li>Entram os 24 mercados com participação de pelo menos 10 % em algum ano e pelo menos 10 anos de dados. Para cada origem de 2016 a 2020, os modelos usam só os anos até a origem e preveem os 3 seguintes.</li>
+    <li>Todos os modelos são ajustados por mínimos quadrados no log da participação. A logística com teto de 100 % é uma reta no logit. A deriva no logit soma ao último logit a variação média dos 3 últimos anos. Os intervalos das diferenças vêm de bootstrap por mercado (reamostrando países, não previsões).</li>
+    <li>A participação nas vendas não é a frota: a frota elétrica segue a participação com anos de atraso. Subsídios, tarifas e preços de bateria mudam o ritmo de um ano para o outro e não estão no modelo.</li>
+    <li>A análise exploratória original, mais abaixo, usa DADOS 100% SINTÉTICOS.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_iea_ev.py --verify
+python scripts/build_business_9d.py 011</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/adoption/diffusion.py">Código em adoption/diffusion.py</a> · <a href="https://www.iea.org/data-and-statistics/data-tools/global-ev-data-explorer">IEA Global EV Data Explorer</a> · <a href="/data/business-9d.json">Resultados em JSON</a></details>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><h2>Problema</h2><p>Analisar diferenças regionais no percentual de eletrificação de frota e sua evolução anual.</p><h2>Metodologia</h2><p>Calcular participação de veículos elétricos por região/ano e comparação no último ano.</p><h2>Resultados reproduzíveis do dataset</h2><dl class="metrics"><div><dt>regions</dt><dd>4</dd></div><div><dt>latest year</dt><dd>2025</dd></div><div><dt>latest ev share pct</dt><dd>11,31</dd></div><div><dt>prior ev share pct</dt><dd>11,32</dd></div></dl><h2>Gráfico gerado por Seaborn / Matplotlib</h2><img alt="Gráfico descritivo #011 calculado a partir dos dados sintéticos" loading="lazy" src="chart.svg"/><a class="btn" href="interactive.html">Abrir gráfico interativo Plotly ↗</a><a class="btn" href="metrics.json">Métricas estruturadas (JSON) ↗</a><h2>Interpretação</h2><p>Usar volume ponderado de veículos elétricos, não média simples de percentuais regionais.</p><h2>Decisão possível</h2><p>Priorizar planejamento de infraestrutura apenas como cenário sintético. Dados de frotas reais precisam ser incorporados.</p><h2>Código, notebook e origem dos dados</h2><footer>Gabriel Duarte · EDA industrial e Motorsport · 2026 · Dados sintéticos</footer></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #011</li><li>Análise exploratória</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #011</li><li>Análise exploratória</li><li>Exercício técnico</li><li>Vendas reais (IEA) + EDA sintética</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/02-eda/011-global-fleet-mobility-demographics-eda">Pasta do projeto no GitHub</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/analytics_eda/data/011.csv">Dataset sintético</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/analytics_eda/notebooks/011.ipynb">Notebook Jupyter</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><span></span><a class="next" href="/cases/012/"><span class="small muted">Próximo</span>#012 Clima Organizacional, Segurança e Ergonomia Fabril</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>

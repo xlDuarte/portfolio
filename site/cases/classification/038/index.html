@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/classification/">Classificação</a></li><li aria-current="page">#038</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,19 +26,68 @@
   <p class="kicker">Industrial · Classificação · Projeto #038</p>
   <h1>Detecção de Anomalias e Fraudes em Compras (SAP/SOX)</h1>
   <p class="lede">Identificação de fracionamento de ordens de compra, desvios de alçada e lançamentos atípicos.</p>
-  <div class="note">Rótulos e observações inteiramente sintéticos, sem métricas industriais reais e sem decisões automatizadas.</div>
+  <div class="note"><strong>Dados reais e sintéticos, separados.</strong> Os testes de dígitos usam 36.594 faturas reais (Online Retail II, UCI, CC BY 4.0); as faturas falsas do teste de poder são simuladas e marcadas como tal. O classificador original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</div>
 </section>
+<div class="wrap"><div class="ls" id="bf" data-state="loading">
+<section class="ls-section" aria-labelledby="bf-title">
+  <h2 id="bf-title">Lei de Benford num livro real de vendas: a anomalia que o teste acha não é fraude</h2>
+  <p class="ls-lede">Valores que variam por várias ordens de grandeza tendem a começar pelo dígito 1 em 30 % dos casos, e pelo 9 em menos de 5 %. Quando um livro contábil foge dessa distribuição, o auditor vai olhar. A página aplica os testes de dígitos de Nigrini a 36.594 faturas reais de uma atacadista. Depois rastreia a anomalia até a causa e mede, com manipulações simuladas sobre o livro real, quantos lançamentos falsos o teste consegue ver.</p>
+  <dl class="ls-kpis">
+    <div><dt>Desvio médio do primeiro dígito (MAD)</dt><dd data-k="mad">—</dd></div>
+    <div><dt>Faturas que começam com 3: observado / esperado</dt><dd data-k="three">—</dd></div>
+    <div><dt>Excesso de faturas logo acima de £ 300: Reino Unido / outros países</dt><dd data-k="bunch">—</dd></div>
+    <div><dt>Faturas falsas abaixo de £ 1.000 detectadas com 100 % de chance</dt><dd data-k="power">—</dd></div>
+  </dl>
+  <p class="ls-note" id="bf-kpi-note">Carregando as faturas…</p>
+  <p class="ls-note" id="bf-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="bf-digit-title">
+  <h2 id="bf-digit-title">Primeiro dígito: observado e Benford</h2>
+  <figure class="ls-chart"><svg id="bf-digit" viewBox="0 0 760 260" role="img" aria-labelledby="bf-digit-cap"></svg>
+    <figcaption id="bf-digit-cap">Proporção de faturas por primeiro dígito, para faturas de £ 10 ou mais, e a proporção prevista pela lei de Benford.</figcaption></figure>
+</section>
+
+<section class="ls-section" aria-labelledby="bf-bunch-title">
+  <h2 id="bf-bunch-title">A causa: faturas empilhadas logo acima de £ 300</h2>
+  <figure class="ls-chart"><svg id="bf-bunch" viewBox="0 0 760 280" role="img" aria-labelledby="bf-bunch-cap"></svg>
+    <figcaption id="bf-bunch-cap">Número de faturas de clientes do Reino Unido por faixa de £ 10, de £ 150 a £ 550, e a densidade contrafactual: um polinômio ajustado fora da janela de £ 290 a £ 340.</figcaption></figure>
+  <p class="ls-note" id="bf-bunch-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="bf-res-title">
+  <h2 id="bf-res-title">Testes e poder de detecção</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Testes de dígitos"><table class="ls-table" id="bf-table"><caption>Testes de dígitos no livro inteiro e sem a janela de £ 290 a £ 340</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Poder"><table class="ls-table" id="bf-power"><caption>Manipulação simulada: faturas falsas de £ 950 a £ 999 (abaixo de um limite de aprovação de £ 1.000) somadas ao livro real; chance de detecção em 100 repetições</caption></table></div>
+  <p class="ls-note" id="bf-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="bf-method-title">
+  <h2 id="bf-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: Online Retail II (UCI nº 502, CC BY 4.0), total de cada fatura de cliente identificado, sem frete e taxas, de dezembro de 2009 a dezembro de 2011 (a limpeza está no <a href="/cases/classification/039/">projeto #039</a>). Faturas abaixo de £ 10 ficam fora dos testes de dígitos, como recomenda Nigrini.</li>
+    <li>Conformidade pelo MAD, com os limites de Nigrini (2012). O χ² é mostrado, mas rejeita qualquer desvio com dezenas de milhares de valores.</li>
+    <li>Excesso de massa no limiar pelo método de Kleven (2016): o polinômio de grau 5 é ajustado fora da janela e comparado com a contagem dentro dela. Os limiares de placebo vão de £ 150 a £ 1.500 de £ 50 em £ 50.</li>
+    <li>O limite de aprovação de £ 1.000 e as faturas falsas são simulados; o livro em que elas entram é real. O critério de detecção abaixo do limite é o percentil 95 do excesso nos limiares de placebo do próprio livro.</li>
+    <li>A causa do degrau em £ 300 é uma hipótese: o padrão é o de um benefício ganho a partir desse valor, como frete grátis, só para o Reino Unido. A política comercial da empresa não está na base.</li>
+    <li>O projeto original prevê também redes de fornecedores; a base pública não tem fornecedores, só clientes.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_online_retail.py --verify
+python scripts/build_business_9d.py 038</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/adoption/audit.py">Código em adoption/audit.py</a> · <a href="/data/business-9d.json">Resultados em JSON</a></details>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><section data-evidence><h2>Resultados calculados</h2><p class="small muted">Gerado pelo próprio código do projeto e salvo em <code>metrics.json</code> ao lado desta página.</p><dl class="metrics"><div><dt>Train rows</dt><dd>360</dd></div><div><dt>Calibration rows</dt><dd>120</dd></div><div><dt>Test rows</dt><dd>120</dd></div><div><dt>Positive test count</dt><dd>61</dd></div><div><dt>Threshold selected on calibration</dt><dd>0,350</dd></div><div><dt>Dummy ROC AUC</dt><dd>0,500</dd></div><div><dt>Logistic ROC AUC</dt><dd>0,815</dd></div><div><dt>Gradient boosting ROC AUC</dt><dd>0,721</dd></div><div><dt>Precisão média</dt><dd>0,746</dd></div></dl><h3>Matriz de confusão no teste</h3><div class="table-wrap"><table><tr><th></th><th class="r">Previsto 0</th><th class="r">Previsto 1</th></tr><tr><th>Real 0</th><td class="r num">24</td><td class="r num">35</td></tr><tr><th>Real 1</th><td class="r num">11</td><td class="r num">50</td></tr></table></div><ul><li><strong>Origem dos dados:</strong> synthetic deterministic generator, not real observations</li><li><strong>Controle de vazamento:</strong> preprocessing fit on train; threshold optimized on calibration; test untouched</li><li><strong>Limitação:</strong> synthetic generated labels; no external validation, production decisioning or measured impact</li></ul></section></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #038</li><li>Classificação</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #038</li><li>Classificação</li><li>Exercício técnico</li><li>Faturas reais (UCI) + classificador sintético</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/04-classification/038-sap-procurement-anomaly-detection">Pasta do projeto no GitHub</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><a href="/cases/classification/037/"><span class="small muted">Anterior</span>#037 Classificação de Degradação Química de Lubrificantes</a><a class="next" href="/cases/classification/039/"><span class="small muted">Próximo</span>#039 Propensão de Recompra de Peças de Reposição</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>

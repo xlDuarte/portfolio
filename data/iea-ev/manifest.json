@@ -1,0 +1,27 @@
+{
+  "source": "IEA Global EV Data Explorer, vendas de automóveis elétricos (BEV + PHEV), série histórica 2010–2023, edição 2024",
+  "canonical_url": "https://www.iea.org/data-and-statistics/data-tools/global-ev-data-explorer",
+  "citation": "International Energy Agency. Global EV Outlook 2024. Paris: IEA, 2024",
+  "license": "CC BY 4.0",
+  "mirror": "https://github.com/poncest/MakeoverMonday",
+  "mirror_commit": "16f29e534269a16148f5bf1059939c61febbb8a1",
+  "mirror_path": "data/2025/IEA-EV-dataEV salesHistoricalCars.csv",
+  "git_blob": "47b54e7ed6c12cbe9481be0e80e7fcb9216c4355",
+  "cross_check": {
+    "same_blob": "poncest/personal-website@bef8205 (mesmo dono: integridade, não independência)",
+    "previous_edition": "Kyouma45/Eletronic-Vehicle-Market-Segmentation@3c3d5b4 (edição 2023, independente)",
+    "overlap_sales_share_values": 431,
+    "identical_share": 0.371,
+    "within_15pct_share": 0.928,
+    "note": "As diferenças entre edições são revisões da IEA (valores arredondados a 2 algarismos)."
+  },
+  "files": {
+    "ev_sales_cars_historical.csv": "8d2a8164bf844b0c2b3c9684f6cc1b4c3c2fb8ddec2766223f3b63e86704c248"
+  },
+  "rows": 3798,
+  "years": [
+    2010,
+    2023
+  ],
+  "regions": 52
+}

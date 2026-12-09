@@ -1171,6 +1171,21 @@ REAL_SECTIONS = {
          "note": "<strong>Dados reais e sintéticos, separados.</strong> O prêmio puro Tweedie é ajustado e testado nas "
                  "mesmas apólices reais (freMTPL2, CASdatasets). A regressão original, mais abaixo, usa dados sintéticos.",
          "fact": "Apólices reais (freMTPL2) + regressão sintética"},
+    11: {"fragment": ROOT / "scripts" / "fragments" / "011-diffusion.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> As curvas de difusão usam a participação real dos "
+                 "elétricos nas vendas de 24 mercados (IEA, CC BY 4.0, 2010–2023). A análise exploratória original, "
+                 "mais abaixo, usa DADOS 100% SINTÉTICOS.",
+         "fact": "Vendas reais (IEA) + EDA sintética"},
+    38: {"fragment": ROOT / "scripts" / "fragments" / "038-benford.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> Os testes de dígitos usam 36.594 faturas reais "
+                 "(Online Retail II, UCI, CC BY 4.0); as faturas falsas do teste de poder são simuladas e marcadas como "
+                 "tal. O classificador original, mais abaixo, usa dados exclusivamente SINTÉTICOS.",
+         "fact": "Faturas reais (UCI) + classificador sintético"},
+    85: {"fragment": ROOT / "scripts" / "fragments" / "085-mus.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> A amostragem usa a população real de faturas "
+                 "(Online Retail II, UCI, CC BY 4.0) com erros simulados. A demonstração original, mais abaixo, usa "
+                 "dados exclusivamente SINTÉTICOS.",
+         "fact": "Faturas reais (UCI) + erros simulados"},
     103: {"fragment": ROOT / "scripts" / "fragments" / "103-calibration.html",
           "note": "<strong>Dados reais, sem vídeo onboard.</strong> A calibração usa as fotos reais de tabuleiro de um par "
                   "estéreo que acompanham o OpenCV (Apache 2.0). Vídeo onboard da F1 continua indisponível, como explica "
