@@ -125,6 +125,14 @@ Avaliados e não adotados: Azure Functions 2021 (RAR, sem descompactador aqui) e
 
 Avaliado e não adotado: Condition monitoring of hydraulic systems (UCI nº 447, CC BY 4.0). As mudanças de condição deslocam a média em dezenas de desvios, o que torna trivial a comparação de detectores, e os arquivos de sensores têm um único espelho alcançável.
 
+## Fase 9c, seguros
+
+| Manifesto | Origem | Projetos | Licença | Situação |
+|---|---|---|---|---|
+| `data/hf/fremtpl2.json` | [mabilton/fremtpl2](https://huggingface.co/datasets/mabilton/fremtpl2) @ `b645a3d` (freMTPL2freq e freMTPL2sev do CASdatasets) | #025, #026 | GPL-2 | Baixar no build (38 MB), não versionar; só estatísticas e coeficientes no site |
+
+Avaliados e não adotados: Telco Customer Churn da IBM (empresa fictícia, não é dado real) e a recompra do Online Retail II como sobrevivência (62 % dos clientes compram uma vez só, o que concentra os tempos em zero; o #031 fica para quando houver uma base contratual real).
+
 **Avaliados e não adotados**
 
 | Repositório | Motivo |

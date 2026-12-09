@@ -1,0 +1,27 @@
+{
+  "repo_id": "mabilton/fremtpl2",
+  "title": "freMTPL2: 678.013 apólices de responsabilidade civil de automóveis na França (exposição, número de sinistros e fatores de risco) e 26.639 sinistros com custo",
+  "projects": [
+    25,
+    26
+  ],
+  "license": "GPL-2.0 (pacote CASdatasets, de onde vem o conjunto)",
+  "license_note": "Arquivo de 38 MB baixado no build e não versionado; o site publica só estatísticas e coeficientes.",
+  "redistribute": false,
+  "source": {
+    "original": "https://cas.uqam.ca/ (pacote R CASdatasets, conjunto freMTPL2freq e freMTPL2sev)",
+    "citation": "A. Charpentier (ed.). Computational Actuarial Science with R. Chapman & Hall/CRC, 2014; C. Dutang, A. Charpentier. CASdatasets: Insurance datasets, R package"
+  },
+  "expected": {
+    "policies": 678013,
+    "claims": 26639
+  },
+  "include": [
+    "freMTPL2freq.csv",
+    "freMTPL2sev.csv"
+  ],
+  "revision": "b645a3d34da6edf421785c83ddd39637b6553a10",
+  "tree_sha256": "9fb8d59d10ec01fd3366d67c5a9fce1427eeb8b42166f9ad1652c4ddc56ba68a",
+  "n_files": 2,
+  "bytes": 38644101
+}

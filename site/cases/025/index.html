@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/regression/">Regressão</a></li><li aria-current="page">#025</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,19 +26,61 @@
   <p class="kicker">Industrial · Regressão · Projeto #025</p>
   <h1>Projeção de Custos de Saúde Ocupacional e Sinistralidade</h1>
   <p class="lede">Estimativa atuarial de despesas médicas/segurança com base em fatores de risco ergonômico.</p>
-  <div class="note"><strong>Dados 100% sintéticos:</strong> Modelos realmente ajustados e avaliados em datasets artificiais versionados. Resultados não demonstram acurácia em dados empresariais, custo evitado ou ROI real.</div>
+  <div class="note"><strong>Dados reais e sintéticos, separados.</strong> Frequência e severidade são modeladas em 678 mil apólices reais de seguro de automóveis (freMTPL2, CASdatasets). A regressão original, mais abaixo, usa dados sintéticos.</div>
 </section>
+<div class="wrap"><div class="ls" id="fq" data-state="loading">
+<section class="ls-section" aria-labelledby="fq-title">
+  <h2 id="fq-title">Frequência × severidade com exposição em 678 mil apólices reais</h2>
+  <p class="ls-lede">O custo esperado de um risco é quantos eventos acontecem por ano vezes quanto custa cada um. Tratar as duas partes separadamente mostra o que explica cada uma. A página separa frequência e severidade em sinistros reais de seguro de automóveis na França, com o tempo de exposição de cada apólice. Os modelos são testados em um quarto das apólices que eles não viram.</p>
+  <dl class="ls-kpis">
+    <div><dt>Sinistros com custo por ano de exposição</dt><dd data-k="freq">—</dd></div>
+    <div><dt>Elasticidade da frequência ao bônus-malus (IC 95 %)</dt><dd data-k="bm">—</dd></div>
+    <div><dt>Gini da frequência no teste: GLM / gradient boosting</dt><dd data-k="gini">—</dd></div>
+    <div><dt>Parte do custo total nos 1 % maiores sinistros</dt><dd data-k="tail">—</dd></div>
+  </dl>
+  <p class="ls-note" id="fq-kpi-note">Carregando as apólices…</p>
+  <p class="ls-note" id="fq-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="fq-rel-title">
+  <h2 id="fq-rel-title">Idade do condutor: frequência e severidade separadas</h2>
+  <figure class="ls-chart"><svg id="fq-rel" viewBox="0 0 760 280" role="img" aria-labelledby="fq-rel-cap"></svg>
+    <figcaption id="fq-rel-cap">Relatividade estimada por faixa de idade do condutor, com os demais fatores fixos e a faixa de 30 a 40 anos como referência (1). As faixas são intervalos de 95 %.</figcaption></figure>
+  <p class="ls-note" id="fq-rel-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="fq-res-title">
+  <h2 id="fq-res-title">Teste fora da amostra</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Frequência"><table class="ls-table" id="fq-table"><caption>Frequência: desvio de Poisson médio por ano de exposição (menor é melhor) e Gini da ordenação, 169 mil apólices de teste</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Calibração"><table class="ls-table" id="fq-cal"><caption>Sinistros previstos e observados por decil de frequência prevista</caption></table></div>
+  <p class="ls-note" id="fq-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="fq-method-title">
+  <h2 id="fq-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: freMTPL2 (pacote CASdatasets; Charpentier, 2014; GPL-2), apólices de responsabilidade civil de automóveis com a exposição em anos e os fatores de risco, mais o custo de cada sinistro. Baixados no build pelo espelho mabilton/fremtpl2 fixado por commit, sem redistribuição; o site publica só estatísticas e coeficientes.</li>
+    <li>Os dois arquivos discordam: 9.116 apólices têm sinistros na contagem, mas nenhum registro de custo, e 195 sinistros com custo não têm apólice. Como o produto frequência × severidade precisa contar os sinistros que têm custo, a contagem modelada é o número de registros de custo, limitado a 4.</li>
+    <li>Tratamento usual da base (Noll, Salzmann e Wüthrich, 2018): exposição limitada a 1 ano, idade do veículo a 20 anos, bônus-malus a 150, densidade em log. Sinistros individuais limitados a 200 mil (21 casos); o excedente vira carga de grandes sinistros no <a href="/cases/026/">projeto #026</a>.</li>
+    <li>Frequência: GLM de Poisson com offset log(exposição) e 59 parâmetros. Severidade: GLM gama com ligação log no custo médio por apólice, com peso igual ao número de sinistros. Gradient boosting (scikit-learn, perda de Poisson) como comparação. Divisão aleatória de 75 % para treino e 25 % para teste.</li>
+    <li>O projeto original trata custo de saúde ocupacional. O método (frequência por exposição × custo por evento) é o mesmo, mas a base pública disponível é de seguro de automóveis.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch fremtpl2
+python scripts/build_actuarial_9c.py 025</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/actuarial/glm.py">Código em actuarial/glm.py</a> · <a href="https://huggingface.co/datasets/mabilton/fremtpl2">Espelho dos dados</a> · <a href="/data/actuarial-9c.json">Resultados em JSON</a></details>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><dl class="metrics"><div><dt>Baseline · MAE</dt><dd>101.798</dd></div><div><dt>XGBoost · MAE</dt><dd>23.730</dd></div><div><dt>R² (holdout)</dt><dd>0,943</dd></div><div><dt>Unidade de saída</dt><dd>BRL/year</dd></div></dl><h2>Método e evidências</h2><p>Divisão determinística 60/20/20 (treino, calibração e teste) em observações sintéticas independentes. Pré-processamento ajustado somente aos dados de treino. Modelos: DummyRegressor, Ridge e XGBRegressor (quando disponível).</p><div class="table-wrap"><table><tbody><tr><th>Train rows</th><td>252</td></tr><tr><th>Calibration rows</th><td>84</td></tr><tr><th>Test rows</th><td>84</td></tr><tr><th>Baseline mae</th><td class="r num">101,8</td></tr><tr><th>Ridge mae</th><td class="r num">31,28</td></tr><tr><th>Xgboost mae</th><td class="r num">23,73</td></tr><tr><th>Xgboost rmse</th><td class="r num">29,38</td></tr><tr><th>Xgboost r2</th><td class="r num">0,943</td></tr><tr><th>Xgboost wape pct</th><td class="r num">9,01</td></tr><tr><th>Interval empirical coverage</th><td class="r num">0,917</td></tr><tr><th>Interval width</th><td class="r num">98,99</td></tr></tbody></table></div><h2>Variáveis preditoras</h2><ul><li><code>exposed_workers</code></li><li><code>hazard_index</code></li><li><code>historic_near_misses</code></li><li><code>training_coverage_pct</code></li><li><code>machine_age_years</code></li><li><code>shift_hours</code></li><li><code>process</code></li></ul><figure><img alt="Dispersão observado versus previsto e análise de resíduos, calculados no holdout sintético" loading="lazy" src="/assets/regression/025.svg"/><figcaption>Diagnóstico da avaliação holdout e dos resíduos: valores sintéticos.</figcaption></figure><h2>Código, dados e reprodução</h2><div class="buttons"><a href="/assets/regression/025.csv">Baixar CSV de demonstração</a></div><h2>Limitações e próximos passos</h2><p>Para uso industrial: coletar séries e eventos reais com consentimento/licença, validar schema e identificadores, conferir vieses, monitorar drift, realizar backtesting e controlar versões. Não usar as estimativas publicadas em decisões operacionais ou financeiras reais.</p><div class="footer">© 2026 Gabriel Duarte · Estudo de caso demonstrativo verificável.</div></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #025</li><li>Regressão</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #025</li><li>Regressão</li><li>Exercício técnico</li><li>Apólices reais (freMTPL2) + regressão sintética</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/03-regression/025-occupational-safety-cost-prediction">Pasta do projeto no GitHub</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/projetos/03-regression/025-occupational-safety-cost-prediction/main.py">Código Python no GitHub</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/regression_batch/data/025.csv">CSV sintético</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/regression_batch/notebooks/025.ipynb">Notebook</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><a href="/cases/024/"><span class="small muted">Anterior</span>#024 Predição de Proficiência Técnica em Certificações</a><a class="next" href="/cases/026/"><span class="small muted">Próximo</span>#026 Precificação de Prêmio de Seguro de Maquinário e Frota</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>
