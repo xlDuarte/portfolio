@@ -118,6 +118,9 @@ class TestEDA(unittest.TestCase):
             elif i==16:   # phase 7c: real F1 pit stops (F1DB) on top, synthetic EDA kept below and labelled as such
                 self.assertIn('F1DB',t)
                 self.assertIn('DADOS 100% SINTÉTICOS',t)
+            elif i==18:   # phase 8a: real S&P 500 prices on top, synthetic EDA kept below and labelled as such
+                self.assertIn('Nucor',t)
+                self.assertIn('DADOS 100% SINTÉTICOS',t)
             elif i==20:   # phase 7c: real BTS flights on top, synthetic EDA kept below and labelled as such
                 self.assertIn('BTS',t)
                 self.assertIn('DADOS 100% SINTÉTICOS',t)

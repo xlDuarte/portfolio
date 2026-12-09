@@ -1,0 +1,24 @@
+{
+  "repo_id": "jwigginton/timeseries-daily-sp500",
+  "title": "Preços diários (abertura, máxima, mínima, fechamento, fechamento ajustado e volume) dos componentes atuais do S&P 500, 1980 a mar/2024",
+  "projects": [
+    18
+  ],
+  "license": "Não declarada no espelho (preços de mercado, originalmente do Yahoo Finance)",
+  "license_note": "Sem licença declarada: não redistribuir; a página publica só estatísticas derivadas (testes de VaR, parâmetros de GARCH).",
+  "redistribute": false,
+  "source": {
+    "original": "https://huggingface.co/datasets/jwigginton/timeseries-daily-sp500",
+    "citation": "J. Wigginton, timeseries-daily-sp500 (Hugging Face)"
+  },
+  "expected": {
+    "rows": 4026556
+  },
+  "include": [
+    "data/train-*.parquet"
+  ],
+  "revision": "9a3bb4075d09b09b1e79e743f3b954e826ce9d60",
+  "tree_sha256": "d2229e5c42a9dcb092200e4d4e5876cdf8b3578554874c2a614611fa3c3cc50d",
+  "n_files": 1,
+  "bytes": 152990972
+}

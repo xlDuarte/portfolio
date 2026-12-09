@@ -1,0 +1,39 @@
+<div class="ls" id="mt" data-state="loading">
+<section class="ls-section" aria-labelledby="mt-title">
+  <h2 id="mt-title">Previsão probabilística do preço de metais com um índice público real</h2>
+  <p class="ls-lede">Para comprar aço e ligas, o planejamento precisa de mais que um número: precisa de uma faixa em que o preço deve cair. A página compara cinco modelos, o Holt-Winters original incluído, em 25 anos de previsões fora da amostra do índice de preços ao produtor de metais e produtos metálicos dos EUA. A nota vai para a distribuição prevista inteira, não só para o ponto central.</p>
+  <dl class="ls-kpis">
+    <div><dt>CRPS a 12 meses: Holt-Winters / passeio aleatório</dt><dd data-k="hw">—</dd></div>
+    <div><dt>Melhor modelo a 12 meses</dt><dd data-k="best">—</dd></div>
+    <div><dt>Cobertura do intervalo de 80 % a 12 meses, passeio aleatório</dt><dd data-k="cov">—</dd></div>
+    <div><dt>Autocorrelação das variações mensais</dt><dd data-k="acf">—</dd></div>
+  </dl>
+  <p class="ls-note" id="mt-kpi-note">Carregando o índice…</p>
+  <p class="ls-note" id="mt-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="mt-fan-title">
+  <h2 id="mt-fan-title">O índice e uma previsão de 12 meses</h2>
+  <figure class="ls-chart"><svg id="mt-fan" viewBox="0 0 760 300" role="img" aria-labelledby="mt-fan-cap"></svg>
+    <figcaption id="mt-fan-cap">PPI de metais e produtos metálicos (1982 = 100) desde 2015, com a previsão do ARIMA(1,1,0) feita 12 meses antes do fim da série: mediana e faixas de 80 % e 95 %.</figcaption></figure>
+</section>
+
+<section class="ls-section" aria-labelledby="mt-res-title">
+  <h2 id="mt-res-title">Notas por modelo e horizonte</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="CRPS e cobertura por modelo"><table class="ls-table" id="mt-table"><caption>CRPS médio em escala logarítmica (0,05 ≈ 5 % do nível; menor é melhor) e cobertura do intervalo de 80 %, origens mensais de 2000 a 2024</caption></table></div>
+  <p class="ls-note" id="mt-note"></p>
+  <p class="ls-note">O CRPS (continuous ranked probability score) mede a distância entre a distribuição prevista e o valor que aconteceu. Ele pune tanto a previsão errada quanto a faixa estreita demais ou larga demais, e é a nota certa para quem decide com intervalos.</p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="mt-method-title">
+  <h2 id="mt-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: série PPICMM (PPI: metais e produtos metálicos, BLS) da base FRED-MD, safra de 2025 (McCracken e Ng, 2016), mensal de jan/1959 a jun/2025, pelo espelho autogluon/fev_datasets. O espelho remete aos termos da fonte; o arquivo não é redistribuído.</li>
+    <li>É um índice de preços dos EUA, não o preço do aço no Brasil; serve como indicador público de tendência e volatilidade dos metais. O preço do minério de ferro do FMI foi descartado: os termos de uso proíbem redistribuição, e o espelho aberto tem colunas desalinhadas.</li>
+    <li>Modelos no logaritmo do índice, janela móvel de 30 anos, previsões de 1 a 12 meses a partir de cada mês de 2000 a 2024. Holt-Winters e ETS amortecido por espaço de estados do statsmodels (com intervalos), ARIMA(1,1,0), passeio aleatório com e sem deriva.</li>
+    <li>Intervalos das diferenças de CRPS por bootstrap em blocos, porque previsões de horizontes longos a partir de meses vizinhos se sobrepõem.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch fred-md
+python scripts/build_markets_8a.py 061</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/markets/forecast.py">Código em markets/forecast.py</a> · <a href="https://www.stlouisfed.org/research/economists/mccracken/fred-databases">FRED-MD</a> · <a href="/data/markets-8a.json">Resultados em JSON</a></details>
+</section>
+</div>
