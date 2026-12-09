@@ -1,0 +1,23 @@
+{
+  "source": "SECOM: resultado de teste (passa/falha) e horário de 1.567 entidades de produção de uma linha de semicondutores, 19/07 a 17/10/2008",
+  "canonical_url": "https://archive.ics.uci.edu/dataset/179/secom",
+  "doi": "10.24432/C54305",
+  "citation": "M. McCann, A. Johnston. SECOM. UCI Machine Learning Repository, 2008",
+  "license": "CC BY 4.0",
+  "mirror": "https://github.com/markditsworth/Semiconductor-Fault-Detection",
+  "mirror_commit": "3fa34dc29cf2bfdf3890ecc9b6809d37c3931096",
+  "mirror_path": "secom_labels.data.txt",
+  "cross_check": {
+    "mirror": "https://github.com/makinarocks/awesome-industrial-machine-datasets",
+    "commit": "09983d5283535e5a47698febe6713cdb6be2e95b",
+    "path": "archive/semicon/secom/raw/secom_labels.data.txt",
+    "git_blob": "f0e8ffb03d6e388bda7ae14d986b3053c2fb4dc5",
+    "note": "Mesmo blob git nos dois espelhos (integridade; não prova origem)."
+  },
+  "files": {
+    "secom_labels.data": "126884cf453705c9e61a903fe906f0665a3b45ce3639e621edc5c93c89627e03"
+  },
+  "entities": 1567,
+  "fails": 104,
+  "notes": "Contagens conferem com a ficha da UCI (1.567 entidades, 104 falhas). As 590 variáveis de sensores não são usadas nem versionadas."
+}

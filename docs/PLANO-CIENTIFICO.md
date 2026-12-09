@@ -205,7 +205,8 @@ Legenda de prioridade: **A** = fenômeno físico com dado real disponível; **B*
 | 8a ✔ | Risco e previsão com dado de mercado | #068, #018, #061 (feito) | Câmbio real (Fed H.10) e ações reais com GARCH, VaR/ES e testes de Kupiec, Christoffersen e Acerbi–Székely; PPI real de metais (FRED-MD) com previsão probabilística por CRPS ([método](physics/MARKETS.md)) |
 | 8b ✔ | Demanda, hierarquia e tráfego | #027, #062, #065 (feito) | Produção industrial real (FRED-MD) com filtro de Kalman e VAR com encomendas; vendas reais de 118 SKUs (UCI) com reconciliação OLS, WLS e MinT; 16,8 milhões de requisições reais (Azure) com Poisson, binomial negativa e MMPP ([método](physics/PLANNING.md)) |
 | 9a ✔ | Base de clientes | #039, #081, #084 (feito) | Transações reais de atacado (UCI, CC BY 4.0) com BG/NBD, MBG/NBD, gama-gama e segmentação RFM validada por silhueta, bootstrap e validade preditiva ([método](physics/CUSTOMERS.md)) |
-| 9 | Estatística aplicada a negócio (restante) | #001, #003, #005–#007, #009, #011, #012, #015, #017, #021–#026, #028, #030–#035, #038, #040, #082, #083, #085–#089, #091–#093, #095, #098–#100 | GLM, sobrevivência, inferência causal e calibração |
+| 9b ✔ | Controle estatístico de processo | #015, #092 (feito) | Sequência real de aprovações de uma linha de semicondutores (SECOM, UCI, CC BY 4.0) com carta p, beta-binomial, carta p′ de Laney, CUSUM e EWMA de Bernoulli com ARL medido por simulação e segmentação ótima ([método](physics/QUALITY.md)) |
+| 9 | Estatística aplicada a negócio (restante) | #001, #003, #005–#007, #009, #011, #012, #017, #021–#026, #028, #030–#035, #038, #040, #082, #083, #085–#089, #091, #093, #095, #098–#100 | GLM, sobrevivência, inferência causal e calibração |
 | 10 | NLP, recomendação e MLOps | #041–#051, #053–#058, #106–#108 | Protocolos de avaliação com IC |
 | 11 | Páginas de caso com resultado | todos | Gráfico SVG gerado no build, equações em MathML e números reproduzíveis em cada página |
 

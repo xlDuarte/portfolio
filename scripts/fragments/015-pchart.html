@@ -1,0 +1,39 @@
+<div class="ls" id="qc" data-state="loading">
+<section class="ls-section" aria-labelledby="qc-title">
+  <h2 id="qc-title">Carta p numa linha real de semicondutores: quando o modelo binomial subestima a variação</h2>
+  <p class="ls-lede">A carta p supõe que cada peça falha de forma independente, com a mesma probabilidade. Se as falhas vêm em grupos (um lote de material, um ajuste de máquina), os limites ficam estreitos demais e a carta dispara alarmes falsos. A página testa essa hipótese em 1.567 entidades de produção reais, com resultado de teste e horário, durante três meses de 2008.</p>
+  <dl class="ls-kpis">
+    <div><dt>Taxa média de falha</dt><dd data-k="pbar">—</dd></div>
+    <div><dt>Correlação entre peças do mesmo dia (beta-binomial)</dt><dd data-k="rho">—</dd></div>
+    <div><dt>Chance de um dia típico ter 3 ou mais falhas: binomial / beta-binomial</dt><dd data-k="tail">—</dd></div>
+    <div><dt>Dias acima do limite: carta p / carta p′ de Laney</dt><dd data-k="sig">—</dd></div>
+  </dl>
+  <p class="ls-note" id="qc-kpi-note">Carregando a produção…</p>
+  <p class="ls-note" id="qc-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="qc-chart-title">
+  <h2 id="qc-chart-title">Fração diária de falhas e limites de controle</h2>
+  <figure class="ls-chart"><svg id="qc-chart" viewBox="0 0 760 300" role="img" aria-labelledby="qc-chart-cap"></svg>
+    <figcaption id="qc-chart-cap">Fração de entidades reprovadas por dia, com o limite superior da carta p (3σ binomial) e o da carta p′ de Laney, que corrige a dispersão extra. Os limites variam porque o número de entidades por dia vai de 1 a 62.</figcaption></figure>
+</section>
+
+<section class="ls-section" aria-labelledby="qc-res-title">
+  <h2 id="qc-res-title">Testes de independência e dispersão</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Testes"><table class="ls-table" id="qc-table"><caption>O que cada teste mede e o resultado no período inteiro e depois da mudança de patamar de 21/08/2008</caption></table></div>
+  <p class="ls-note" id="qc-note"></p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Taxa por mês"><table class="ls-table" id="qc-month"><caption>Entidades e taxa de falha por mês</caption></table></div>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="qc-method-title">
+  <h2 id="qc-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: SECOM (McCann e Johnston, 2008; UCI nº 179, CC BY 4.0), resultado do teste interno (passa ou falha) e horário de 1.567 entidades de uma linha de semicondutores, de 19/07 a 17/10/2008. O arquivo tem o mesmo blob git em dois espelhos independentes, e as contagens conferem com a ficha da UCI. As 590 variáveis de sensores da base não são usadas aqui.</li>
+    <li>Subgrupo é o dia de produção. A beta-binomial é ajustada por máxima verossimilhança e testada contra a binomial pela razão de verossimilhanças. Como o parâmetro está na fronteira (correlação zero), a referência é a mistura meio a meio de χ²₀ e χ²₁. A carta p′ de Laney escala os limites pelo desvio dos escores z, estimado pela amplitude móvel média dividida por 1,128.</li>
+    <li>O teste de sequências de Wald–Wolfowitz usa a ordem das entidades: menos sequências que o esperado indicam falhas agrupadas.</li>
+    <li>Capacidade (Cp, Cpk) não é calculada: a base pública não traz limites de especificação, e inventá-los tornaria o índice uma escolha, não uma medida.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_secom.py --verify
+python scripts/build_quality_9b.py 015</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/quality/spc.py">Código em quality/spc.py</a> · <a href="https://archive.ics.uci.edu/dataset/179/secom">Base na UCI</a> · <a href="/data/quality-9b.json">Resultados em JSON</a></details>
+</section>
+</div>

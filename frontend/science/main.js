@@ -50,6 +50,8 @@ const pages = [
   ['bg', () => import('./customers9a.js').then(m => ({ init: m.initBGNBD }))],
   ['lv', () => import('./customers9a.js').then(m => ({ init: m.initCLV }))],
   ['rm', () => import('./customers9a.js').then(m => ({ init: m.initRFM }))],
+  ['qc', () => import('./quality9b.js').then(m => ({ init: m.initPChart }))],
+  ['ar', () => import('./quality9b.js').then(m => ({ init: m.initCUSUM }))],
 ];
 for (const [id, load] of pages) {
   const root = document.getElementById(id);
