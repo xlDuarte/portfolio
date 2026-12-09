@@ -156,6 +156,19 @@ Avaliados e não adotados: Telco Customer Churn da IBM (empresa fictícia, não 
 | `data/hf/usa-used-cars.json` | Anúncios do Cars.com coletados em 17/10/2026, `KTHESAT/usa-used-car-market-cars-com` @ `fc92bc4` | #022 | CC BY 4.0 declarada; coleta de anúncios de terceiros | Só baixado (139 MB); o site publica coeficientes e médias |
 | `data/nasa-rw/manifest.json` | NASA Randomized Battery Usage (Zenodo 10.5281/zenodo.15277374), pelo espelho `bsebench-org/nasa-randomized-battery-usage-2014-raw` @ `54aeec8`; SHA-256 do Hub e MD5 do Zenodo conferidos | #022 | CC BY 4.0 | ZIPs só baixados (150 MB); tabela derivada versionada (11 kB) |
 
+## Fase 9f, crédito
+
+| Manifesto | Origem | Projetos | Licença | Situação |
+|---|---|---|---|---|
+| `data/credit-taiwan/manifest.json` | UCI Default of Credit Card Clients (doi:10.24432/C55S3H), .xls original em `Heizsenberg/Default-of-Credit-Card-Clients-raw` @ `51b1cdf`; conferido com `xaitalk/credit-default-taiwan` @ `5b45fc5` (mesmo SHA-256 declarado, mesmos valores) | #040 | CC BY 4.0 | Versionado (960 kB, CSV comprimido) |
+| `data/credit-german/manifest.json` | UCI Statlog German Credit (doi:10.24432/C5NC77): `german.data` em `WinVector/zmPDSwR` e `awslabs/sagemaker-explaining-credit-decisions`; `german.doc` em `IBM/probzelus` e `bayesnet/bnt`, mesmos blobs git | #032 | CC BY 4.0 | Versionado (84 kB) |
+
+**Avaliados e não adotados**
+
+| Repositório | Motivo |
+|---|---|
+| `AiresPucrs/german-credit-data` | Versão reduzida, com 9 atributos e rótulo em texto, sem a documentação nem a matriz de custos |
+
 ## Adicionar um dataset
 
 1. Ler o cartão no Hub: licença, origem, citação, divisão treino/teste e contagens.
