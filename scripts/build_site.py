@@ -1137,6 +1137,21 @@ REAL_SECTIONS = {
                  "requisições reais a uma API do Azure (CC BY 4.0, maio de 2024). A demonstração original, mais "
                  "abaixo, usa uma série exclusivamente SINTÉTICA.",
          "fact": "Tráfego real (Azure) + demonstração sintética"},
+    39: {"fragment": ROOT / "scripts" / "fragments" / "039-bgnbd.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> Os modelos de recompra usam transações reais de "
+                 "uma atacadista online (Online Retail II, UCI, CC BY 4.0, 2009–2011). O classificador original, mais "
+                 "abaixo, usa dados exclusivamente SINTÉTICOS.",
+         "fact": "Transações reais (UCI) + classificador sintético"},
+    81: {"fragment": ROOT / "scripts" / "fragments" / "081-clv.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> O valor do cliente é calculado e testado em "
+                 "transações reais (Online Retail II, UCI, CC BY 4.0). A demonstração original, mais abaixo, usa dados "
+                 "exclusivamente SINTÉTICOS.",
+         "fact": "Transações reais (UCI) + demonstração sintética"},
+    84: {"fragment": ROOT / "scripts" / "fragments" / "084-rfm.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> A segmentação é validada em clientes reais "
+                 "(Online Retail II, UCI, CC BY 4.0). A demonstração original, mais abaixo, usa dados exclusivamente "
+                 "SINTÉTICOS.",
+         "fact": "Clientes reais (UCI) + demonstração sintética"},
     103: {"fragment": ROOT / "scripts" / "fragments" / "103-calibration.html",
           "note": "<strong>Dados reais, sem vídeo onboard.</strong> A calibração usa as fotos reais de tabuleiro de um par "
                   "estéreo que acompanham o OpenCV (Apache 2.0). Vídeo onboard da F1 continua indisponível, como explica "

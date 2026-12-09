@@ -1,0 +1,40 @@
+<div class="ls" id="rm" data-state="loading">
+<section class="ls-section" aria-labelledby="rm-title">
+  <h2 id="rm-title">Segmentação RFM validada: os grupos existem e preveem o ano seguinte?</h2>
+  <p class="ls-lede">Uma segmentação de clientes precisa passar em três testes. Os grupos precisam ser separados de fato, sobreviver a uma nova amostra e dizer algo sobre o futuro. A página aplica os três a 3.538 clientes reais de atacado. Ela compara a pontuação RFM por quintis do projeto original, o k-means e os decis de valor previsto.</p>
+  <dl class="ls-kpis">
+    <div><dt>Número de grupos pela silhueta</dt><dd data-k="k">—</dd></div>
+    <div><dt>Estabilidade por bootstrap (ARI médio)</dt><dd data-k="ari">—</dd></div>
+    <div><dt>Variância da receita futura explicada: RFM / k-means</dt><dd data-k="eta">—</dd></div>
+    <div><dt>Clientes ativos no ano seguinte: melhor / pior grupo</dt><dd data-k="act">—</dd></div>
+  </dl>
+  <p class="ls-note" id="rm-kpi-note">Carregando os clientes…</p>
+  <p class="ls-note" id="rm-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="rm-sil-title">
+  <h2 id="rm-sil-title">Silhueta por número de grupos e perfil dos grupos</h2>
+  <figure class="ls-chart"><svg id="rm-sil" viewBox="0 0 760 260" role="img" aria-labelledby="rm-sil-cap"></svg>
+    <figcaption id="rm-sil-cap">Silhueta média do k-means em recência, frequência e valor (logaritmos padronizados), de 2 a 8 grupos. Acima de 0,5 indica estrutura clara; entre 0,25 e 0,5, estrutura fraca.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Perfis dos grupos"><table class="ls-table" id="rm-prof"><caption>Perfil dos grupos do k-means escolhido: medianas no fim de 2010 e comportamento em 2011</caption></table></div>
+</section>
+
+<section class="ls-section" aria-labelledby="rm-res-title">
+  <h2 id="rm-res-title">Validade preditiva</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Variância explicada"><table class="ls-table" id="rm-eta"><caption>Parte da variância do logaritmo da receita de 2011 explicada por cada segmentação (η²)</caption></table></div>
+  <p class="ls-note" id="rm-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="rm-method-title">
+  <h2 id="rm-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: Online Retail II (UCI nº 502, CC BY 4.0), os mesmos clientes e a mesma limpeza do <a href="/cases/classification/039/">projeto #039</a>. As variáveis são medidas em 31/12/2010 e o resultado, em 2011.</li>
+    <li>Recência em semanas desde a última compra, frequência em dias de compra e valor como gasto médio por dia de compra. Os três vão para o logaritmo e são padronizados antes do k-means, com 20 inicializações.</li>
+    <li>Estabilidade, na linha de Hennig (2007): o k-means é refeito em 50 reamostras bootstrap, e cada nova partição é comparada com a original pelo índice de Rand ajustado (1 = idêntica, 0 = acaso).</li>
+    <li>A pontuação RFM soma os quintis de recência (invertida), frequência e valor, de 3 a 15. Os decis de valor vêm do MBG/NBD com gama-gama do <a href="/cases/business/081/">projeto #081</a>.</li>
+    <li>A demonstração original, mais abaixo, usa dados sintéticos.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_online_retail.py --verify
+python scripts/build_customers_9a.py 084</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/customers/segments.py">Código em customers/segments.py</a> · <a href="/data/customers-9a.json">Resultados em JSON</a></details>
+</section>
+</div>
