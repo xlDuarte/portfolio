@@ -1162,6 +1162,15 @@ REAL_SECTIONS = {
                  "sequência real de aprovações e reprovações de uma linha de semicondutores (SECOM, UCI, CC BY 4.0). "
                  "A demonstração original, mais abaixo, usa dados exclusivamente SINTÉTICOS.",
          "fact": "Sequência real (SECOM) + demonstração sintética"},
+    25: {"fragment": ROOT / "scripts" / "fragments" / "025-freqsev.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> Frequência e severidade são modeladas em 678 mil "
+                 "apólices reais de seguro de automóveis (freMTPL2, CASdatasets). A regressão original, mais abaixo, usa "
+                 "dados sintéticos.",
+         "fact": "Apólices reais (freMTPL2) + regressão sintética"},
+    26: {"fragment": ROOT / "scripts" / "fragments" / "026-tweedie.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> O prêmio puro Tweedie é ajustado e testado nas "
+                 "mesmas apólices reais (freMTPL2, CASdatasets). A regressão original, mais abaixo, usa dados sintéticos.",
+         "fact": "Apólices reais (freMTPL2) + regressão sintética"},
     103: {"fragment": ROOT / "scripts" / "fragments" / "103-calibration.html",
           "note": "<strong>Dados reais, sem vídeo onboard.</strong> A calibração usa as fotos reais de tabuleiro de um par "
                   "estéreo que acompanham o OpenCV (Apache 2.0). Vídeo onboard da F1 continua indisponível, como explica "

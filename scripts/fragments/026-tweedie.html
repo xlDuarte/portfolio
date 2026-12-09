@@ -1,0 +1,40 @@
+<div class="ls" id="tw" data-state="loading">
+<section class="ls-section" aria-labelledby="tw-title">
+  <h2 id="tw-title">Prêmio puro com GLM Tweedie: um modelo no lugar de dois, e quanto carregar por cima</h2>
+  <p class="ls-lede">O custo anual de uma apólice é zero na maioria dos casos e um valor alto e assimétrico nos outros. A distribuição Tweedie modela essas duas coisas juntas com um parâmetro de potência p. A página escolhe p por verossimilhança e compara o Tweedie com o produto frequência × severidade do <a href="/cases/025/">projeto #025</a>. Depois calcula as duas cargas que transformam o prêmio puro em preço.</p>
+  <dl class="ls-kpis">
+    <div><dt>Potência escolhida (perfil de verossimilhança)</dt><dd data-k="p">—</dd></div>
+    <div><dt>Gini no teste: Tweedie / frequência × severidade</dt><dd data-k="gini">—</dd></div>
+    <div><dt>Prêmio puro médio e carga de grandes sinistros, por ano</dt><dd data-k="pp">—</dd></div>
+    <div><dt>Carga de segurança para 99,5 %: 10 mil / 100 mil apólices</dt><dd data-k="theta">—</dd></div>
+  </dl>
+  <p class="ls-note" id="tw-kpi-note">Carregando as apólices…</p>
+  <p class="ls-note" id="tw-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="tw-lorenz-title">
+  <h2 id="tw-lorenz-title">Curva de Lorenz ordenada</h2>
+  <figure class="ls-chart"><svg id="tw-lorenz" viewBox="0 0 760 300" role="img" aria-labelledby="tw-lorenz-cap"></svg>
+    <figcaption id="tw-lorenz-cap">Apólices de teste ordenadas do menor para o maior prêmio previsto. Eixo horizontal: fração acumulada da exposição; vertical: fração acumulada do custo real. Quanto mais a curva se afasta da diagonal, melhor o prêmio separa riscos baixos de altos.</figcaption></figure>
+</section>
+
+<section class="ls-section" aria-labelledby="tw-res-title">
+  <h2 id="tw-res-title">Escolha de p, ordenação e calibração</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Perfil de p"><table class="ls-table" id="tw-prof"><caption>Log-verossimilhança de treino e dispersão por potência p (série de Dunn e Smyth para a densidade Poisson-gama)</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Decis"><table class="ls-table" id="tw-dec"><caption>Custo por ano de exposição, previsto e real, por decil do prêmio Tweedie (apólices de teste)</caption></table></div>
+  <p class="ls-note" id="tw-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="tw-method-title">
+  <h2 id="tw-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: freMTPL2 (CASdatasets, GPL-2), as mesmas apólices, o mesmo tratamento e a mesma divisão de treino e teste do <a href="/cases/025/">projeto #025</a>.</li>
+    <li>GLM Tweedie com ligação log no custo por ano (custo dividido pela exposição), com peso igual à exposição, sem penalização. Para cada p de 1,3 a 1,95, φ vem do estimador de Pearson, e a log-verossimilhança é calculada pela série da densidade Poisson-gama. O ajuste final coincide com o do statsmodels até a 4ª casa decimal, conferido numa amostra.</li>
+    <li>Gini da curva de Lorenz ordenada (Frees, Meyers e Cummings, 2011), com intervalo da diferença por bootstrap de 200 reamostras de apólices.</li>
+    <li>Carga de segurança pela aproximação normal da soma de custos da carteira, com a variância Tweedie φμᵖ por apólice: θ = z₀,₉₉₅ · DP / média. É uma aproximação: com cauda tão pesada, a soma demora a ficar normal, e o valor real seria maior.</li>
+    <li>O prêmio aqui é só risco: não inclui despesas, comissões, impostos nem margem.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch fremtpl2
+python scripts/build_actuarial_9c.py 026</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/actuarial/glm.py">Código em actuarial/glm.py</a> · <a href="/data/actuarial-9c.json">Resultados em JSON</a></details>
+</section>
+</div>
