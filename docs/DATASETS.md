@@ -117,6 +117,14 @@ Avaliados e não adotados: Azure Functions 2021 (RAR, sem descompactador aqui) e
 |---|---|---|---|---|
 | `data/online-retail/manifest.json` | UCI nº 502 (Chen, 2019), pelo espelho [michaelmallari/online-retail-ii](https://huggingface.co/datasets/michaelmallari/online-retail-ii) @ `433602b`; contagem conferida com `attik/Online-Retail-II-UCI` @ `0b3df9f` | #039, #081, #084 | CC BY 4.0 | Pasta de trabalho de 46 MB em cache local; tabela de faturas limpa versionada (565 kB) com cada etapa de limpeza contada |
 
+## Fase 9b, controle estatístico
+
+| Manifesto | Origem | Projetos | Licença | Situação |
+|---|---|---|---|---|
+| `data/secom/manifest.json` | UCI nº 179 (McCann e Johnston, 2008), pelo espelho `markditsworth/Semiconductor-Fault-Detection` @ `3fa34dc`; blob git idêntico em `makinarocks/awesome-industrial-machine-datasets` @ `09983d5` | #015, #092 | CC BY 4.0 | Versionado só o arquivo de rótulos e horários (40 kB); as 590 variáveis de sensores não são usadas |
+
+Avaliado e não adotado: Condition monitoring of hydraulic systems (UCI nº 447, CC BY 4.0). As mudanças de condição deslocam a média em dezenas de desvios, o que torna trivial a comparação de detectores, e os arquivos de sensores têm um único espelho alcançável.
+
 **Avaliados e não adotados**
 
 | Repositório | Motivo |

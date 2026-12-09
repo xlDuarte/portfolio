@@ -1152,6 +1152,16 @@ REAL_SECTIONS = {
                  "(Online Retail II, UCI, CC BY 4.0). A demonstração original, mais abaixo, usa dados exclusivamente "
                  "SINTÉTICOS.",
          "fact": "Clientes reais (UCI) + demonstração sintética"},
+    15: {"fragment": ROOT / "scripts" / "fragments" / "015-pchart.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> As cartas de controle usam o resultado de teste "
+                 "real de 1.567 entidades de uma linha de semicondutores (SECOM, UCI, CC BY 4.0, 2008). A auditoria "
+                 "original, mais abaixo, usa DADOS 100% SINTÉTICOS.",
+         "fact": "Teste real (SECOM) + auditoria sintética"},
+    92: {"fragment": ROOT / "scripts" / "fragments" / "092-cusum.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> O CUSUM é calibrado por simulação e aplicado à "
+                 "sequência real de aprovações e reprovações de uma linha de semicondutores (SECOM, UCI, CC BY 4.0). "
+                 "A demonstração original, mais abaixo, usa dados exclusivamente SINTÉTICOS.",
+         "fact": "Sequência real (SECOM) + demonstração sintética"},
     103: {"fragment": ROOT / "scripts" / "fragments" / "103-calibration.html",
           "note": "<strong>Dados reais, sem vídeo onboard.</strong> A calibração usa as fotos reais de tabuleiro de um par "
                   "estéreo que acompanham o OpenCV (Apache 2.0). Vídeo onboard da F1 continua indisponível, como explica "

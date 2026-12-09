@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/advanced/">Sistemas ponta a ponta</a></li><li aria-current="page">#092</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,21 +26,61 @@
   <p class="kicker">Industrial · Sistemas ponta a ponta · Projeto #092</p>
   <h1>Monitoramento em Tempo Real de Anomalias Transacionais ERP</h1>
   <p class="lede">Pipeline de streaming via Kafka/FastAPI para auditar movimentações críticas de estoque em tempo real.</p>
-  <div class="note"><strong>Transparência:</strong> apenas dados sintéticos. Kafka requer broker ativo e CI separado; DAX não executado. Não existe integração SAP, controle industrial, acesso a pessoas reais, segurança de produção ou impacto econômico comprovado.</div>
+  <div class="note"><strong>Dados reais e sintéticos, separados.</strong> O CUSUM é calibrado por simulação e aplicado à sequência real de aprovações e reprovações de uma linha de semicondutores (SECOM, UCI, CC BY 4.0). A demonstração original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</div>
 </section>
+<div class="wrap"><div class="ls" id="ar" data-state="loading">
+<section class="ls-section" aria-labelledby="ar-title">
+  <h2 id="ar-title">CUSUM com ARL medido: quanto tempo leva para perceber que a taxa de falhas mudou</h2>
+  <p class="ls-lede">Um detector de anomalias só vale pelo equilíbrio entre dois números: quantas peças passam até o primeiro alarme falso, e quantas até perceber uma mudança real. A página mede os dois por simulação, o comprimento médio de sequência (ARL). Depois aplica o CUSUM à sequência real de aprovações e reprovações de uma linha de semicondutores, onde a taxa de falhas mudou de patamar.</p>
+  <dl class="ls-kpis">
+    <div><dt>Peças até detectar a duplicação da taxa: CUSUM / carta p diária</dt><dd data-k="arl2">—</dd></div>
+    <div><dt>Mudança de patamar estimada</dt><dd data-k="cp">—</dd></div>
+    <div><dt>Atraso do CUSUM para detectar a melhora</dt><dd data-k="delay">—</dd></div>
+    <div><dt>ARL até o falso alarme com a dispersão real (meta 500)</dt><dd data-k="arl0">—</dd></div>
+  </dl>
+  <p class="ls-note" id="ar-kpi-note">Carregando a sequência…</p>
+  <p class="ls-note" id="ar-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="ar-chart-title">
+  <h2 id="ar-chart-title">Os dois CUSUM na sequência real</h2>
+  <figure class="ls-chart"><svg id="ar-chart" viewBox="0 0 760 300" role="img" aria-labelledby="ar-chart-cap"></svg>
+    <figcaption id="ar-chart-cap">Estatística dos CUSUM de Bernoulli, entidade a entidade, dividida pelo limiar h de cada um: o alarme dispara em 1. Em azul, o CUSUM para queda da taxa, com a referência das 300 primeiras entidades, até o primeiro alarme. Em âmbar, o CUSUM para alta, com nova referência estimada nas 300 entidades seguintes. A estatística volta a zero depois de cada alarme.</figcaption></figure>
+  <p class="ls-note" id="ar-chart-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="ar-res-title">
+  <h2 id="ar-res-title">Comprimento médio de sequência por detector</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="ARL"><table class="ls-table" id="ar-table"><caption>Entidades até o primeiro alarme (média de 2.000 simulações) com a taxa verdadeira em múltiplos da taxa de referência</caption></table></div>
+  <p class="ls-note" id="ar-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="ar-method-title">
+  <h2 id="ar-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: SECOM (UCI nº 179, CC BY 4.0), 1.567 entidades em ordem de horário, com resultado passa ou falha. A taxa de referência e a correlação diária vêm desses dados, a mesma base do <a href="/cases/015/">projeto #015</a>.</li>
+    <li>CUSUM de Bernoulli (Reynolds e Stoumbos, 1999), ajustado para detectar a duplicação da taxa. EWMA de Bernoulli com λ = 0,05. Carta p diária com 3σ e com o múltiplo de σ ajustado para o mesmo alarme falso. Os limiares h são calibrados por bisseção com números aleatórios comuns para ARL₀ de 500 entidades. A carta p só alarma no fim do dia, então conta o dia inteiro.</li>
+    <li>A dispersão real é simulada com dias de cerca de 18 entidades que compartilham uma taxa beta com a correlação estimada (ρ). A mudança de patamar é estimada por segmentação ótima da sequência binária (programação dinâmica, penalidade BIC, segmentos de pelo menos 30 entidades).</li>
+    <li>O projeto original trata anomalias de ERP e OT; aqui o fluxo monitorado é a reprovação em teste, o caso de produção mais comum para detecção sequencial.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_secom.py --verify
+python scripts/build_quality_9b.py 092</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/quality/spc.py">Código em quality/spc.py</a> · <a href="/data/quality-9b.json">Resultados em JSON</a></details>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><h2>Executar o pipeline</h2><pre tabindex="0">python -m pip install -r requirements/advanced.txt
 python projetos/10-advanced/092-real-time-erp-ot-anomaly-detection/main.py --save
 uvicorn advanced_batch.api:app --host 127.0.0.1 --port 8000</pre><footer>Validação apenas para métricas sobre fixtures geradas localmente. É necessária homologação externa antes de aplicações empresariais.</footer></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #092</li><li>Sistemas ponta a ponta</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #092</li><li>Sistemas ponta a ponta</li><li>Exercício técnico</li><li>Sequência real (SECOM) + demonstração sintética</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/10-advanced/092-real-time-erp-ot-anomaly-detection">Pasta do projeto no GitHub</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/projetos/10-advanced/092-real-time-erp-ot-anomaly-detection/main.py">Código Python</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/projetos/10-advanced/092-real-time-erp-ot-anomaly-detection/README.md">Documentação</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><a href="/cases/advanced/091/"><span class="small muted">Anterior</span>#091 Motor End-to-End de Governança e Risco de Fornecedores</a><a class="next" href="/cases/advanced/093/"><span class="small muted">Próximo</span>#093 Plataforma IA de Mapeamento de Competências Técnicas</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>

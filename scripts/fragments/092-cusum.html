@@ -1,0 +1,39 @@
+<div class="ls" id="ar" data-state="loading">
+<section class="ls-section" aria-labelledby="ar-title">
+  <h2 id="ar-title">CUSUM com ARL medido: quanto tempo leva para perceber que a taxa de falhas mudou</h2>
+  <p class="ls-lede">Um detector de anomalias só vale pelo equilíbrio entre dois números: quantas peças passam até o primeiro alarme falso, e quantas até perceber uma mudança real. A página mede os dois por simulação, o comprimento médio de sequência (ARL). Depois aplica o CUSUM à sequência real de aprovações e reprovações de uma linha de semicondutores, onde a taxa de falhas mudou de patamar.</p>
+  <dl class="ls-kpis">
+    <div><dt>Peças até detectar a duplicação da taxa: CUSUM / carta p diária</dt><dd data-k="arl2">—</dd></div>
+    <div><dt>Mudança de patamar estimada</dt><dd data-k="cp">—</dd></div>
+    <div><dt>Atraso do CUSUM para detectar a melhora</dt><dd data-k="delay">—</dd></div>
+    <div><dt>ARL até o falso alarme com a dispersão real (meta 500)</dt><dd data-k="arl0">—</dd></div>
+  </dl>
+  <p class="ls-note" id="ar-kpi-note">Carregando a sequência…</p>
+  <p class="ls-note" id="ar-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="ar-chart-title">
+  <h2 id="ar-chart-title">Os dois CUSUM na sequência real</h2>
+  <figure class="ls-chart"><svg id="ar-chart" viewBox="0 0 760 300" role="img" aria-labelledby="ar-chart-cap"></svg>
+    <figcaption id="ar-chart-cap">Estatística dos CUSUM de Bernoulli, entidade a entidade, dividida pelo limiar h de cada um: o alarme dispara em 1. Em azul, o CUSUM para queda da taxa, com a referência das 300 primeiras entidades, até o primeiro alarme. Em âmbar, o CUSUM para alta, com nova referência estimada nas 300 entidades seguintes. A estatística volta a zero depois de cada alarme.</figcaption></figure>
+  <p class="ls-note" id="ar-chart-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="ar-res-title">
+  <h2 id="ar-res-title">Comprimento médio de sequência por detector</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="ARL"><table class="ls-table" id="ar-table"><caption>Entidades até o primeiro alarme (média de 2.000 simulações) com a taxa verdadeira em múltiplos da taxa de referência</caption></table></div>
+  <p class="ls-note" id="ar-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="ar-method-title">
+  <h2 id="ar-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: SECOM (UCI nº 179, CC BY 4.0), 1.567 entidades em ordem de horário, com resultado passa ou falha. A taxa de referência e a correlação diária vêm desses dados, a mesma base do <a href="/cases/015/">projeto #015</a>.</li>
+    <li>CUSUM de Bernoulli (Reynolds e Stoumbos, 1999), ajustado para detectar a duplicação da taxa. EWMA de Bernoulli com λ = 0,05. Carta p diária com 3σ e com o múltiplo de σ ajustado para o mesmo alarme falso. Os limiares h são calibrados por bisseção com números aleatórios comuns para ARL₀ de 500 entidades. A carta p só alarma no fim do dia, então conta o dia inteiro.</li>
+    <li>A dispersão real é simulada com dias de cerca de 18 entidades que compartilham uma taxa beta com a correlação estimada (ρ). A mudança de patamar é estimada por segmentação ótima da sequência binária (programação dinâmica, penalidade BIC, segmentos de pelo menos 30 entidades).</li>
+    <li>O projeto original trata anomalias de ERP e OT; aqui o fluxo monitorado é a reprovação em teste, o caso de produção mais comum para detecção sequencial.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_secom.py --verify
+python scripts/build_quality_9b.py 092</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/quality/spc.py">Código em quality/spc.py</a> · <a href="/data/quality-9b.json">Resultados em JSON</a></details>
+</section>
+</div>

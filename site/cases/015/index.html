@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/eda/">Análise exploratória</a></li><li aria-current="page">#015</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,19 +26,59 @@
   <p class="kicker">Industrial · Análise exploratória · Projeto #015</p>
   <h1>Auditorias de Qualidade de Lotes e Fornecedores</h1>
   <p class="lede">Distribuição de notas de inspeção técnica de recebimento (IQF) e dispersão de não-conformidades.</p>
-  <div class="note"><strong>Dados integralmente sintéticos.</strong> O estudo utiliza código executado de verdade; não representa desempenho industrial observado, dados externos nem impactos causais comprovados. A visualização Plotly depende de conexão com a CDN do Plotly.</div>
+  <div class="note"><strong>Dados reais e sintéticos, separados.</strong> As cartas de controle usam o resultado de teste real de 1.567 entidades de uma linha de semicondutores (SECOM, UCI, CC BY 4.0, 2008). A auditoria original, mais abaixo, usa DADOS 100% SINTÉTICOS.</div>
 </section>
+<div class="wrap"><div class="ls" id="qc" data-state="loading">
+<section class="ls-section" aria-labelledby="qc-title">
+  <h2 id="qc-title">Carta p numa linha real de semicondutores: quando o modelo binomial subestima a variação</h2>
+  <p class="ls-lede">A carta p supõe que cada peça falha de forma independente, com a mesma probabilidade. Se as falhas vêm em grupos (um lote de material, um ajuste de máquina), os limites ficam estreitos demais e a carta dispara alarmes falsos. A página testa essa hipótese em 1.567 entidades de produção reais, com resultado de teste e horário, durante três meses de 2008.</p>
+  <dl class="ls-kpis">
+    <div><dt>Taxa média de falha</dt><dd data-k="pbar">—</dd></div>
+    <div><dt>Correlação entre peças do mesmo dia (beta-binomial)</dt><dd data-k="rho">—</dd></div>
+    <div><dt>Chance de um dia típico ter 3 ou mais falhas: binomial / beta-binomial</dt><dd data-k="tail">—</dd></div>
+    <div><dt>Dias acima do limite: carta p / carta p′ de Laney</dt><dd data-k="sig">—</dd></div>
+  </dl>
+  <p class="ls-note" id="qc-kpi-note">Carregando a produção…</p>
+  <p class="ls-note" id="qc-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="qc-chart-title">
+  <h2 id="qc-chart-title">Fração diária de falhas e limites de controle</h2>
+  <figure class="ls-chart"><svg id="qc-chart" viewBox="0 0 760 300" role="img" aria-labelledby="qc-chart-cap"></svg>
+    <figcaption id="qc-chart-cap">Fração de entidades reprovadas por dia, com o limite superior da carta p (3σ binomial) e o da carta p′ de Laney, que corrige a dispersão extra. Os limites variam porque o número de entidades por dia vai de 1 a 62.</figcaption></figure>
+</section>
+
+<section class="ls-section" aria-labelledby="qc-res-title">
+  <h2 id="qc-res-title">Testes de independência e dispersão</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Testes"><table class="ls-table" id="qc-table"><caption>O que cada teste mede e o resultado no período inteiro e depois da mudança de patamar de 21/08/2008</caption></table></div>
+  <p class="ls-note" id="qc-note"></p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Taxa por mês"><table class="ls-table" id="qc-month"><caption>Entidades e taxa de falha por mês</caption></table></div>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="qc-method-title">
+  <h2 id="qc-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: SECOM (McCann e Johnston, 2008; UCI nº 179, CC BY 4.0), resultado do teste interno (passa ou falha) e horário de 1.567 entidades de uma linha de semicondutores, de 19/07 a 17/10/2008. O arquivo tem o mesmo blob git em dois espelhos independentes, e as contagens conferem com a ficha da UCI. As 590 variáveis de sensores da base não são usadas aqui.</li>
+    <li>Subgrupo é o dia de produção. A beta-binomial é ajustada por máxima verossimilhança e testada contra a binomial pela razão de verossimilhanças. Como o parâmetro está na fronteira (correlação zero), a referência é a mistura meio a meio de χ²₀ e χ²₁. A carta p′ de Laney escala os limites pelo desvio dos escores z, estimado pela amplitude móvel média dividida por 1,128.</li>
+    <li>O teste de sequências de Wald–Wolfowitz usa a ordem das entidades: menos sequências que o esperado indicam falhas agrupadas.</li>
+    <li>Capacidade (Cp, Cpk) não é calculada: a base pública não traz limites de especificação, e inventá-los tornaria o índice uma escolha, não uma medida.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_secom.py --verify
+python scripts/build_quality_9b.py 015</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/quality/spc.py">Código em quality/spc.py</a> · <a href="https://archive.ics.uci.edu/dataset/179/secom">Base na UCI</a> · <a href="/data/quality-9b.json">Resultados em JSON</a></details>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><h2>Problema</h2><p>Medir qualidade de fornecedores e lotes de componentes.</p><h2>Metodologia</h2><p>Taxa ponderada de defeitos por unidade inspecionada e Pareto por fornecedor.</p><h2>Resultados reproduzíveis do dataset</h2><dl class="metrics"><div><dt>batches</dt><dd>180</dd></div><div><dt>defects</dt><dd>1172</dd></div><div><dt>inspected</dt><dd>30.882</dd></div><div><dt>weighted defect rate pct</dt><dd>3,79</dd></div></dl><h2>Gráfico gerado por Seaborn / Matplotlib</h2><img alt="Gráfico descritivo #015 calculado a partir dos dados sintéticos" loading="lazy" src="chart.svg"/><a class="btn" href="interactive.html">Abrir gráfico interativo Plotly ↗</a><a class="btn" href="metrics.json">Métricas estruturadas (JSON) ↗</a><h2>Interpretação</h2><p>Não substituir taxa ponderada por média de percentuais de lotes desiguais.</p><h2>Decisão possível</h2><p>Focar inspeções nos grupos prioritários após ajuste de mix e amostragem.</p><h2>Código, notebook e origem dos dados</h2><footer>Gabriel Duarte · EDA industrial e Motorsport · 2026 · Dados sintéticos</footer></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #015</li><li>Análise exploratória</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #015</li><li>Análise exploratória</li><li>Exercício técnico</li><li>Teste real (SECOM) + auditoria sintética</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/02-eda/015-component-quality-audit-ratings-eda">Pasta do projeto no GitHub</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/analytics_eda/data/015.csv">Dataset sintético</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/analytics_eda/notebooks/015.ipynb">Notebook Jupyter</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><a href="/cases/014/"><span class="small muted">Anterior</span>#014 Benchmarks de Telemetria e Tempos de Volta (Motorsport)</a><a class="next" href="/cases/016/"><span class="small muted">Próximo</span>#016 Telemetria de Pit-Stop e Troca Rápida de Ferramenta (SMED)</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>
