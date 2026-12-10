@@ -1186,6 +1186,11 @@ REAL_SECTIONS = {
                  "(Online Retail II, UCI, CC BY 4.0) com erros simulados. A demonstração original, mais abaixo, usa "
                  "dados exclusivamente SINTÉTICOS.",
          "fact": "Faturas reais (UCI) + erros simulados"},
+    22: {"fragment": ROOT / "scripts" / "fragments" / "022-residual.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> A depreciação é estimada em cerca de 41 mil anúncios "
+                 "reais de usados nos EUA (Cars.com, 2026; só coeficientes são publicados) e a perda de bateria em células "
+                 "reais da NASA (CC BY 4.0). A regressão original, mais abaixo, usa dados sintéticos.",
+         "fact": "Anúncios reais (Cars.com) + células reais (NASA) + regressão sintética"},
     103: {"fragment": ROOT / "scripts" / "fragments" / "103-calibration.html",
           "note": "<strong>Dados reais, sem vídeo onboard.</strong> A calibração usa as fotos reais de tabuleiro de um par "
                   "estéreo que acompanham o OpenCV (Apache 2.0). Vídeo onboard da F1 continua indisponível, como explica "

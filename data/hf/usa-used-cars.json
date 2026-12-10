@@ -1,0 +1,21 @@
+{
+  "repo_id": "KTHESAT/usa-used-car-market-cars-com",
+  "title": "Anúncios de carros usados nos EUA (Cars.com, cerca de 1,6 milhão, coletados em 2026) com ano, quilometragem, preço pedido, combustível e VIN",
+  "projects": [
+    22
+  ],
+  "license": "CC BY 4.0 (declarada pelo publicador)",
+  "license_note": "Coleta de anúncios de terceiros publicada por uma empresa de dados; não redistribuído, o site publica só coeficientes e estatísticas agregadas por modelo.",
+  "redistribute": false,
+  "source": {
+    "original": "https://www.cars.com (anúncios de concessionárias)",
+    "citation": "AutoMarketAPI (KTHESAT STUDIO). USA Used Car Market Dataset (Cars.com listings), Hugging Face, 2026"
+  },
+  "include": [
+    "usa_used_cars_carscom_1_6m.parquet"
+  ],
+  "revision": "fc92bc41c606281fe164679f971aab4189cffcc7",
+  "tree_sha256": "2217fdf6f90ade8d0c0bb5e86e8e602421dceea4ef91e4b4cc4d25891cf32962",
+  "n_files": 1,
+  "bytes": 138627019
+}
