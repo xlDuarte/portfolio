@@ -115,7 +115,7 @@ Avaliados e não adotados: Azure Functions 2021 (RAR, sem descompactador aqui) e
 
 | Manifesto | Origem | Projetos | Licença | Situação |
 |---|---|---|---|---|
-| `data/online-retail/manifest.json` | UCI nº 502 (Chen, 2019), pelo espelho [michaelmallari/online-retail-ii](https://huggingface.co/datasets/michaelmallari/online-retail-ii) @ `433602b`; contagem conferida com `attik/Online-Retail-II-UCI` @ `0b3df9f` | #039, #081, #084 | CC BY 4.0 | Pasta de trabalho de 46 MB em cache local; tabela de faturas limpa versionada (565 kB) com cada etapa de limpeza contada |
+| `data/online-retail/manifest.json` | UCI nº 502 (Chen, 2019), pelo espelho [michaelmallari/online-retail-ii](https://huggingface.co/datasets/michaelmallari/online-retail-ii) @ `433602b`; contagem conferida com `attik/Online-Retail-II-UCI` @ `0b3df9f` | #039, #081, #084, #088 | CC BY 4.0 | Pasta de trabalho de 46 MB em cache local; tabela de faturas limpa versionada (565 kB) com cada etapa de limpeza contada |
 
 ## Fase 9b, controle estatístico
 
@@ -172,6 +172,10 @@ Avaliados e não adotados: Telco Customer Churn da IBM (empresa fictícia, não 
 ## Fase 9g, prazo de entrega
 
 Nenhum dado novo: o #030 usa os pedidos da Olist do manifesto `data/hf/olist.json` (só baixado; o site publica agregados).
+
+## Fase 9h, estornos
+
+Nenhum dado novo: o #088 usa as linhas da planilha Online Retail II já conferida em `data/online-retail/manifest.json` (cache local de 46 MB; o site publica agregados).
 
 ## Adicionar um dataset
 

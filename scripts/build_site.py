@@ -1206,6 +1206,11 @@ REAL_SECTIONS = {
                  "95 mil pedidos reais da Olist (2017–2018; só agregados são publicados). A regressão original, mais "
                  "abaixo, usa dados sintéticos.",
          "fact": "Pedidos reais (Olist) + regressão sintética"},
+    88: {"fragment": ROOT / "scripts" / "fragments" / "088-refunds.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> A conciliação e a provisão usam as linhas reais de "
+                 "fatura e de nota de crédito (Online Retail II, UCI, CC BY 4.0). A demonstração original, mais abaixo, "
+                 "usa dados exclusivamente SINTÉTICOS.",
+         "fact": "Faturas e notas de crédito reais (UCI)"},
     103: {"fragment": ROOT / "scripts" / "fragments" / "103-calibration.html",
           "note": "<strong>Dados reais, sem vídeo onboard.</strong> A calibração usa as fotos reais de tabuleiro de um par "
                   "estéreo que acompanham o OpenCV (Apache 2.0). Vídeo onboard da F1 continua indisponível, como explica "
