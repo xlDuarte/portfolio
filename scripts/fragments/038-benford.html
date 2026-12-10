@@ -1,0 +1,48 @@
+<div class="ls" id="bf" data-state="loading">
+<section class="ls-section" aria-labelledby="bf-title">
+  <h2 id="bf-title">Lei de Benford num livro real de vendas: a anomalia que o teste acha não é fraude</h2>
+  <p class="ls-lede">Valores que variam por várias ordens de grandeza tendem a começar pelo dígito 1 em 30 % dos casos, e pelo 9 em menos de 5 %. Quando um livro contábil foge dessa distribuição, o auditor vai olhar. A página aplica os testes de dígitos de Nigrini a 36.594 faturas reais de uma atacadista. Depois rastreia a anomalia até a causa e mede, com manipulações simuladas sobre o livro real, quantos lançamentos falsos o teste consegue ver.</p>
+  <dl class="ls-kpis">
+    <div><dt>Desvio médio do primeiro dígito (MAD)</dt><dd data-k="mad">—</dd></div>
+    <div><dt>Faturas que começam com 3: observado / esperado</dt><dd data-k="three">—</dd></div>
+    <div><dt>Excesso de faturas logo acima de £ 300: Reino Unido / outros países</dt><dd data-k="bunch">—</dd></div>
+    <div><dt>Faturas falsas abaixo de £ 1.000 detectadas com 100 % de chance</dt><dd data-k="power">—</dd></div>
+  </dl>
+  <p class="ls-note" id="bf-kpi-note">Carregando as faturas…</p>
+  <p class="ls-note" id="bf-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="bf-digit-title">
+  <h2 id="bf-digit-title">Primeiro dígito: observado e Benford</h2>
+  <figure class="ls-chart"><svg id="bf-digit" viewBox="0 0 760 260" role="img" aria-labelledby="bf-digit-cap"></svg>
+    <figcaption id="bf-digit-cap">Proporção de faturas por primeiro dígito, para faturas de £ 10 ou mais, e a proporção prevista pela lei de Benford.</figcaption></figure>
+</section>
+
+<section class="ls-section" aria-labelledby="bf-bunch-title">
+  <h2 id="bf-bunch-title">A causa: faturas empilhadas logo acima de £ 300</h2>
+  <figure class="ls-chart"><svg id="bf-bunch" viewBox="0 0 760 280" role="img" aria-labelledby="bf-bunch-cap"></svg>
+    <figcaption id="bf-bunch-cap">Número de faturas de clientes do Reino Unido por faixa de £ 10, de £ 150 a £ 550, e a densidade contrafactual: um polinômio ajustado fora da janela de £ 290 a £ 340.</figcaption></figure>
+  <p class="ls-note" id="bf-bunch-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="bf-res-title">
+  <h2 id="bf-res-title">Testes e poder de detecção</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Testes de dígitos"><table class="ls-table" id="bf-table"><caption>Testes de dígitos no livro inteiro e sem a janela de £ 290 a £ 340</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Poder"><table class="ls-table" id="bf-power"><caption>Manipulação simulada: faturas falsas de £ 950 a £ 999 (abaixo de um limite de aprovação de £ 1.000) somadas ao livro real; chance de detecção em 100 repetições</caption></table></div>
+  <p class="ls-note" id="bf-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="bf-method-title">
+  <h2 id="bf-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: Online Retail II (UCI nº 502, CC BY 4.0), total de cada fatura de cliente identificado, sem frete e taxas, de dezembro de 2009 a dezembro de 2011 (a limpeza está no <a href="/cases/classification/039/">projeto #039</a>). Faturas abaixo de £ 10 ficam fora dos testes de dígitos, como recomenda Nigrini.</li>
+    <li>Conformidade pelo MAD, com os limites de Nigrini (2012). O χ² é mostrado, mas rejeita qualquer desvio com dezenas de milhares de valores.</li>
+    <li>Excesso de massa no limiar pelo método de Kleven (2016): o polinômio de grau 5 é ajustado fora da janela e comparado com a contagem dentro dela. Os limiares de placebo vão de £ 150 a £ 1.500 de £ 50 em £ 50.</li>
+    <li>O limite de aprovação de £ 1.000 e as faturas falsas são simulados; o livro em que elas entram é real. O critério de detecção abaixo do limite é o percentil 95 do excesso nos limiares de placebo do próprio livro.</li>
+    <li>A causa do degrau em £ 300 é uma hipótese: o padrão é o de um benefício ganho a partir desse valor, como frete grátis, só para o Reino Unido. A política comercial da empresa não está na base.</li>
+    <li>O projeto original prevê também redes de fornecedores; a base pública não tem fornecedores, só clientes.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_online_retail.py --verify
+python scripts/build_business_9d.py 038</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/adoption/audit.py">Código em adoption/audit.py</a> · <a href="/data/business-9d.json">Resultados em JSON</a></details>
+</section>
+</div>
