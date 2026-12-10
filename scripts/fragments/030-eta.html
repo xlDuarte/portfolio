@@ -1,0 +1,52 @@
+<div class="ls" id="et" data-state="loading">
+<section class="ls-section" aria-labelledby="et-title">
+  <h2 id="et-title">Prazo de entrega prometido: quanto prometer para cumprir 95 % das vezes</h2>
+  <p class="ls-lede">Quem vende online escolhe um prazo para mostrar ao cliente. Prometer pouco gera atraso; prometer muito perde a venda. A página usa cerca de 95 mil pedidos reais da Olist, de 2017 e 2018, com a data que a loja prometeu e a data em que o pedido chegou. Treina um modelo de quantis, testa em seis meses que ele não viu e compara com o prazo da própria Olist. Mede também se um limite com garantia de cobertura de 95 % se mantém quando o ritmo das entregas muda.</p>
+  <dl class="ls-kpis">
+    <div><dt>Prazo da Olist: entregas no prazo / prazo médio prometido (teste)</dt><dd data-k="olist">—</dd></div>
+    <div><dt>Mesmo índice de pontualidade com o modelo: prazo médio menor em</dt><dd data-k="gap">—</dd></div>
+    <div><dt>Cobertura com alvo de 95 %: fixo / janela móvel</dt><dd data-k="cov">—</dd></div>
+    <div><dt>Pior mês do limite fixo</dt><dd data-k="worst">—</dd></div>
+  </dl>
+  <p class="ls-note" id="et-kpi-note">Carregando os pedidos…</p>
+  <p class="ls-note" id="et-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="et-front-title">
+  <h2 id="et-front-title">Pontualidade contra tamanho do prazo</h2>
+  <figure class="ls-chart"><svg id="et-front" viewBox="0 0 760 300" role="img" aria-labelledby="et-front-cap"></svg>
+    <figcaption id="et-front-cap">Para cada taxa de entregas no prazo, o prazo médio que seria preciso prometer: somando um número fixo de dias à data da Olist ou ao quantil de 90 % do modelo. Pedidos de março a agosto de 2018; o deslocamento é escolhido nos próprios dados de teste, então a curva mede quem ordena melhor o risco, não uma regra pronta.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Diferença de prazo"><table class="ls-table" id="et-gaps"><caption>Prazo médio do modelo menos o da Olist, para a mesma pontualidade (bootstrap por semana de compra)</caption></table></div>
+  <p class="ls-note" id="et-front-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="et-cov-title">
+  <h2 id="et-cov-title">A garantia de 95 % sob mudança de ritmo</h2>
+  <figure class="ls-chart"><svg id="et-week" viewBox="0 0 760 300" role="img" aria-labelledby="et-week-cap"></svg>
+    <figcaption id="et-week-cap">Fração de pedidos entregues dentro do limite, por semana de compra. A linha tracejada é o alvo de 95 %. A janela móvel e o método adaptativo só aprendem com um pedido quando ele é entregue, como aconteceria em produção.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Métodos conformes"><table class="ls-table" id="et-methods"><caption>Limites conformes com alvo de 95 %, teste de março a agosto de 2018</caption></table></div>
+  <p class="ls-note" id="et-methods-note"></p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Sensibilidade do passo"><table class="ls-table" id="et-sens"><caption>Método adaptativo: sensibilidade ao passo (calculada depois de ver o resultado principal)</caption></table></div>
+  <p class="ls-note" id="et-sens-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="et-reg-title">
+  <h2 id="et-reg-title">Cobertura por região do cliente</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Cobertura por região"><table class="ls-table" id="et-reg"><caption>Entregas dentro do prazo ou do limite, por região do cliente</caption></table></div>
+  <p class="ls-note" id="et-reg-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="et-method-title">
+  <h2 id="et-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: Brazilian E-Commerce Public Dataset by Olist (Kaggle, CC BY-NC-SA 4.0), por um espelho no Hugging Face fixado por commit e conferido com um segundo espelho. A licença não comercial e o tamanho fazem os arquivos só serem baixados; o site publica agregados. Entram pedidos entregues de um único vendedor (95.195 de 99.441); a data de compra, a data prometida e a data de entrega vêm da tabela de pedidos.</li>
+    <li>Divisão no tempo: treino com compras de 2017, calibração com janeiro e fevereiro de 2018, teste de março a agosto de 2018. As variáveis só usam o que se sabe na compra: estados e regiões, frete, peso, volume, preço, itens, categoria, dia e hora, o prazo da própria Olist e o histórico do vendedor, calculado só com pedidos já entregues antes da compra.</li>
+    <li>Modelo: boosting por histograma com perda quantílica no logaritmo do prazo (quantis de 50 % e 90 %). Limite conforme unilateral: o quantil de 90 % mais o quantil corrigido dos resíduos de calibração (Romano, Patterson e Candès, 2019). A janela móvel recalcula esse quantil com as 2.000 últimas entregas. O método adaptativo (Gibbs e Candès, 2021) ajusta o nível a cada entrega observada, com passo de 0,005 fixado antes do teste. Quando o nível cai abaixo do mínimo, o limite vira o maior resíduo, porque uma promessa precisa ser uma data.</li>
+    <li>Censura: 1,4 % dos pedidos comprados no período de teste ainda não tinham sido entregues quando a base termina (17/10/2018) e ficam de fora. Como são os mais demorados, a cobertura dos últimos meses está um pouco otimista. A data da Olist conta como cumprida se a entrega ocorre até o fim daquele dia.</li>
+    <li>O prazo prometido também muda o comportamento do cliente e da operação; aqui ele é tratado só como previsão. Não há custo de atraso nem de venda perdida na base, então a página não escolhe a taxa de pontualidade ideal.</li>
+    <li>A regressão original, mais abaixo, usa dados sintéticos.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch olist
+python scripts/build_eta_9g.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/eta/conformal.py">Código em eta/</a> · <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Olist no Kaggle</a> · <a href="/data/eta-9g.json">Resultados em JSON</a></details>
+</section>
+</div>
