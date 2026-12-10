@@ -1191,6 +1191,16 @@ REAL_SECTIONS = {
                  "reais de usados nos EUA (Cars.com, 2026; só coeficientes são publicados) e a perda de bateria em células "
                  "reais da NASA (CC BY 4.0). A regressão original, mais abaixo, usa dados sintéticos.",
          "fact": "Anúncios reais (Cars.com) + células reais (NASA) + regressão sintética"},
+    40: {"fragment": ROOT / "scripts" / "fragments" / "040-default.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> A probabilidade de inadimplência é modelada e "
+                 "calibrada em 30 mil titulares reais de cartão (Taiwan, UCI, CC BY 4.0). O classificador original, mais "
+                 "abaixo, usa dados exclusivamente SINTÉTICOS.",
+         "fact": "Clientes reais (UCI Taiwan) + classificador sintético"},
+    32: {"fragment": ROOT / "scripts" / "fragments" / "032-approval.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> As regras de aprovação são comparadas em 1.000 "
+                 "créditos reais com a matriz de custos da UCI (Statlog German Credit, CC BY 4.0); as taxas de maus da "
+                 "carteira são cenários. O classificador original, mais abaixo, usa dados exclusivamente SINTÉTICOS.",
+         "fact": "Créditos reais (Statlog) + cenários de prevalência + classificador sintético"},
     103: {"fragment": ROOT / "scripts" / "fragments" / "103-calibration.html",
           "note": "<strong>Dados reais, sem vídeo onboard.</strong> A calibração usa as fotos reais de tabuleiro de um par "
                   "estéreo que acompanham o OpenCV (Apache 2.0). Vídeo onboard da F1 continua indisponível, como explica "
