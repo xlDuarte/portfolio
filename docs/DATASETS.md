@@ -36,7 +36,7 @@ O cartão do `tanganke/gtsrb` declara 26.640 imagens de treino, menos que as 39.
 
 | Manifesto | Repositório no Hub | Projetos | Licença | Situação |
 |---|---|---|---|---|
-| `olist` | [bulutttt/olist-raw-data](https://huggingface.co/datasets/bulutttt/olist-raw-data) (pedidos, clientes, vendedores, itens, produtos) | #019, #013, #067, #030 | CC BY-NC-SA 4.0 (original: Olist no Kaggle) | Não versionar; o site publica só agregados. Mesmo SHA-256 dos cinco arquivos em `aviahYadler/Olist_Ecommerce_Dataset`, outra cópia do original |
+| `olist` | [bulutttt/olist-raw-data](https://huggingface.co/datasets/bulutttt/olist-raw-data) (pedidos, clientes, vendedores, itens, produtos, avaliações) | #019, #013, #067, #030, #031 | CC BY-NC-SA 4.0 (original: Olist no Kaggle) | Não versionar; o site publica só agregados. Mesmo SHA-256 dos seis arquivos em `aviahYadler/Olist_Ecommerce_Dataset`, outra cópia do original |
 
 Na fase 7a, o ambiente do Claude alcançou o Hub diretamente: a fixação e o download rodaram ali, e o workflow continua valendo para o CI. As vendas de peças da mesma fase (`carparts`, pacote R expsmooth) não vêm do Hub: ficam versionadas em `data/carparts/`, com manifesto próprio ([método](physics/OPERATIONS.md)).
 
@@ -176,6 +176,10 @@ Nenhum dado novo: o #030 usa os pedidos da Olist do manifesto `data/hf/olist.jso
 ## Fase 9h, estornos
 
 Nenhum dado novo: o #088 usa as linhas da planilha Online Retail II já conferida em `data/online-retail/manifest.json` (cache local de 46 MB; o site publica agregados).
+
+## Fase 9i, churn de vendedores
+
+O #031 usa o manifesto `data/hf/olist.json`, que passou a incluir `olist_order_reviews_dataset.csv`. Esse arquivo tem o mesmo SHA-256 (`012b61c7…`) no espelho independente `aviahYadler/Olist_Ecommerce_Dataset`. O manifesto foi refixado com 6 arquivos e continua só baixado.
 
 ## Adicionar um dataset
 

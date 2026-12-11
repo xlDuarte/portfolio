@@ -1211,6 +1211,11 @@ REAL_SECTIONS = {
                  "fatura e de nota de crédito (Online Retail II, UCI, CC BY 4.0). A demonstração original, mais abaixo, "
                  "usa dados exclusivamente SINTÉTICOS.",
          "fact": "Faturas e notas de crédito reais (UCI)"},
+    31: {"fragment": ROOT / "scripts" / "fragments" / "031-churn.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> A análise de sobrevivência usa a atividade real dos "
+                 "3.053 vendedores da Olist (2016–2018; só coeficientes e agregados são publicados). A classificação "
+                 "original, mais abaixo, usa dados exclusivamente SINTÉTICOS.",
+         "fact": "Vendedores reais (Olist) + classificador sintético"},
     103: {"fragment": ROOT / "scripts" / "fragments" / "103-calibration.html",
           "note": "<strong>Dados reais, sem vídeo onboard.</strong> A calibração usa as fotos reais de tabuleiro de um par "
                   "estéreo que acompanham o OpenCV (Apache 2.0). Vídeo onboard da F1 continua indisponível, como explica "
