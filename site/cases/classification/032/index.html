@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/classification/">Classificação</a></li><li aria-current="page">#032</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,19 +26,68 @@
   <p class="kicker">Industrial · Classificação · Projeto #032</p>
   <h1>Aprovação Automatizada de Crédito para Fornecedores</h1>
   <p class="lede">Classificação de limites comerciais e adiantamentos na cadeia de suprimentos.</p>
-  <div class="note">Rótulos e observações inteiramente sintéticos, sem métricas industriais reais e sem decisões automatizadas.</div>
+  <div class="note"><strong>Dados reais e sintéticos, separados.</strong> As regras de aprovação são comparadas em 1.000 créditos reais com a matriz de custos da UCI (Statlog German Credit, CC BY 4.0); as taxas de maus da carteira são cenários. O classificador original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</div>
 </section>
+<div class="wrap"><div class="ls" id="ap" data-state="loading">
+<section class="ls-section" aria-labelledby="ap-title">
+  <h2 id="ap-title">Aprovação de crédito com custo assimétrico: o limiar certo vem da matriz de custos, não da acurácia</h2>
+  <p class="ls-lede">Aprovar um mau pagador custa muito mais que recusar um bom. Nos 1.000 créditos reais do conjunto Statlog, a documentação da UCI fixa essa razão em 5 para 1. A página compara regras de aprovação pelo custo médio por solicitante, em 100 rodadas de validação cruzada. Depois mostra o erro que mais pesa na prática: a amostra tem maus pagadores sobrerrepresentados, e uma regra calibrada nela, aplicada a uma carteira com menos maus, recusa bons clientes demais.</p>
+  <dl class="ls-kpis">
+    <div><dt>Custo por solicitante: limiar de 0,5 / limiar de Bayes (1/6)</dt><dd data-k="cost">—</dd></div>
+    <div><dt>Recusar todo mundo custa</dt><dd data-k="none">—</dd></div>
+    <div><dt>Custo do limiar ajustado por CV menos o de Bayes</dt><dd data-k="tuned">—</dd></div>
+    <div><dt>Com 5 % de maus na carteira: aprovação sem correção / com correção</dt><dd data-k="shift">—</dd></div>
+  </dl>
+  <p class="ls-note" id="ap-kpi-note">Carregando os créditos…</p>
+  <p class="ls-note" id="ap-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="ap-curve-title">
+  <h2 id="ap-curve-title">Custo médio por limiar</h2>
+  <figure class="ls-chart"><svg id="ap-curve" viewBox="0 0 760 300" role="img" aria-labelledby="ap-curve-cap"></svg>
+    <figcaption id="ap-curve-cap">Custo médio por solicitante quando se recusa todo crédito com probabilidade de mau acima do limiar, com probabilidades fora da amostra (média de 20 repetições de 5 dobras). Linhas horizontais: aprovar todos e recusar todos.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Regras de aprovação"><table class="ls-table" id="ap-rules"><caption>Regras de aprovação em 100 rodadas de validação cruzada (20 × 5 dobras)</caption></table></div>
+  <p class="ls-note" id="ap-rules-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="ap-shift-title">
+  <h2 id="ap-shift-title">A taxa de maus da carteira muda o limiar</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Correção da prevalência"><table class="ls-table" id="ap-shift"><caption>Custo e aprovação reponderados para outras taxas de maus pagadores (cenários)</caption></table></div>
+  <p class="ls-note" id="ap-shift-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="ap-age-title">
+  <h2 id="ap-age-title">Quem é aprovado</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Aprovação por idade"><table class="ls-table" id="ap-age"><caption>Regra de Bayes, por faixa de idade</caption></table></div>
+  <p class="ls-note" id="ap-age-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="ap-method-title">
+  <h2 id="ap-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: Statlog German Credit (Hofmann, 1994; UCI, CC BY 4.0), 1.000 créditos de um banco do sul da Alemanha, 700 bons e 300 maus, com 20 atributos e a matriz de custos da documentação (aprovar um mau custa 5; recusar um bom custa 1). O site da UCI não é alcançável daqui. O arquivo e a documentação vêm cada um de dois repositórios independentes no GitHub, fixados por commit, com o mesmo blob git.</li>
+    <li>Grömping (2019), ao publicar a versão corrigida South German Credit na UCI, mostrou que parte das tabelas de códigos da documentação está errada, que os maus pagadores foram fortemente sobreamostrados e que os créditos são de 1973 a 1975. Por isso a página não interpreta o significado dos atributos. O código de sexo e estado civil e o indicador de trabalhador estrangeiro, protegidos e com codificação errada, ficam fora do modelo.</li>
+    <li>Modelo: regressão logística com padronização e regularização escolhida por validação cruzada interna pela log-verossimilhança. Validação cruzada estratificada repetida (20 × 5 dobras). O limiar ajustado é escolhido dentro de cada treino, por uma segunda validação cruzada. As diferenças entre regras usam o teste t corrigido de Nadeau e Bengio para validação cruzada repetida.</li>
+    <li>Cenários de prevalência: cada mau pesa π/0,3 e cada bom (1−π)/0,7, e o limiar de Bayes passa a ser o que minimiza o custo para a taxa π. As taxas de 5 % a 20 % são hipóteses, não estimativas da carteira do banco, que a documentação não informa.</li>
+    <li>Só há créditos concedidos: os pedidos recusados na época não estão na base, e o desempenho em quem seria recusado não é observável (o problema da inferência sobre rejeitados).</li>
+    <li>A classificação original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_credit.py --verify
+python scripts/build_credit_9f.py 032</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/credit/decision.py">Código em credit/</a> · <a href="https://archive.ics.uci.edu/dataset/144/statlog+german+credit+data">UCI: Statlog German Credit</a> · <a href="https://archive.ics.uci.edu/dataset/573/south+german+credit">UCI: South German Credit</a> · <a href="/data/credit-9f.json">Resultados em JSON</a></details>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><section data-evidence><h2>Resultados calculados</h2><p class="small muted">Gerado pelo próprio código do projeto e salvo em <code>metrics.json</code> ao lado desta página.</p><dl class="metrics"><div><dt>Train rows</dt><dd>360</dd></div><div><dt>Calibration rows</dt><dd>120</dd></div><div><dt>Test rows</dt><dd>120</dd></div><div><dt>Positive test count</dt><dd>64</dd></div><div><dt>Threshold selected on calibration</dt><dd>0,350</dd></div><div><dt>Dummy ROC AUC</dt><dd>0,500</dd></div><div><dt>Logistic ROC AUC</dt><dd>0,738</dd></div><div><dt>Gradient boosting ROC AUC</dt><dd>0,648</dd></div><div><dt>Precisão média</dt><dd>0,653</dd></div></dl><h3>Matriz de confusão no teste</h3><div class="table-wrap"><table><tr><th></th><th class="r">Previsto 0</th><th class="r">Previsto 1</th></tr><tr><th>Real 0</th><td class="r num">17</td><td class="r num">39</td></tr><tr><th>Real 1</th><td class="r num">10</td><td class="r num">54</td></tr></table></div><ul><li><strong>Origem dos dados:</strong> synthetic deterministic generator, not real observations</li><li><strong>Controle de vazamento:</strong> preprocessing fit on train; threshold optimized on calibration; test untouched</li><li><strong>Limitação:</strong> synthetic generated labels; no external validation, production decisioning or measured impact</li></ul></section></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #032</li><li>Classificação</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #032</li><li>Classificação</li><li>Exercício técnico</li><li>Créditos reais (Statlog) + cenários de prevalência + classificador sintético</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/04-classification/032-vendor-b2b-credit-approval-classifier">Pasta do projeto no GitHub</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><a href="/cases/classification/031/"><span class="small muted">Anterior</span>#031 Predição de Churn em Contratos B2B Industriais</a><a class="next" href="/cases/classification/033/"><span class="small muted">Próximo</span>#033 Classificação de Risco de Contraparte e Compliance</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>

@@ -1,0 +1,30 @@
+{
+  "source": "Default of Credit Card Clients (Taiwan, 2005): 30.000 titulares de cartão, histórico de abril a setembro de 2005 e inadimplência em outubro de 2005",
+  "canonical_url": "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients",
+  "doi": "10.24432/C55S3H",
+  "citation": "I-C. Yeh, C-H. Lien. The comparisons of data mining techniques for the predictive accuracy of probability of default of credit card clients. Expert Systems with Applications 36 (2009) 2473–2480",
+  "license": "CC BY 4.0",
+  "mirror": "https://huggingface.co/datasets/Heizsenberg/Default-of-Credit-Card-Clients-raw",
+  "mirror_commit": "51b1cdf18e64bf7c058f7827266e31ea353c77ad",
+  "original_file": {
+    "name": "default_of_credit_card_clients.xls",
+    "sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933"
+  },
+  "cross_check": {
+    "mirror": "https://huggingface.co/datasets/xaitalk/credit-default-taiwan",
+    "commit": "5b45fc5ee4140082cf42c567c938f0dc4e5d1f6b",
+    "file": "credit_default_taiwan.csv",
+    "sha256": "e861c92020849229c5abb38057044bf956b01af080de056b5331ab93d25ecb91",
+    "result": "o cartão do segundo espelho declara para o .xls da UCI exatamente o SHA-256 do primeiro; todos os valores do CSV dele são iguais aos do .xls (exceto a coluna ID, que ele omite)"
+  },
+  "renamed": {
+    "PAY_0": "PAY_1",
+    "default payment next month": "default"
+  },
+  "files": {
+    "default_of_credit_card_clients.csv.gz": {
+      "sha256_uncompressed": "a65e70cc2cb52609552be33e8dfc6aa6e94e4fce7c4bc96a66bccf112c819fcc",
+      "rows": 30000
+    }
+  }
+}

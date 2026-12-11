@@ -36,7 +36,7 @@ O cartão do `tanganke/gtsrb` declara 26.640 imagens de treino, menos que as 39.
 
 | Manifesto | Repositório no Hub | Projetos | Licença | Situação |
 |---|---|---|---|---|
-| `olist` | [bulutttt/olist-raw-data](https://huggingface.co/datasets/bulutttt/olist-raw-data) (pedidos, clientes, vendedores, itens, produtos) | #019, #013, #067 | CC BY-NC-SA 4.0 (original: Olist no Kaggle) | Não versionar; o site publica só agregados. Mesmo SHA-256 dos cinco arquivos em `aviahYadler/Olist_Ecommerce_Dataset`, outra cópia do original |
+| `olist` | [bulutttt/olist-raw-data](https://huggingface.co/datasets/bulutttt/olist-raw-data) (pedidos, clientes, vendedores, itens, produtos, avaliações) | #019, #013, #067, #030, #031 | CC BY-NC-SA 4.0 (original: Olist no Kaggle) | Não versionar; o site publica só agregados. Mesmo SHA-256 dos seis arquivos em `aviahYadler/Olist_Ecommerce_Dataset`, outra cópia do original |
 
 Na fase 7a, o ambiente do Claude alcançou o Hub diretamente: a fixação e o download rodaram ali, e o workflow continua valendo para o CI. As vendas de peças da mesma fase (`carparts`, pacote R expsmooth) não vêm do Hub: ficam versionadas em `data/carparts/`, com manifesto próprio ([método](physics/OPERATIONS.md)).
 
@@ -115,7 +115,7 @@ Avaliados e não adotados: Azure Functions 2021 (RAR, sem descompactador aqui) e
 
 | Manifesto | Origem | Projetos | Licença | Situação |
 |---|---|---|---|---|
-| `data/online-retail/manifest.json` | UCI nº 502 (Chen, 2019), pelo espelho [michaelmallari/online-retail-ii](https://huggingface.co/datasets/michaelmallari/online-retail-ii) @ `433602b`; contagem conferida com `attik/Online-Retail-II-UCI` @ `0b3df9f` | #039, #081, #084 | CC BY 4.0 | Pasta de trabalho de 46 MB em cache local; tabela de faturas limpa versionada (565 kB) com cada etapa de limpeza contada |
+| `data/online-retail/manifest.json` | UCI nº 502 (Chen, 2019), pelo espelho [michaelmallari/online-retail-ii](https://huggingface.co/datasets/michaelmallari/online-retail-ii) @ `433602b`; contagem conferida com `attik/Online-Retail-II-UCI` @ `0b3df9f` | #039, #081, #084, #088 | CC BY 4.0 | Pasta de trabalho de 46 MB em cache local; tabela de faturas limpa versionada (565 kB) com cada etapa de limpeza contada |
 
 ## Fase 9b, controle estatístico
 
@@ -148,6 +148,38 @@ Avaliados e não adotados: Telco Customer Churn da IBM (empresa fictícia, não 
 | `Zhaosxian/SteelDefectX` e cópias | Sem cartão (README de 30 bytes) e sem origem declarada, apesar da etiqueta CC BY 4.0 |
 | `ybli/yolo-neu-det-*` | O repositório só aponta para um site externo de download |
 | Microestrutura metalográfica (#080) | Nenhum conjunto com origem e licença claras no Hub; o UHCS (NIST/CMU) segue como alvo, por outra via |
+
+## Fase 9e, valor residual de frota
+
+| Manifesto | Origem | Projetos | Licença | Situação |
+|---|---|---|---|---|
+| `data/hf/usa-used-cars.json` | Anúncios do Cars.com coletados em 17/10/2026, `KTHESAT/usa-used-car-market-cars-com` @ `fc92bc4` | #022 | CC BY 4.0 declarada; coleta de anúncios de terceiros | Só baixado (139 MB); o site publica coeficientes e médias |
+| `data/nasa-rw/manifest.json` | NASA Randomized Battery Usage (Zenodo 10.5281/zenodo.15277374), pelo espelho `bsebench-org/nasa-randomized-battery-usage-2014-raw` @ `54aeec8`; SHA-256 do Hub e MD5 do Zenodo conferidos | #022 | CC BY 4.0 | ZIPs só baixados (150 MB); tabela derivada versionada (11 kB) |
+
+## Fase 9f, crédito
+
+| Manifesto | Origem | Projetos | Licença | Situação |
+|---|---|---|---|---|
+| `data/credit-taiwan/manifest.json` | UCI Default of Credit Card Clients (doi:10.24432/C55S3H), .xls original em `Heizsenberg/Default-of-Credit-Card-Clients-raw` @ `51b1cdf`; conferido com `xaitalk/credit-default-taiwan` @ `5b45fc5` (mesmo SHA-256 declarado, mesmos valores) | #040 | CC BY 4.0 | Versionado (960 kB, CSV comprimido) |
+| `data/credit-german/manifest.json` | UCI Statlog German Credit (doi:10.24432/C5NC77): `german.data` em `WinVector/zmPDSwR` e `awslabs/sagemaker-explaining-credit-decisions`; `german.doc` em `IBM/probzelus` e `bayesnet/bnt`, mesmos blobs git | #032 | CC BY 4.0 | Versionado (84 kB) |
+
+**Avaliados e não adotados**
+
+| Repositório | Motivo |
+|---|---|
+| `AiresPucrs/german-credit-data` | Versão reduzida, com 9 atributos e rótulo em texto, sem a documentação nem a matriz de custos |
+
+## Fase 9g, prazo de entrega
+
+Nenhum dado novo: o #030 usa os pedidos da Olist do manifesto `data/hf/olist.json` (só baixado; o site publica agregados).
+
+## Fase 9h, estornos
+
+Nenhum dado novo: o #088 usa as linhas da planilha Online Retail II já conferida em `data/online-retail/manifest.json` (cache local de 46 MB; o site publica agregados).
+
+## Fase 9i, churn de vendedores
+
+O #031 usa o manifesto `data/hf/olist.json`, que passou a incluir `olist_order_reviews_dataset.csv`. Esse arquivo tem o mesmo SHA-256 (`012b61c7…`) no espelho independente `aviahYadler/Olist_Ecommerce_Dataset`. O manifesto foi refixado com 6 arquivos e continua só baixado.
 
 ## Adicionar um dataset
 

@@ -1186,6 +1186,36 @@ REAL_SECTIONS = {
                  "(Online Retail II, UCI, CC BY 4.0) com erros simulados. A demonstração original, mais abaixo, usa "
                  "dados exclusivamente SINTÉTICOS.",
          "fact": "Faturas reais (UCI) + erros simulados"},
+    22: {"fragment": ROOT / "scripts" / "fragments" / "022-residual.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> A depreciação é estimada em cerca de 41 mil anúncios "
+                 "reais de usados nos EUA (Cars.com, 2026; só coeficientes são publicados) e a perda de bateria em células "
+                 "reais da NASA (CC BY 4.0). A regressão original, mais abaixo, usa dados sintéticos.",
+         "fact": "Anúncios reais (Cars.com) + células reais (NASA) + regressão sintética"},
+    40: {"fragment": ROOT / "scripts" / "fragments" / "040-default.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> A probabilidade de inadimplência é modelada e "
+                 "calibrada em 30 mil titulares reais de cartão (Taiwan, UCI, CC BY 4.0). O classificador original, mais "
+                 "abaixo, usa dados exclusivamente SINTÉTICOS.",
+         "fact": "Clientes reais (UCI Taiwan) + classificador sintético"},
+    32: {"fragment": ROOT / "scripts" / "fragments" / "032-approval.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> As regras de aprovação são comparadas em 1.000 "
+                 "créditos reais com a matriz de custos da UCI (Statlog German Credit, CC BY 4.0); as taxas de maus da "
+                 "carteira são cenários. O classificador original, mais abaixo, usa dados exclusivamente SINTÉTICOS.",
+         "fact": "Créditos reais (Statlog) + cenários de prevalência + classificador sintético"},
+    30: {"fragment": ROOT / "scripts" / "fragments" / "030-eta.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> Prazos e limites conformes são estimados em cerca de "
+                 "95 mil pedidos reais da Olist (2017–2018; só agregados são publicados). A regressão original, mais "
+                 "abaixo, usa dados sintéticos.",
+         "fact": "Pedidos reais (Olist) + regressão sintética"},
+    88: {"fragment": ROOT / "scripts" / "fragments" / "088-refunds.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> A conciliação e a provisão usam as linhas reais de "
+                 "fatura e de nota de crédito (Online Retail II, UCI, CC BY 4.0). A demonstração original, mais abaixo, "
+                 "usa dados exclusivamente SINTÉTICOS.",
+         "fact": "Faturas e notas de crédito reais (UCI)"},
+    31: {"fragment": ROOT / "scripts" / "fragments" / "031-churn.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> A análise de sobrevivência usa a atividade real dos "
+                 "3.053 vendedores da Olist (2016–2018; só coeficientes e agregados são publicados). A classificação "
+                 "original, mais abaixo, usa dados exclusivamente SINTÉTICOS.",
+         "fact": "Vendedores reais (Olist) + classificador sintético"},
     103: {"fragment": ROOT / "scripts" / "fragments" / "103-calibration.html",
           "note": "<strong>Dados reais, sem vídeo onboard.</strong> A calibração usa as fotos reais de tabuleiro de um par "
                   "estéreo que acompanham o OpenCV (Apache 2.0). Vídeo onboard da F1 continua indisponível, como explica "
