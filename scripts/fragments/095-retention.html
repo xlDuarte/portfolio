@@ -1,0 +1,56 @@
+<div class="ls" id="rn" data-state="loading">
+<section class="ls-section" aria-labelledby="rn-title">
+  <h2 id="rn-title">Retenção de contas B2B: ponte de receita, quando uma conta está perdida e risco de parada</h2>
+  <p class="ls-lede">Os clientes do Online Retail II são lojistas que compram no atacado de um fornecedor britânico de presentes. É uma carteira B2B real, de compra recorrente, mas sem contrato assinado, então ninguém avisa que saiu. A página faz três perguntas. Quanto da receita de um ano se manteve no ano seguinte, e em que parte ela se perdeu. Depois de quantos dias de silêncio faz sentido dar uma conta como perdida. E se um escore de risco treinado em junho de 2010 acerta quem para de comprar em junho de 2011.</p>
+  <dl class="ls-kpis">
+    <div><dt>Receita mantida de um ano para o outro (NRR / GRR)</dt><dd data-k="nrr">—</dd></div>
+    <div><dt>Receita perdida com contas que pararam / que compraram menos</dt><dd data-k="loss">—</dd></div>
+    <div><dt>Contas dadas como perdidas após 90 dias que voltaram em 6 meses</dt><dd data-k="false">—</dd></div>
+    <div><dt>AUC fora do tempo: regressão logística / MBG/NBD reajustado</dt><dd data-k="auc">—</dd></div>
+  </dl>
+  <p class="ls-note" id="rn-kpi-note">Carregando as faturas…</p>
+  <p class="ls-note" id="rn-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="rn-bridge-title">
+  <h2 id="rn-bridge-title">Ponte de receita, dezembro a novembro</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Ponte de receita"><table class="ls-table" id="rn-bridge"><caption>Receita das contas ativas em dez/2009–nov/2010 e o que aconteceu com ela em dez/2010–nov/2011 (IC 95 % por reamostragem de contas)</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Ponte por porte"><table class="ls-table" id="rn-tiers"><caption>A mesma ponte por quartil de receita no primeiro ano</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Janelas de seis meses"><table class="ls-table" id="rn-half"><caption>NRR medido em janelas de seis meses seguidas, sem comparar a mesma estação</caption></table></div>
+  <p class="ls-note" id="rn-bridge-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="rn-silence-title">
+  <h2 id="rn-silence-title">Quando uma conta silenciosa está perdida</h2>
+  <figure class="ls-chart"><svg id="rn-curve" viewBox="0 0 760 320" role="img" aria-labelledby="rn-curve-cap"></svg>
+    <figcaption id="rn-curve-cap">Parcela das contas que voltaram a comprar nos 6 meses seguintes, pelo tempo sem comprar na data de corte. Cortes no primeiro dia de cada mês de jun/2010 a jun/2011; faixas de 95 % por reamostragem de contas.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Regras de inatividade"><table class="ls-table" id="rn-rules"><caption>Regras de inatividade: quantas contas cada uma marca e quantas delas voltam</caption></table></div>
+  <p class="ls-note" id="rn-silence-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="rn-risk-title">
+  <h2 id="rn-risk-title">Escore de risco de parada, validado um ano depois</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Modelos de risco"><table class="ls-table" id="rn-models"><caption>Contas com pelo menos 2 faturas nos 6 meses antes de 1/6/2011; parada = nenhuma compra nos 6 meses seguintes</caption></table></div>
+  <figure class="ls-chart"><svg id="rn-forest" viewBox="0 0 760 200" role="img" aria-labelledby="rn-forest-cap"></svg>
+    <figcaption id="rn-forest-cap">Razão de chances da regressão logística completa, treinada em 1/6/2010, por desvio-padrão de cada variável (IC 95 %). Acima de 1 aumenta o risco de parar.</figcaption></figure>
+  <figure class="ls-chart"><svg id="rn-rel" viewBox="0 0 760 320" role="img" aria-labelledby="rn-rel-cap"></svg>
+    <figcaption id="rn-rel-cap">Calibração em 2011: cada ponto é um decil de risco, com intervalo de Wilson de 95 %.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Ordem de contato"><table class="ls-table" id="rn-rank"><caption>Por onde começar o contato: paradas e receita perdida cobertas pelos 20 % primeiros da lista</caption></table></div>
+  <p class="ls-note" id="rn-risk-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="rn-method-title">
+  <h2 id="rn-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: Online Retail II (Chen, UCI, CC BY 4.0), a mesma tabela de faturas limpa e conferida das fases 9a e 9h. Receita bruta de faturas, sem descontar notas de crédito; a provisão de devoluções está no #088.</li>
+    <li>Ponte: contas com compra no primeiro ano. A perda das que não compraram nada no segundo ano é churn; a queda das que compraram menos é contração; o aumento das que compraram mais é expansão. GRR = 1 − churn − contração e NRR = GRR + expansão. Contas novas do segundo ano ficam fora. Intervalos por 1.000 reamostragens de contas.</li>
+    <li>Silêncio: em cada corte, contas com pelo menos 2 dias de compra antes dele. A mesma conta aparece em vários cortes, então os intervalos reamostram contas inteiras. Frequentes são as contas com 6 ou mais dias de compra no ano anterior ao corte. A volta só é observada em 6 meses: quem volta depois conta como perdido, e a parcela que volta é um piso.</li>
+    <li>Risco: as variáveis vêm só dos 6 meses antes do corte (recência, faturas, receita, tendência entre o trimestre recente e o anterior, linhas por fatura, Reino Unido), para valerem o mesmo em 2010 e 2011. Treino em 1/6/2010 e teste em 1/6/2011, a mesma estação. AUC com IC e diferenças pareadas de DeLong; calibração pela intercepto com inclinação fixa e pela inclinação.</li>
+    <li>MBG/NBD (Batislam et al., 2007): P(sem compra em 26 semanas) = 1 − P(ativa) + P(ativa)·((α + T)/(α + T + t))^(r + x). Ele não usa o resultado, então pode ser reajustado na data do escore com as compras anteriores a ela, sem olhar o futuro. A linha com só 6 meses de histórico separa o ganho de histórico do ganho de modelo.</li>
+    <li>Parar de comprar não é a única forma de perder receita, e um modelo de parada não enxerga contração. A base não traz motivo de saída, contato comercial nem preço, então o escore ordena contas para atenção; não mede o efeito de uma ação de retenção.</li>
+    <li>A demonstração original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_online_retail.py --verify
+python scripts/build_retention_9k.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/customers/retention.py">Código em customers/retention.py</a> · <a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii">Online Retail II na UCI</a> · <a href="/data/retention-9k.json">Resultados em JSON</a></details>
+</section>
+</div>

@@ -1221,6 +1221,11 @@ REAL_SECTIONS = {
                  "vendedores da Olist (2017–2018; só agregados, sem identificar vendedores). A demonstração original, "
                  "mais abaixo, usa dados exclusivamente SINTÉTICOS.",
          "fact": "Vendedores reais (Olist) + demonstração sintética"},
+    95: {"fragment": ROOT / "scripts" / "fragments" / "095-retention.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> A ponte de receita, a curva de retorno e o escore "
+                 "de risco usam as faturas reais das contas atacadistas do Online Retail II (UCI, CC BY 4.0). A "
+                 "classificação original, mais abaixo, usa dados exclusivamente SINTÉTICOS.",
+         "fact": "Contas atacadistas reais (UCI) + classificador sintético"},
     103: {"fragment": ROOT / "scripts" / "fragments" / "103-calibration.html",
           "note": "<strong>Dados reais, sem vídeo onboard.</strong> A calibração usa as fotos reais de tabuleiro de um par "
                   "estéreo que acompanham o OpenCV (Apache 2.0). Vídeo onboard da F1 continua indisponível, como explica "

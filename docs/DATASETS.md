@@ -115,7 +115,7 @@ Avaliados e não adotados: Azure Functions 2021 (RAR, sem descompactador aqui) e
 
 | Manifesto | Origem | Projetos | Licença | Situação |
 |---|---|---|---|---|
-| `data/online-retail/manifest.json` | UCI nº 502 (Chen, 2019), pelo espelho [michaelmallari/online-retail-ii](https://huggingface.co/datasets/michaelmallari/online-retail-ii) @ `433602b`; contagem conferida com `attik/Online-Retail-II-UCI` @ `0b3df9f` | #039, #081, #084, #088 | CC BY 4.0 | Pasta de trabalho de 46 MB em cache local; tabela de faturas limpa versionada (565 kB) com cada etapa de limpeza contada |
+| `data/online-retail/manifest.json` | UCI nº 502 (Chen, 2019), pelo espelho [michaelmallari/online-retail-ii](https://huggingface.co/datasets/michaelmallari/online-retail-ii) @ `433602b`; contagem conferida com `attik/Online-Retail-II-UCI` @ `0b3df9f` | #039, #081, #084, #088, #095 | CC BY 4.0 | Pasta de trabalho de 46 MB em cache local; tabela de faturas limpa versionada (565 kB) com cada etapa de limpeza contada |
 
 ## Fase 9b, controle estatístico
 
@@ -184,6 +184,10 @@ O #031 usa o manifesto `data/hf/olist.json`, que passou a incluir `olist_order_r
 ## Fase 9j, fornecedores
 
 Nenhum dado novo: o #091 usa o manifesto `data/hf/olist.json` (só baixado; o site publica agregados e nenhum identificador de vendedor).
+
+## Fase 9k, retenção de contas B2B
+
+Nenhum dado novo: o #095 usa a tabela de faturas limpa e versionada do Online Retail II (`data/online-retail/manifest.json`, CC BY 4.0), a mesma das fases 9a e 9h.
 
 ## Adicionar um dataset
 
