@@ -63,6 +63,7 @@ const pages = [
   ['et', () => import('./eta9g.js').then(m => ({ init: m.initETA }))],
   ['nc', () => import('./refunds9h.js').then(m => ({ init: m.initRefunds }))],
   ['sv', () => import('./churn9i.js').then(m => ({ init: m.initChurn }))],
+  ['fn', () => import('./supplier9j.js').then(m => ({ init: m.initSuppliers }))],
 ];
 for (const [id, load] of pages) {
   const root = document.getElementById(id);
