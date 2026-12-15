@@ -1221,6 +1221,12 @@ REAL_SECTIONS = {
                  "vendedores da Olist (2017–2018; só agregados, sem identificar vendedores). A demonstração original, "
                  "mais abaixo, usa dados exclusivamente SINTÉTICOS.",
          "fact": "Vendedores reais (Olist) + demonstração sintética"},
+    89: {"fragment": ROOT / "scripts" / "fragments" / "089-spend.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> O mapa de gasto, a concorrência, o limite de "
+                 "compra simplificada e o fim do ano fiscal usam as ações de contrato reais do Departamento do Interior "
+                 "dos EUA (USAspending, domínio público). A classificação original, mais abaixo, usa dados "
+                 "exclusivamente SINTÉTICOS.",
+         "fact": "Contratos reais do governo dos EUA (USAspending) + demonstração sintética"},
     95: {"fragment": ROOT / "scripts" / "fragments" / "095-retention.html",
          "note": "<strong>Dados reais e sintéticos, separados.</strong> A ponte de receita, a curva de retorno e o escore "
                  "de risco usam as faturas reais das contas atacadistas do Online Retail II (UCI, CC BY 4.0). A "
