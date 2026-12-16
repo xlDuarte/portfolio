@@ -1,0 +1,56 @@
+<div class="ls" id="lg" data-state="loading">
+<section class="ls-section" aria-labelledby="lg-title">
+  <h2 id="lg-title">Lesões graves reais na indústria dos EUA: o que fere, onde se repete e quando o calor pesa</h2>
+  <p class="ls-lede">Desde 2015, todo empregador sob a OSHA federal precisa comunicar em 24 horas cada internação, amputação ou perda de olho causada pelo trabalho. Esta página usa todos esses relatos de janeiro de 2015 a novembro de 2025 e olha a indústria de transformação. Três perguntas. O que causa as lesões graves na fábrica. Com que frequência um estabelecimento que comunicou uma lesão grave comunica outra, e se a inspeção que vem depois muda isso. E em que meses o calor fere.</p>
+  <dl class="ls-kpis">
+    <div><dt>Relatos da indústria de transformação</dt><dd data-k="n">—</dd></div>
+    <div><dt>Com amputação: indústria / demais setores</dt><dd data-k="amp">—</dd></div>
+    <div><dt>Fábricas que comunicam outra lesão grave em 2 anos</dt><dd data-k="rep">—</dd></div>
+    <div><dt>Relatos de calor em junho, julho e agosto</dt><dd data-k="heat">—</dd></div>
+  </dl>
+  <p class="ls-note" id="lg-kpi-note">Carregando os relatos…</p>
+  <p class="ls-note" id="lg-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="lg-what-title">
+  <h2 id="lg-what-title">O que fere na fábrica</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Tipo de evento"><table class="ls-table" id="lg-div"><caption>Tipo de evento (divisão OIICS), indústria contra os demais setores</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Eventos mais comuns"><table class="ls-table" id="lg-events"><caption>Os dez eventos mais comuns na indústria, 2015–2023 (codificação OIICS 2.01)</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Setores"><table class="ls-table" id="lg-ind"><caption>Segmentos da indústria com 500 relatos ou mais</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Máquina em operação e em manutenção"><table class="ls-table" id="lg-mach"><caption>Contato com máquina em movimento: durante a operação normal e durante manutenção ou limpeza</caption></table></div>
+  <figure class="ls-chart"><svg id="lg-maint" viewBox="0 0 760 280" role="img" aria-labelledby="lg-maint-cap"></svg>
+    <figcaption id="lg-maint-cap">Parcela dos acidentes com máquina em movimento que aconteceram em manutenção ou limpeza, por ano. A partir de 2024 a OSHA passou a usar a codificação OIICS 3.0 (linha tracejada). Faixa de 95 % de Wilson.</figcaption></figure>
+  <p class="ls-note" id="lg-what-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="lg-rep-title">
+  <h2 id="lg-rep-title">Onde a lesão grave se repete</h2>
+  <figure class="ls-chart"><svg id="lg-km" viewBox="0 0 760 300" role="img" aria-labelledby="lg-km-cap"></svg>
+    <figcaption id="lg-km-cap">Probabilidade de o estabelecimento comunicar outra lesão grave, em dias desde o primeiro relato (1 − Kaplan–Meier, faixas de Greenwood), conforme a OSHA abriu ou não inspeção após o primeiro relato.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Repetição por grupo"><table class="ls-table" id="lg-groups"><caption>Probabilidade de outra lesão grave em 1, 2 e 3 anos (IC 95 %)</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Repetição por segmento"><table class="ls-table" id="lg-rind"><caption>Probabilidade de repetição em 2 anos pelos oito segmentos com mais estabelecimentos</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Modelo de Cox"><table class="ls-table" id="lg-cox"><caption>Modelo de Cox para o tempo até a próxima lesão grave (razões de risco, IC 95 %)</caption></table></div>
+  <p class="ls-note" id="lg-rep-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="lg-heat-title">
+  <h2 id="lg-heat-title">O calor</h2>
+  <figure class="ls-chart"><svg id="lg-heatm" viewBox="0 0 760 280" role="img" aria-labelledby="lg-heatm-cap"></svg>
+    <figcaption id="lg-heatm-cap">Relatos de lesão por calor ambiente por mês, 2015–2025, em todos os setores e só na indústria.</figcaption></figure>
+  <p class="ls-note" id="lg-heat-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="lg-method-title">
+  <h2 id="lg-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: OSHA Severe Injury Reports, janeiro de 2015 a novembro de 2025 (Departamento do Trabalho dos EUA, domínio público). O site da OSHA não é acessível daqui. O arquivo vem de uma cópia pública do download oficial no GitHub, fixada por commit e conferida por SHA-256. Uma segunda cópia, baixada por outra pessoa, tem os mesmos 105.996 relatos e os mesmos campos codificados; só as quebras de linha das narrativas diferem. O arquivo tem nomes, endereços e narrativas, por isso não é versionado e a página publica só agregados.</li>
+    <li>Ficam fora os 2.492 relatos de estados com plano estadual próprio, que não seguem a regra federal. Indústria de transformação são os códigos NAICS 31 a 33. Em 2024 a OSHA trocou a codificação OIICS 2.01 pela 3.0, e os rankings de evento e fonte usam só 2015–2023.</li>
+    <li>Estabelecimento: nome do empregador normalizado, endereço com abreviações padronizadas e CEP de 5 dígitos. Grafias diferentes do mesmo endereço ainda separam uma fábrica em duas, o que reduz a repetição medida. Repetição é outro relato do mesmo estabelecimento em outro dia. Primeiros relatos até novembro de 2024, todos com pelo menos um ano de acompanhamento, censura em 30/11/2025.</li>
+    <li>Cox com empates de Efron, ajustado por amputação, dois ou mais internados, contato com máquina, segmento NAICS de 3 dígitos, ano e estado. A inspeção não é sorteada: a OSHA decide a partir do relato, e a inspeção também pode fazer a empresa comunicar com mais rigor. O resultado é uma associação.</li>
+    <li>Não há horas trabalhadas nem número de empregados nos relatos. Nada aqui é taxa por trabalhador: um segmento com mais relatos pode só ter mais gente, e uma fábrica grande repete mais por ter mais gente exposta. O dever de comunicar não garante que tudo seja comunicado.</li>
+    <li>O clima organizacional e a ergonomia do projeto original não têm dado real aberto equivalente e continuam na demonstração, mais abaixo, com dados exclusivamente SINTÉTICOS.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_osha.py
+python scripts/build_injuries_9m.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/injuries/osha.py">Código em injuries/osha.py</a> · <a href="https://www.osha.gov/severe-injury-reports">Severe Injury Reports na OSHA</a> · <a href="/data/injuries-9m.json">Resultados em JSON</a></details>
+</section>
+</div>

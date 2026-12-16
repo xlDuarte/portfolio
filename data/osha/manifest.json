@@ -1,0 +1,37 @@
+{
+  "source": "U.S. Department of Labor, Occupational Safety and Health Administration — Severe Injury Reports",
+  "canonical_url": "https://www.osha.gov/severe-injury-reports",
+  "rule": "29 CFR 1904.39: report every work-related inpatient hospitalization, amputation or loss of an eye within 24 hours (since 2015-01-01), federal OSHA jurisdiction",
+  "license": "US-Government-Works (public domain, 17 U.S.C. § 105)",
+  "redistribute": "not versioned: the file has employer names, addresses and free-text narratives; the site publishes aggregates only",
+  "mirror": "elliotherrera/osha-severe-injury-reports",
+  "mirror_commit": "066a466e3ec1c36479e01496e7555465c38a0c53",
+  "file": {
+    "name": "January2015toNovember2025.csv",
+    "bytes": 57296781,
+    "git_blob": "828df5ab2c724fdf45d722adf6983cc03fd463ad",
+    "sha256": "60a8c4a1b977e8e8507344db941ae5530346653be7e473b0a345ec3e13db41c7",
+    "rows": 105996,
+    "columns": 28,
+    "events": [
+      "2015-01-01",
+      "2025-11-30"
+    ]
+  },
+  "cross_check": {
+    "mirror": "william-katelan/osha-severe-injury-sql-analysis",
+    "mirror_commit": "1bf2c7eb1ee09c3c176ecca271f2b99201f1e9e7",
+    "path": "data/January2015toNovember2025_OSHA.zip",
+    "inner_sha256": "406ffe7bc0758a447ad1650171b9c3f6990f901e8b73f167dad7cf60a97f13cd",
+    "result": "Independent download of the same export (57,403,269 vs 57,296,781 bytes). Same 105,996 rows and the same set of report IDs. Outside the 5 IDs that each label two different reports in both copies, every coded field (date, employer, address, NAICS, hospitalized, amputation, loss of eye, inspection, nature, part of body, event, source) is identical; narratives differ only in line endings (CRLF against LF), which accounts for the byte difference."
+  },
+  "quality": {
+    "duplicate_ids": 5,
+    "note_ids": "5 report IDs label two different reports each; rows are kept (no row is an exact duplicate).",
+    "federal_state_0_rows": 2492,
+    "note": "FederalState = 0 marks reports from state-plan states, which are outside the federal reporting rule and are dropped. OIICS codes switched from version 2.01 to 3.0 during the period; titles of 3.0 codes begin with a space and are matched by code family, not by title."
+  },
+  "projects": [
+    12
+  ]
+}
