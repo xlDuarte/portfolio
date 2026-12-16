@@ -2,7 +2,8 @@
   "repo_id": "abigailhaddad/usaspending-bulk-awards",
   "title": "USAspending — contratos primários do Departamento do Interior dos EUA (agência 014), anos fiscais 2016–2025",
   "projects": [
-    89
+    89,
+    21
   ],
   "license": "US-Government-Works",
   "license_note": "Dados do Award Data Archive do USAspending.gov, obra do governo dos EUA em domínio público (17 U.S.C. § 105). O espelho converte os ZIP/CSV oficiais em Parquet particionado por ano fiscal e agência. Os arquivos não são versionados por tamanho; o site publica agregados e nomes de fornecedores, que são públicos na fonte.",
