@@ -118,6 +118,9 @@ class TestEDA(unittest.TestCase):
             elif i==11:   # phase 9d: real IEA EV sales shares on top, synthetic EDA kept below and labelled as such
                 self.assertIn('IEA',t)
                 self.assertIn('DADOS 100% SINTÉTICOS',t)
+            elif i==12:   # phase 9m: real OSHA severe injury reports on top, synthetic EDA kept below and labelled as such
+                self.assertIn('OSHA',t)
+                self.assertIn('DADOS 100% SINTÉTICOS',t)
             elif i==15:   # phase 9b: real SECOM pass/fail sequence on top, synthetic EDA kept below and labelled as such
                 self.assertIn('SECOM',t)
                 self.assertIn('DADOS 100% SINTÉTICOS',t)

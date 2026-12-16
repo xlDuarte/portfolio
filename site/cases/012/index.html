@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/eda/">Análise exploratória</a></li><li aria-current="page">#012</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,19 +26,76 @@
   <p class="kicker">Industrial · Análise exploratória · Projeto #012</p>
   <h1>Clima Organizacional, Segurança e Ergonomia Fabril</h1>
   <p class="lede">Correlação entre indicadores de ergonomia, absenteísmo, estabilidade de turno e zero acidentes.</p>
-  <div class="note"><strong>Dados integralmente sintéticos.</strong> O estudo utiliza código executado de verdade; não representa desempenho industrial observado, dados externos nem impactos causais comprovados. A visualização Plotly depende de conexão com a CDN do Plotly.</div>
+  <div class="note"><strong>Dados reais e sintéticos, separados.</strong> As lesões graves, a repetição por estabelecimento e o calor usam os relatos reais da OSHA (Departamento do Trabalho dos EUA, domínio público). O clima organizacional e a ergonomia, mais abaixo, usam DADOS 100% SINTÉTICOS.</div>
 </section>
+<div class="wrap"><div class="ls" id="lg" data-state="loading">
+<section class="ls-section" aria-labelledby="lg-title">
+  <h2 id="lg-title">Lesões graves reais na indústria dos EUA: o que fere, onde se repete e quando o calor pesa</h2>
+  <p class="ls-lede">Desde 2015, todo empregador sob a OSHA federal precisa comunicar em 24 horas cada internação, amputação ou perda de olho causada pelo trabalho. Esta página usa todos esses relatos de janeiro de 2015 a novembro de 2025 e olha a indústria de transformação. Três perguntas. O que causa as lesões graves na fábrica. Com que frequência um estabelecimento que comunicou uma lesão grave comunica outra, e se a inspeção que vem depois muda isso. E em que meses o calor fere.</p>
+  <dl class="ls-kpis">
+    <div><dt>Relatos da indústria de transformação</dt><dd data-k="n">—</dd></div>
+    <div><dt>Com amputação: indústria / demais setores</dt><dd data-k="amp">—</dd></div>
+    <div><dt>Fábricas que comunicam outra lesão grave em 2 anos</dt><dd data-k="rep">—</dd></div>
+    <div><dt>Relatos de calor em junho, julho e agosto</dt><dd data-k="heat">—</dd></div>
+  </dl>
+  <p class="ls-note" id="lg-kpi-note">Carregando os relatos…</p>
+  <p class="ls-note" id="lg-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="lg-what-title">
+  <h2 id="lg-what-title">O que fere na fábrica</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Tipo de evento"><table class="ls-table" id="lg-div"><caption>Tipo de evento (divisão OIICS), indústria contra os demais setores</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Eventos mais comuns"><table class="ls-table" id="lg-events"><caption>Os dez eventos mais comuns na indústria, 2015–2023 (codificação OIICS 2.01)</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Setores"><table class="ls-table" id="lg-ind"><caption>Segmentos da indústria com 500 relatos ou mais</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Máquina em operação e em manutenção"><table class="ls-table" id="lg-mach"><caption>Contato com máquina em movimento: durante a operação normal e durante manutenção ou limpeza</caption></table></div>
+  <figure class="ls-chart"><svg id="lg-maint" viewBox="0 0 760 280" role="img" aria-labelledby="lg-maint-cap"></svg>
+    <figcaption id="lg-maint-cap">Parcela dos acidentes com máquina em movimento que aconteceram em manutenção ou limpeza, por ano. A partir de 2024 a OSHA passou a usar a codificação OIICS 3.0 (linha tracejada). Faixa de 95 % de Wilson.</figcaption></figure>
+  <p class="ls-note" id="lg-what-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="lg-rep-title">
+  <h2 id="lg-rep-title">Onde a lesão grave se repete</h2>
+  <figure class="ls-chart"><svg id="lg-km" viewBox="0 0 760 300" role="img" aria-labelledby="lg-km-cap"></svg>
+    <figcaption id="lg-km-cap">Probabilidade de o estabelecimento comunicar outra lesão grave, em dias desde o primeiro relato (1 − Kaplan–Meier, faixas de Greenwood), conforme a OSHA abriu ou não inspeção após o primeiro relato.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Repetição por grupo"><table class="ls-table" id="lg-groups"><caption>Probabilidade de outra lesão grave em 1, 2 e 3 anos (IC 95 %)</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Repetição por segmento"><table class="ls-table" id="lg-rind"><caption>Probabilidade de repetição em 2 anos pelos oito segmentos com mais estabelecimentos</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Modelo de Cox"><table class="ls-table" id="lg-cox"><caption>Modelo de Cox para o tempo até a próxima lesão grave (razões de risco, IC 95 %)</caption></table></div>
+  <p class="ls-note" id="lg-rep-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="lg-heat-title">
+  <h2 id="lg-heat-title">O calor</h2>
+  <figure class="ls-chart"><svg id="lg-heatm" viewBox="0 0 760 280" role="img" aria-labelledby="lg-heatm-cap"></svg>
+    <figcaption id="lg-heatm-cap">Relatos de lesão por calor ambiente por mês, 2015–2025, em todos os setores e só na indústria.</figcaption></figure>
+  <p class="ls-note" id="lg-heat-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="lg-method-title">
+  <h2 id="lg-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: OSHA Severe Injury Reports, janeiro de 2015 a novembro de 2025 (Departamento do Trabalho dos EUA, domínio público). O site da OSHA não é acessível daqui. O arquivo vem de uma cópia pública do download oficial no GitHub, fixada por commit e conferida por SHA-256. Uma segunda cópia, baixada por outra pessoa, tem os mesmos 105.996 relatos e os mesmos campos codificados; só as quebras de linha das narrativas diferem. O arquivo tem nomes, endereços e narrativas, por isso não é versionado e a página publica só agregados.</li>
+    <li>Ficam fora os 2.492 relatos de estados com plano estadual próprio, que não seguem a regra federal. Indústria de transformação são os códigos NAICS 31 a 33. Em 2024 a OSHA trocou a codificação OIICS 2.01 pela 3.0, e os rankings de evento e fonte usam só 2015–2023.</li>
+    <li>Estabelecimento: nome do empregador normalizado, endereço com abreviações padronizadas e CEP de 5 dígitos. Grafias diferentes do mesmo endereço ainda separam uma fábrica em duas, o que reduz a repetição medida. Repetição é outro relato do mesmo estabelecimento em outro dia. Primeiros relatos até novembro de 2024, todos com pelo menos um ano de acompanhamento, censura em 30/11/2025.</li>
+    <li>Cox com empates de Efron, ajustado por amputação, dois ou mais internados, contato com máquina, segmento NAICS de 3 dígitos, ano e estado. A inspeção não é sorteada: a OSHA decide a partir do relato, e a inspeção também pode fazer a empresa comunicar com mais rigor. O resultado é uma associação.</li>
+    <li>Não há horas trabalhadas nem número de empregados nos relatos. Nada aqui é taxa por trabalhador: um segmento com mais relatos pode só ter mais gente, e uma fábrica grande repete mais por ter mais gente exposta. O dever de comunicar não garante que tudo seja comunicado.</li>
+    <li>O clima organizacional e a ergonomia do projeto original não têm dado real aberto equivalente e continuam na demonstração, mais abaixo, com dados exclusivamente SINTÉTICOS.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_osha.py
+python scripts/build_injuries_9m.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/injuries/osha.py">Código em injuries/osha.py</a> · <a href="https://www.osha.gov/severe-injury-reports">Severe Injury Reports na OSHA</a> · <a href="/data/injuries-9m.json">Resultados em JSON</a></details>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><h2>Problema</h2><p>Analisar exposição, ergonomia e registros de segurança na produção.</p><h2>Metodologia</h2><p>Taxa de incidentes normalizada por 200 mil horas de exposição, segmentada por unidade.</p><h2>Resultados reproduzíveis do dataset</h2><dl class="metrics"><div><dt>incidents</dt><dd>41</dd></div><div><dt>total exposure hours</dt><dd>406.979</dd></div><div><dt>incident rate per 200k hours</dt><dd>20,15</dd></div><div><dt>ergonomic risk median</dt><dd>43,83</dd></div></dl><h2>Gráfico gerado por Seaborn / Matplotlib</h2><img alt="Gráfico descritivo #012 calculado a partir dos dados sintéticos" loading="lazy" src="chart.svg"/><a class="btn" href="interactive.html">Abrir gráfico interativo Plotly ↗</a><a class="btn" href="metrics.json">Métricas estruturadas (JSON) ↗</a><h2>Interpretação</h2><p>Evitar confundir contagem absoluta com taxa: denominadores de exposição são necessários.</p><h2>Decisão possível</h2><p>Investigar unidades com maior taxa e revisar a coleta de quase acidentes; associação não prova causalidade.</p><h2>Código, notebook e origem dos dados</h2><footer>Gabriel Duarte · EDA industrial e Motorsport · 2026 · Dados sintéticos</footer></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #012</li><li>Análise exploratória</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #012</li><li>Análise exploratória</li><li>Exercício técnico</li><li>Relatos reais de lesão grave da OSHA + demonstração sintética</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/02-eda/012-workplace-safety-ergonomics-index-eda">Pasta do projeto no GitHub</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/analytics_eda/data/012.csv">Dataset sintético</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/analytics_eda/notebooks/012.ipynb">Notebook Jupyter</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><a href="/cases/011/"><span class="small muted">Anterior</span>#011 Demografia de Frota Global e Eletrificação</a><a class="next" href="/cases/013/"><span class="small muted">Próximo</span>#013 Capacidade de Armazéns e Centros de Distribuição</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>

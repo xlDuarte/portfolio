@@ -197,6 +197,14 @@ Nenhum dado novo: o #095 usa a tabela de faturas limpa e versionada do Online Re
 
 O espelho guarda uma cópia por fatia e não mantém histórico de versões dos anos antigos. Se o commit fixado deixar de existir, o `fetch` falha em vez de baixar outra versão.
 
+## Fase 9m, segurança fabril
+
+| Manifesto | Origem | Projetos | Licença | Situação |
+|---|---|---|---|---|
+| `data/osha/manifest.json` | OSHA Severe Injury Reports, jan/2015 a nov/2025 (Departamento do Trabalho dos EUA), cópia pública do download oficial em `elliotherrera/osha-severe-injury-reports` @ `066a466`; conferida contra a cópia independente em `william-katelan/osha-severe-injury-sql-analysis` @ `1bf2c7e` (mesmos 105.996 relatos e campos codificados; só as quebras de linha das narrativas diferem) | #012 | Domínio público (obra do governo dos EUA) | 57 MB só baixados por `scripts/fetch_osha.py`, conferidos por SHA-256; não versionado porque traz nomes, endereços e narrativas; o site publica só agregados |
+
+O site da OSHA não é acessível deste ambiente. Se o commit fixado sumir, `fetch_osha.py` falha em vez de baixar outra versão.
+
 ## Adicionar um dataset
 
 1. Ler o cartão no Hub: licença, origem, citação, divisão treino/teste e contagens.
