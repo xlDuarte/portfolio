@@ -1,0 +1,44 @@
+{
+  "source": "Statlog (German Credit Data): 1.000 créditos de um banco do sul da Alemanha, 700 bons e 300 maus, com a matriz de custos da UCI",
+  "canonical_url": "https://archive.ics.uci.edu/dataset/144/statlog+german+credit+data",
+  "doi": "10.24432/C5NC77",
+  "citation": "H. Hofmann. Statlog (German Credit Data). UCI Machine Learning Repository, 1994",
+  "license": "CC BY 4.0",
+  "files": {
+    "german.data": {
+      "sha256": "b21f3d81db8071257d5ff1deaeba1fd4303b62712e6fcc9715c7a86202cb5871",
+      "git_blob": "07a3ec1cd324b24e26deec7645a10482a7b09fb3",
+      "mirrors": [
+        {
+          "repo": "https://github.com/WinVector/zmPDSwR",
+          "commit": "51bb16c0bcc6ca8a9c1695b7a3482e7cd2d40e32",
+          "path": "Statlog/german.data"
+        },
+        {
+          "repo": "https://github.com/awslabs/sagemaker-explaining-credit-decisions",
+          "commit": "eab2ad924070cf4e1fb9f1bdf0b4b9e2822a1e26",
+          "path": "dataset/german.data"
+        }
+      ]
+    },
+    "german.doc": {
+      "sha256": "69b92cb551111bc37098698288849c96f0fd87ce81a2e54451ff39aa1e53fe49",
+      "git_blob": "38b80dcba7d8f01b24c119b03dfc68cb85ec5998",
+      "mirrors": [
+        {
+          "repo": "https://github.com/IBM/probzelus",
+          "commit": "0e3bfb5dc7fedba6f48986cf00b457147d2d6421",
+          "path": "examples/naive_bayes_german/german.doc"
+        },
+        {
+          "repo": "https://github.com/bayesnet/bnt",
+          "commit": "bebba5f437b4e1e29169f0f3669df59fb5392e62",
+          "path": "SLP/examples/UCI_DataSets/german.doc"
+        }
+      ]
+    }
+  },
+  "rows": 1000,
+  "cross_check": "cada arquivo tem o mesmo blob git em dois repositórios independentes",
+  "known_issues": "Grömping (2019, South German Credit, UCI 522/573): parte das tabelas de códigos de german.doc está errada; os maus pagadores foram fortemente sobreamostrados; os dados são de 1973 a 1975"
+}

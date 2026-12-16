@@ -1,0 +1,51 @@
+<div class="ls" id="nc" data-state="loading">
+<section class="ls-section" aria-labelledby="nc-title">
+  <h2 id="nc-title">Conciliação de notas de crédito e provisão para estornos</h2>
+  <p class="ls-lede">No fechamento do mês, parte do que foi faturado ainda vai voltar em nota de crédito. As normas contábeis (IFRS 15, CPC 47) pedem que esse valor esperado seja provisionado. A página faz as duas etapas com as faturas reais de uma atacadista online do Reino Unido, de dezembro de 2009 a dezembro de 2011. Primeiro concilia cada linha de nota de crédito com a venda que ela estorna. Depois monta o triângulo de estornos por mês da venda e testa, em 13 fechamentos passados, três formas de estimar a provisão, comparando com o que de fato voltou depois.</p>
+  <dl class="ls-kpis">
+    <div><dt>Valor de notas de crédito de produto conciliado com uma venda</dt><dd data-k="match">—</dd></div>
+    <div><dt>Estornos dentro de 30 dias da venda (em valor)</dt><dd data-k="lag">—</dd></div>
+    <div><dt>Erro médio da provisão: taxa por defasagem / chain-ladder / sem provisão</dt><dd data-k="mae">—</dd></div>
+    <div><dt>Provisão em 30/11/2011 (intervalo de 90 %)</dt><dd data-k="prov">—</dd></div>
+  </dl>
+  <p class="ls-note" id="nc-kpi-note">Carregando as faturas…</p>
+  <p class="ls-note" id="nc-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="nc-rec-title">
+  <h2 id="nc-rec-title">Conciliação</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Resultado da conciliação"><table class="ls-table" id="nc-rec"><caption>Notas de crédito de clientes identificados</caption></table></div>
+  <figure class="ls-chart"><svg id="nc-unm" viewBox="0 0 760 260" role="img" aria-labelledby="nc-unm-cap"></svg>
+    <figcaption id="nc-unm-cap">Fração do valor estornado em cada mês que não encontra venda anterior do mesmo item ao mesmo cliente dentro da base.</figcaption></figure>
+  <p class="ls-note" id="nc-rec-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="nc-lag-title">
+  <h2 id="nc-lag-title">Quanto tempo depois da venda o estorno chega</h2>
+  <figure class="ls-chart"><svg id="nc-lag" viewBox="0 0 760 280" role="img" aria-labelledby="nc-lag-cap"></svg>
+    <figcaption id="nc-lag-cap">Parte do valor estornado por intervalo entre a venda conciliada e a nota de crédito, sem as duas correções de lançamento. Em azul, até 30 dias.</figcaption></figure>
+  <p class="ls-note" id="nc-lag-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="nc-bt-title">
+  <h2 id="nc-bt-title">Provisão estimada contra estornos realizados</h2>
+  <figure class="ls-chart"><svg id="nc-bt" viewBox="0 0 760 300" role="img" aria-labelledby="nc-bt-cap"></svg>
+    <figcaption id="nc-bt-cap">Em cada fim de mês, a provisão para os estornos dos 5 meses seguintes sobre vendas já faturadas, estimada só com o que se sabia naquele dia, e o valor que de fato foi estornado.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Erro por método"><table class="ls-table" id="nc-err"><caption>Erro da provisão nos 13 fechamentos de junho de 2010 a junho de 2011</caption></table></div>
+  <p class="ls-note" id="nc-bt-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="nc-method-title">
+  <h2 id="nc-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: Online Retail II (Chen, 2019; UCI, CC BY 4.0), 1.067.371 linhas de fatura, pela mesma cópia fixada e conferida usada nas fases 7 e 9 (a planilha é baixada e conferida pelo SHA-256; o site publica agregados). Entram linhas de clientes identificados, sem duplicatas exatas. Notas de crédito são as faturas com prefixo C.</li>
+    <li>Conciliação: cada linha de nota de crédito de produto é alocada, por quantidade, às vendas anteriores do mesmo item ao mesmo cliente, da mais recente para a mais antiga. Como teste de sensibilidade, a alocação da mais antiga para a mais recente aumenta a defasagem mediana de 11 para 39 dias: a defasagem depende da regra. Ajustes manuais, descontos, frete e taxas (códigos M, D, POST e outros) não são devolução de produto e ficam fora.</li>
+    <li>Duas notas de crédito do mesmo dia, cada uma acima de £10 mil, anulam pedidos de 74 mil e 81 mil unidades de um só item. São tratadas como correção de lançamento, e não como estorno a provisionar; juntas somam 36 % do valor conciliado.</li>
+    <li>Provisão: triângulo com o mês da venda nas linhas e a defasagem em meses nas colunas. A taxa por defasagem divide os estornos de cada defasagem pelas vendas dos meses que já a atingiram e aplica a taxa às vendas em aberto. O chain-ladder projeta o acumulado de estornos de cada mês com fatores de desenvolvimento ponderados por volume. O intervalo de 90 % vem dos erros que o método cometeu nos fechamentos anteriores cujo horizonte já estava completo, com reamostragem de clientes. Nada posterior ao fechamento é usado.</li>
+    <li>São 13 fechamentos, e os intervalos só existem a partir de outubro de 2010, quando já há fechamentos anteriores completos. Os estornos são concentrados em poucos clientes e notas grandes, o que deixa erros e intervalos largos. A base não informa motivo do estorno nem política de devolução.</li>
+    <li>A demonstração original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_online_retail.py --verify
+python scripts/build_refunds_9h.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/refunds/provision.py">Código em refunds/</a> · <a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii">UCI: Online Retail II</a> · <a href="/data/refunds-9h.json">Resultados em JSON</a></details>
+</section>
+</div>

@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/business/">BI e finanças</a></li><li aria-current="page">#088</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,21 +26,73 @@
   <p class="kicker">Industrial · BI e finanças · Projeto #088</p>
   <h1>Projeção de Faturamento e Conciliação Contábil-Fiscal</h1>
   <p class="lede">Previsão de fechamento mensal integrando expedição física, notas emitidas e impostos.</p>
-  <div class="note"><strong>Limites:</strong> ERP e indicadores totalmente fictícios, sem SAP/Ariba, desempenho financeiro real, relatório Power BI Desktop testado ou conformidade regulatória comprovada.</div>
+  <div class="note"><strong>Dados reais e sintéticos, separados.</strong> A conciliação e a provisão usam as linhas reais de fatura e de nota de crédito (Online Retail II, UCI, CC BY 4.0). A demonstração original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</div>
 </section>
+<div class="wrap"><div class="ls" id="nc" data-state="loading">
+<section class="ls-section" aria-labelledby="nc-title">
+  <h2 id="nc-title">Conciliação de notas de crédito e provisão para estornos</h2>
+  <p class="ls-lede">No fechamento do mês, parte do que foi faturado ainda vai voltar em nota de crédito. As normas contábeis (IFRS 15, CPC 47) pedem que esse valor esperado seja provisionado. A página faz as duas etapas com as faturas reais de uma atacadista online do Reino Unido, de dezembro de 2009 a dezembro de 2011. Primeiro concilia cada linha de nota de crédito com a venda que ela estorna. Depois monta o triângulo de estornos por mês da venda e testa, em 13 fechamentos passados, três formas de estimar a provisão, comparando com o que de fato voltou depois.</p>
+  <dl class="ls-kpis">
+    <div><dt>Valor de notas de crédito de produto conciliado com uma venda</dt><dd data-k="match">—</dd></div>
+    <div><dt>Estornos dentro de 30 dias da venda (em valor)</dt><dd data-k="lag">—</dd></div>
+    <div><dt>Erro médio da provisão: taxa por defasagem / chain-ladder / sem provisão</dt><dd data-k="mae">—</dd></div>
+    <div><dt>Provisão em 30/11/2011 (intervalo de 90 %)</dt><dd data-k="prov">—</dd></div>
+  </dl>
+  <p class="ls-note" id="nc-kpi-note">Carregando as faturas…</p>
+  <p class="ls-note" id="nc-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="nc-rec-title">
+  <h2 id="nc-rec-title">Conciliação</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Resultado da conciliação"><table class="ls-table" id="nc-rec"><caption>Notas de crédito de clientes identificados</caption></table></div>
+  <figure class="ls-chart"><svg id="nc-unm" viewBox="0 0 760 260" role="img" aria-labelledby="nc-unm-cap"></svg>
+    <figcaption id="nc-unm-cap">Fração do valor estornado em cada mês que não encontra venda anterior do mesmo item ao mesmo cliente dentro da base.</figcaption></figure>
+  <p class="ls-note" id="nc-rec-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="nc-lag-title">
+  <h2 id="nc-lag-title">Quanto tempo depois da venda o estorno chega</h2>
+  <figure class="ls-chart"><svg id="nc-lag" viewBox="0 0 760 280" role="img" aria-labelledby="nc-lag-cap"></svg>
+    <figcaption id="nc-lag-cap">Parte do valor estornado por intervalo entre a venda conciliada e a nota de crédito, sem as duas correções de lançamento. Em azul, até 30 dias.</figcaption></figure>
+  <p class="ls-note" id="nc-lag-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="nc-bt-title">
+  <h2 id="nc-bt-title">Provisão estimada contra estornos realizados</h2>
+  <figure class="ls-chart"><svg id="nc-bt" viewBox="0 0 760 300" role="img" aria-labelledby="nc-bt-cap"></svg>
+    <figcaption id="nc-bt-cap">Em cada fim de mês, a provisão para os estornos dos 5 meses seguintes sobre vendas já faturadas, estimada só com o que se sabia naquele dia, e o valor que de fato foi estornado.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Erro por método"><table class="ls-table" id="nc-err"><caption>Erro da provisão nos 13 fechamentos de junho de 2010 a junho de 2011</caption></table></div>
+  <p class="ls-note" id="nc-bt-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="nc-method-title">
+  <h2 id="nc-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: Online Retail II (Chen, 2019; UCI, CC BY 4.0), 1.067.371 linhas de fatura, pela mesma cópia fixada e conferida usada nas fases 7 e 9 (a planilha é baixada e conferida pelo SHA-256; o site publica agregados). Entram linhas de clientes identificados, sem duplicatas exatas. Notas de crédito são as faturas com prefixo C.</li>
+    <li>Conciliação: cada linha de nota de crédito de produto é alocada, por quantidade, às vendas anteriores do mesmo item ao mesmo cliente, da mais recente para a mais antiga. Como teste de sensibilidade, a alocação da mais antiga para a mais recente aumenta a defasagem mediana de 11 para 39 dias: a defasagem depende da regra. Ajustes manuais, descontos, frete e taxas (códigos M, D, POST e outros) não são devolução de produto e ficam fora.</li>
+    <li>Duas notas de crédito do mesmo dia, cada uma acima de £10 mil, anulam pedidos de 74 mil e 81 mil unidades de um só item. São tratadas como correção de lançamento, e não como estorno a provisionar; juntas somam 36 % do valor conciliado.</li>
+    <li>Provisão: triângulo com o mês da venda nas linhas e a defasagem em meses nas colunas. A taxa por defasagem divide os estornos de cada defasagem pelas vendas dos meses que já a atingiram e aplica a taxa às vendas em aberto. O chain-ladder projeta o acumulado de estornos de cada mês com fatores de desenvolvimento ponderados por volume. O intervalo de 90 % vem dos erros que o método cometeu nos fechamentos anteriores cujo horizonte já estava completo, com reamostragem de clientes. Nada posterior ao fechamento é usado.</li>
+    <li>São 13 fechamentos, e os intervalos só existem a partir de outubro de 2010, quando já há fechamentos anteriores completos. Os estornos são concentrados em poucos clientes e notas grandes, o que deixa erros e intervalos largos. A base não informa motivo do estorno nem política de devolução.</li>
+    <li>A demonstração original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_online_retail.py --verify
+python scripts/build_refunds_9h.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/refunds/provision.py">Código em refunds/</a> · <a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii">UCI: Online Retail II</a> · <a href="/data/refunds-9h.json">Resultados em JSON</a></details>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><h2>Pipeline auditável</h2><p>Consulta SQL realmente executada em SQLite, cálculo Python/Pandas específico, relatório JSON e visualização Matplotlib. Arquivos Power Query/DAX disponíveis como templates editáveis, não executados por CI.</p><h2>Reprodução</h2><pre class="cmd" tabindex="0">python -m pip install -r requirements/business.txt
 python projetos/09-business/088-industrial-billing-revenue-projection/main.py --save
 python -m streamlit run business_batch/app.py</pre><footer>Revisão humana obrigatória para análise financeira, seleção de investimentos e conformidade.</footer></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #088</li><li>BI e finanças</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #088</li><li>BI e finanças</li><li>Exercício técnico</li><li>Faturas e notas de crédito reais (UCI)</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/09-business/088-industrial-billing-revenue-projection">Pasta do projeto no GitHub</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/projetos/09-business/088-industrial-billing-revenue-projection/main.py">Código</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/business_batch/sql/088.sql">SQL</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/projetos/09-business/088-industrial-billing-revenue-projection/README.md">Método e limites</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><a href="/cases/business/087/"><span class="small muted">Anterior</span>#087 Otimização de Portfólio de Projetos de Inovação (CAPEX)</a><a class="next" href="/cases/business/089/"><span class="small muted">Próximo</span>#089 Spend Analytics e Eficiência de Compras no SAP Ariba</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>

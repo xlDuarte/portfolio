@@ -1,0 +1,27 @@
+{
+  "source": "NASA PCoE Randomized Battery Usage Data Set: células 18650 cicladas com corrente aleatória (distribuição enviesada para cargas altas), a 40 °C (RW25–RW28) e em temperatura ambiente (RW17–RW20)",
+  "canonical_url": "https://zenodo.org/records/15277374",
+  "doi": "10.5281/zenodo.15277374",
+  "citation": "B. Bole, C. Kulkarni, M. Daigle. Adaptation of an electrochemistry-based Li-ion battery model to account for deterioration observed under randomized use. Annual Conference of the PHM Society, 2014",
+  "license": "CC BY 4.0",
+  "mirror": "https://huggingface.co/datasets/bsebench-org/nasa-randomized-battery-usage-2014-raw",
+  "mirror_commit": "54aeec8572d5aac4408092a4c92aed2599211a0f",
+  "files": {
+    "4. RW_Skewed_High_40C_DataSet_2Post.zip": {
+      "sha256": "8a185df53223ec4c6f1178890164b94461bf91a9e39a4426fe0d755dcb062498",
+      "zenodo_md5": "b871415f3dc1da96f0f8848e66162767"
+    },
+    "5. RW_Skewed_High_Room_Temp_DataSet_2Post.zip": {
+      "sha256": "ad7feba63b1e1d1a3ac87b86f5918725a124538e0438dfe7253e705a39937f75",
+      "zenodo_md5": "9a0fabc687ae3a8d990c9d6f2f0412d4"
+    }
+  },
+  "cross_check": "SHA-256 igual ao objeto LFS do Hub e MD5 igual ao do registro do Zenodo citado no manifesto do espelho (integridade; o espelho é cópia do Zenodo)",
+  "derived": {
+    "reference.csv": "0ca984240886b5b3043bf65cbd53a63f5bffb87861975709a36e2da6eaa1c0d1"
+  },
+  "cells": 8,
+  "reference_checks": 164,
+  "aborted_reference_discharges": 3,
+  "notes": "Descargas de referência abortadas (capacidade < 0,5 Ah) ficam vazias. Temperaturas fora de −40 a 100 °C (falhas do sensor) são descartadas; a temperatura do intervalo é a mediana das médias por descarga. Capacidade = integral da corrente na descarga de referência (corrente constante até 3,2 V). Throughput = soma da integral da corrente nas descargas de passeio aleatório antes de cada referência."
+}

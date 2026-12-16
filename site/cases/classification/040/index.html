@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/classification/">Classificação</a></li><li aria-current="page">#040</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,19 +26,67 @@
   <p class="kicker">Industrial · Classificação · Projeto #040</p>
   <h1>Predição de Inadimplência e Quebra de SLA Contratual</h1>
   <p class="lede">Modelo preventivo unindo histórico financeiro, atrasos de faturamento e risco jurídico.</p>
-  <div class="note">Rótulos e observações inteiramente sintéticos, sem métricas industriais reais e sem decisões automatizadas.</div>
+  <div class="note"><strong>Dados reais e sintéticos, separados.</strong> A probabilidade de inadimplência é modelada e calibrada em 30 mil titulares reais de cartão (Taiwan, UCI, CC BY 4.0). O classificador original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</div>
 </section>
+<div class="wrap"><div class="ls" id="df" data-state="loading">
+<section class="ls-section" aria-labelledby="df-title">
+  <h2 id="df-title">Probabilidade de inadimplência: ordenar bem não basta, a probabilidade precisa estar certa</h2>
+  <p class="ls-lede">Para provisionar perda ou definir limite, o modelo precisa dizer quanto vale o risco de cada cliente, não só quem é mais arriscado. A página ajusta dois modelos em 30 mil titulares reais de cartão em Taiwan. Mede, numa amostra de teste que o treino não viu, quanto cada um separa bons de maus e se a probabilidade prevista bate com a taxa observada. Mostra também duas práticas comuns que estragam a calibração, como consertá-las, e o que acontece quando o sexo fica fora do modelo.</p>
+  <dl class="ls-kpis">
+    <div><dt>AUC: logística / boosting (teste, 9.000 clientes)</dt><dd data-k="auc">—</dd></div>
+    <div><dt>Inadimplência média prevista: treino balanceado / taxa real</dt><dd data-k="bal">—</dd></div>
+    <div><dt>Inclinação de calibração do boosting sem regularização (ideal 1)</dt><dd data-k="slope">—</dd></div>
+    <div><dt>Viés para homens: modelo sem sexo / com sexo (pontos percentuais)</dt><dd data-k="sex">—</dd></div>
+  </dl>
+  <p class="ls-note" id="df-kpi-note">Carregando os clientes…</p>
+  <p class="ls-note" id="df-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="df-rel-title">
+  <h2 id="df-rel-title">Previsto contra observado</h2>
+  <figure class="ls-chart"><svg id="df-rel" viewBox="0 0 760 320" role="img" aria-labelledby="df-rel-cap"></svg>
+    <figcaption id="df-rel-cap">Diagrama de confiabilidade na amostra de teste: os clientes são divididos em 10 faixas iguais de probabilidade prevista; cada ponto é a média prevista e a taxa de inadimplência observada na faixa (os intervalos de Wilson de 95 % estão no JSON). Na diagonal, a probabilidade está certa.</figcaption></figure>
+  <p class="ls-note" id="df-rel-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="df-var-title">
+  <h2 id="df-var-title">Seis versões do modelo</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Versões do modelo"><table class="ls-table" id="df-var"><caption>Discriminação e calibração na amostra de teste</caption></table></div>
+  <p class="ls-note" id="df-var-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="df-sex-title">
+  <h2 id="df-sex-title">Tirar o sexo do modelo não o deixa calibrado por sexo</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Calibração por sexo"><table class="ls-table" id="df-sex"><caption>Inadimplência observada e prevista por sexo, amostra de teste</caption></table></div>
+  <p class="ls-note" id="df-sex-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="df-method-title">
+  <h2 id="df-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: Default of Credit Card Clients (Yeh e Lien, 2009; UCI, CC BY 4.0), 30.000 titulares de cartão de um banco de Taiwan, com limite, idade, escolaridade e seis meses de histórico (abril a setembro de 2005) de atraso, fatura e pagamento; o alvo é a inadimplência em outubro de 2005. O site da UCI não é alcançável daqui. O arquivo .xls original vem de um espelho no Hugging Face fixado por commit. Uma segunda cópia, de outro autor, declara para o .xls da UCI exatamente o mesmo SHA-256, e todos os seus valores coincidem.</li>
+    <li>Qualidade: os códigos −2 e 0 do histórico de atraso não estão na documentação da UCI e aparecem em mais da metade dos registros de cada mês; são tratados como categorias próprias. O código 1 (um mês de atraso) quase não aparece de maio a setembro, sinal de mudança de registro. Há 345 escolaridades e 54 estados civis com código não documentado, 35 linhas repetidas (sem o ID) e 1.930 clientes com fatura negativa (saldo a favor). As contagens estão no JSON.</li>
+    <li>Treino com 70 % (estratificado, semente fixa) e teste com 30 %. Logística com padronização e histórico como categorias; boosting por histograma com histórico ordinal e 300 árvores. Sexo e estado civil ficam fora dos modelos e são usados só na auditoria. O intervalo da AUC e da diferença entre AUCs é o de DeLong. O Brier é decomposto à maneira de Murphy em 10 faixas. A inclinação e o intercepto de calibração vêm de uma regressão logística do desfecho no logit da probabilidade prevista.</li>
+    <li>Treino balanceado: todos os inadimplentes e o mesmo número de adimplentes sorteados, prática comum para "corrigir o desbalanceamento". A correção da prevalência multiplica a chance prevista por (π/(1−π))/(0,5/0,5), com π a taxa do treino. A versão isotônica recalibra o boosting por validação cruzada de 5 dobras dentro do treino.</li>
+    <li>É um corte transversal de 2005 num único banco: não há teste fora do tempo, e a taxa de 22 % é a da amostra, não necessariamente a da carteira. Excluir o sexo pode ser exigência legal; a tabela mostra o custo disso na calibração por grupo, não recomenda incluí-lo.</li>
+    <li>A classificação original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_credit.py --verify
+python scripts/build_credit_9f.py 040</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/credit/scoring.py">Código em credit/</a> · <a href="https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients">UCI: Default of Credit Card Clients</a> · <a href="/data/credit-9f.json">Resultados em JSON</a></details>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><section data-evidence><h2>Resultados calculados</h2><p class="small muted">Gerado pelo próprio código do projeto e salvo em <code>metrics.json</code> ao lado desta página.</p><dl class="metrics"><div><dt>Train rows</dt><dd>360</dd></div><div><dt>Calibration rows</dt><dd>120</dd></div><div><dt>Test rows</dt><dd>120</dd></div><div><dt>Positive test count</dt><dd>58</dd></div><div><dt>Threshold selected on calibration</dt><dd>0,300</dd></div><div><dt>Dummy ROC AUC</dt><dd>0,500</dd></div><div><dt>Logistic ROC AUC</dt><dd>0,723</dd></div><div><dt>Gradient boosting ROC AUC</dt><dd>0,613</dd></div><div><dt>Precisão média</dt><dd>0,585</dd></div></dl><h3>Matriz de confusão no teste</h3><div class="table-wrap"><table><tr><th></th><th class="r">Previsto 0</th><th class="r">Previsto 1</th></tr><tr><th>Real 0</th><td class="r num">24</td><td class="r num">38</td></tr><tr><th>Real 1</th><td class="r num">11</td><td class="r num">47</td></tr></table></div><ul><li><strong>Origem dos dados:</strong> synthetic deterministic generator, not real observations</li><li><strong>Controle de vazamento:</strong> preprocessing fit on train; threshold optimized on calibration; test untouched</li><li><strong>Limitação:</strong> synthetic generated labels; no external validation, production decisioning or measured impact</li></ul></section></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #040</li><li>Classificação</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #040</li><li>Classificação</li><li>Exercício técnico</li><li>Clientes reais (UCI Taiwan) + classificador sintético</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/04-classification/040-contract-default-sla-breach-classifier">Pasta do projeto no GitHub</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><a href="/cases/classification/039/"><span class="small muted">Anterior</span>#039 Propensão de Recompra de Peças de Reposição</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>

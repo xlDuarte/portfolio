@@ -1,0 +1,47 @@
+<div class="ls" id="df" data-state="loading">
+<section class="ls-section" aria-labelledby="df-title">
+  <h2 id="df-title">Probabilidade de inadimplência: ordenar bem não basta, a probabilidade precisa estar certa</h2>
+  <p class="ls-lede">Para provisionar perda ou definir limite, o modelo precisa dizer quanto vale o risco de cada cliente, não só quem é mais arriscado. A página ajusta dois modelos em 30 mil titulares reais de cartão em Taiwan. Mede, numa amostra de teste que o treino não viu, quanto cada um separa bons de maus e se a probabilidade prevista bate com a taxa observada. Mostra também duas práticas comuns que estragam a calibração, como consertá-las, e o que acontece quando o sexo fica fora do modelo.</p>
+  <dl class="ls-kpis">
+    <div><dt>AUC: logística / boosting (teste, 9.000 clientes)</dt><dd data-k="auc">—</dd></div>
+    <div><dt>Inadimplência média prevista: treino balanceado / taxa real</dt><dd data-k="bal">—</dd></div>
+    <div><dt>Inclinação de calibração do boosting sem regularização (ideal 1)</dt><dd data-k="slope">—</dd></div>
+    <div><dt>Viés para homens: modelo sem sexo / com sexo (pontos percentuais)</dt><dd data-k="sex">—</dd></div>
+  </dl>
+  <p class="ls-note" id="df-kpi-note">Carregando os clientes…</p>
+  <p class="ls-note" id="df-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="df-rel-title">
+  <h2 id="df-rel-title">Previsto contra observado</h2>
+  <figure class="ls-chart"><svg id="df-rel" viewBox="0 0 760 320" role="img" aria-labelledby="df-rel-cap"></svg>
+    <figcaption id="df-rel-cap">Diagrama de confiabilidade na amostra de teste: os clientes são divididos em 10 faixas iguais de probabilidade prevista; cada ponto é a média prevista e a taxa de inadimplência observada na faixa (os intervalos de Wilson de 95 % estão no JSON). Na diagonal, a probabilidade está certa.</figcaption></figure>
+  <p class="ls-note" id="df-rel-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="df-var-title">
+  <h2 id="df-var-title">Seis versões do modelo</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Versões do modelo"><table class="ls-table" id="df-var"><caption>Discriminação e calibração na amostra de teste</caption></table></div>
+  <p class="ls-note" id="df-var-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="df-sex-title">
+  <h2 id="df-sex-title">Tirar o sexo do modelo não o deixa calibrado por sexo</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Calibração por sexo"><table class="ls-table" id="df-sex"><caption>Inadimplência observada e prevista por sexo, amostra de teste</caption></table></div>
+  <p class="ls-note" id="df-sex-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="df-method-title">
+  <h2 id="df-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: Default of Credit Card Clients (Yeh e Lien, 2009; UCI, CC BY 4.0), 30.000 titulares de cartão de um banco de Taiwan, com limite, idade, escolaridade e seis meses de histórico (abril a setembro de 2005) de atraso, fatura e pagamento; o alvo é a inadimplência em outubro de 2005. O site da UCI não é alcançável daqui. O arquivo .xls original vem de um espelho no Hugging Face fixado por commit. Uma segunda cópia, de outro autor, declara para o .xls da UCI exatamente o mesmo SHA-256, e todos os seus valores coincidem.</li>
+    <li>Qualidade: os códigos −2 e 0 do histórico de atraso não estão na documentação da UCI e aparecem em mais da metade dos registros de cada mês; são tratados como categorias próprias. O código 1 (um mês de atraso) quase não aparece de maio a setembro, sinal de mudança de registro. Há 345 escolaridades e 54 estados civis com código não documentado, 35 linhas repetidas (sem o ID) e 1.930 clientes com fatura negativa (saldo a favor). As contagens estão no JSON.</li>
+    <li>Treino com 70 % (estratificado, semente fixa) e teste com 30 %. Logística com padronização e histórico como categorias; boosting por histograma com histórico ordinal e 300 árvores. Sexo e estado civil ficam fora dos modelos e são usados só na auditoria. O intervalo da AUC e da diferença entre AUCs é o de DeLong. O Brier é decomposto à maneira de Murphy em 10 faixas. A inclinação e o intercepto de calibração vêm de uma regressão logística do desfecho no logit da probabilidade prevista.</li>
+    <li>Treino balanceado: todos os inadimplentes e o mesmo número de adimplentes sorteados, prática comum para "corrigir o desbalanceamento". A correção da prevalência multiplica a chance prevista por (π/(1−π))/(0,5/0,5), com π a taxa do treino. A versão isotônica recalibra o boosting por validação cruzada de 5 dobras dentro do treino.</li>
+    <li>É um corte transversal de 2005 num único banco: não há teste fora do tempo, e a taxa de 22 % é a da amostra, não necessariamente a da carteira. Excluir o sexo pode ser exigência legal; a tabela mostra o custo disso na calibração por grupo, não recomenda incluí-lo.</li>
+    <li>A classificação original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_credit.py --verify
+python scripts/build_credit_9f.py 040</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/credit/scoring.py">Código em credit/</a> · <a href="https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients">UCI: Default of Credit Card Clients</a> · <a href="/data/credit-9f.json">Resultados em JSON</a></details>
+</section>
+</div>

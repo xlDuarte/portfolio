@@ -4,7 +4,8 @@
   "projects": [
     19,
     13,
-    67
+    67,
+    30
   ],
   "license": "CC-BY-NC-SA-4.0",
   "license_note": "Original: Olist, 'Brazilian E-Commerce Public Dataset by Olist', Kaggle (olistbr/brazilian-ecommerce), CC BY-NC-SA 4.0. O espelho não tem cartão; os arquivos usados têm o mesmo SHA-256 no espelho independente aviahYadler/Olist_Ecommerce_Dataset (revisão e8129bcce5e7719510540c16418540ef33ca8046). Os dois são cópias do mesmo original: a conferência é de integridade, não de origem. Uso não comercial; os arquivos não são versionados, o site publica só agregados.",
