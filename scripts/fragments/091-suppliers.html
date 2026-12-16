@@ -1,0 +1,50 @@
+<div class="ls" id="fn" data-state="loading">
+<section class="ls-section" aria-labelledby="fn-title">
+  <h2 id="fn-title">Scorecard de fornecedores: ajuste de risco, gráfico em funil e Bayes empírico</h2>
+  <p class="ls-lede">Um ranking de fornecedores pela taxa bruta de atraso pune quem teve azar em poucos pedidos e quem pegou semanas difíceis. A página usa os vendedores reais da Olist como fornecedores do marketplace. O indicador é a entrega à transportadora depois do prazo que o marketplace fixou, a parte do atraso que o vendedor controla. Cada vendedor é comparado com o esperado para os mesmos pedidos. O gráfico em funil mostra quem está fora do normal, o Bayes empírico encolhe as taxas de quem tem poucos pedidos, e o teste decisivo é qual ranking de 2017 previu melhor o comportamento em 2018.</p>
+  <dl class="ls-kpis">
+    <div><dt>Entregas à transportadora fora do prazo (2017 / 2018)</dt><dd data-k="late">—</dd></div>
+    <div><dt>Variação entre vendedores além do acaso (φ, 1 = só acaso)</dt><dd data-k="phi">—</dd></div>
+    <div><dt>Erro ao prever 2018: razão bruta / Bayes empírico / todos iguais</dt><dd data-k="wmse">—</dd></div>
+    <div><dt>Sinalizados em 2017: razão de 2018 dos sinalizados / dos demais (Bayes empírico)</dt><dd data-k="follow">—</dd></div>
+  </dl>
+  <p class="ls-note" id="fn-kpi-note">Carregando os pedidos…</p>
+  <p class="ls-note" id="fn-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="fn-funnel-title">
+  <h2 id="fn-funnel-title">Gráfico em funil de 2017</h2>
+  <figure class="ls-chart"><svg id="fn-funnel" viewBox="0 0 760 340" role="img" aria-labelledby="fn-funnel-cap"></svg>
+    <figcaption id="fn-funnel-cap">Cada ponto é um vendedor: atrasos observados divididos pelos esperados (O/E) contra o número esperado de atrasos, em escala logarítmica. Linhas: limites de 99,8 % pelo acaso de Poisson, e os mesmos limites com a dispersão extra entre vendedores (φ).</figcaption></figure>
+  <p class="ls-note" id="fn-funnel-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="fn-rank-title">
+  <h2 id="fn-rank-title">Quem lidera o ranking de piores</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Dez piores pela razão bruta"><table class="ls-table" id="fn-raw"><caption>Os 10 piores de 2017 pela razão bruta</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Dez piores pelo Bayes empírico"><table class="ls-table" id="fn-eb"><caption>Os 10 piores de 2017 pelo Bayes empírico (intervalo de 90 %)</caption></table></div>
+  <p class="ls-note" id="fn-rank-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="fn-val-title">
+  <h2 id="fn-val-title">Qual ranking de 2017 acertou 2018</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Validação fora do tempo"><table class="ls-table" id="fn-val"><caption>Previsão da razão O/E de 2018 para vendedores ativos nos dois anos</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Regras de sinalização"><table class="ls-table" id="fn-flags"><caption>Regras para sinalizar fornecedores em 2017 e o que aconteceu com eles em 2018</caption></table></div>
+  <p class="ls-note" id="fn-val-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="fn-method-title">
+  <h2 id="fn-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: Brazilian E-Commerce Public Dataset by Olist (Kaggle, CC BY-NC-SA 4.0), pelo espelho fixado e conferido com um segundo espelho. Os arquivos só são baixados; o site publica agregados e nenhum identificador de vendedor.</li>
+    <li>Indicador: pedido de um único vendedor entregue à transportadora depois da data-limite de envio dos itens. O esperado de cada pedido vem de uma regressão logística sem o vendedor, com a semana da compra (Black Friday, greve), o número de itens e o peso. Cada vendedor fica com O, a soma dos atrasos, e E, a soma das probabilidades, como na padronização indireta de mortalidade hospitalar. Cada ano tem o seu próprio modelo.</li>
+    <li>Funil: limites exatos de Poisson para O dado E (Spiegelhalter, 2005). A dispersão extra é estimada de duas formas, ambas entre os vendedores com E ≥ 5: pelo φ dos escores z winsorizados e por uma variância τ² entre vendedores no log da razão (DerSimonian–Laird).</li>
+    <li>Bayes empírico: O ~ Poisson(E·λ), λ ~ Gama(a, a), com média 1 e a pela verossimilhança marginal binomial negativa. O posterior é Gama(a + O, a + E). Sinalização por três regras: p unilateral de Poisson < 0,05 sem correção, Benjamini–Hochberg com q < 0,10, ou probabilidade posterior de razão acima de 1,5 maior que 90 %.</li>
+    <li>Validação fora do tempo: as estimativas de 2017 preveem a razão de 2018 dos vendedores com pelo menos 3 atrasos esperados em 2018. O erro quadrático é ponderado por E, com bootstrap de vendedores na diferença.</li>
+    <li>O prazo de envio é fixado pelo marketplace e pode embutir diferenças de tratamento entre vendedores; a base não traz o motivo do atraso. Ser pior que o esperado é sinal para investigar, não prova de culpa.</li>
+    <li>A demonstração original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch olist
+python scripts/build_supplier_9j.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/supplier/scorecard.py">Código em supplier/</a> · <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Olist no Kaggle</a> · <a href="/data/supplier-9j.json">Resultados em JSON</a></details>
+</section>
+</div>
