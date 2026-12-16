@@ -219,7 +219,8 @@ Legenda de prioridade: **A** = fenômeno físico com dado real disponível; **B*
 | 9m ✔ | Segurança fabril | #012 (feito) | Relatos reais de lesão grave da OSHA, 2015–2025: o que fere na indústria (OIICS), máquina em operação contra manutenção, repetição por estabelecimento com Kaplan–Meier e Cox sobre a inspeção, e a estação do calor ([método](physics/INJURIES.md)) |
 | 9n ✔ | Matriz de risco | #086 (feito) | Matriz 5 × 5 testada com perigos reais da OSHA (indústria, 2015–2023) contra o produto dos próprios eixos: τ de Kendall, inversões e lacunas (Cox, 2008), sensibilidade aos cortes, ruído de amostragem e estabilidade fora do tempo ([método](physics/RISKMATRIX.md)) |
 | 9o ✔ | Estimativa de CAPEX | #021 (feito) | Previsão por classe de referência com 3.579 contratos reais de obras do Interior dos EUA (2016–2021): crescimento em 1, 2 e 4 anos, acréscimos P50/P80/P90 testados fora do tempo, acréscimo por porte e contingência de programa por simulação ([método](physics/CAPEX.md)) |
-| 9 | Estatística aplicada a negócio (restante) | #001, #003, #005–#007, #009, #017, #023, #024, #028, #033–#035, #082, #083, #087, #093, #098–#100 | GLM, sobrevivência, inferência causal e calibração |
+| 9p ✔ | Risco de contraparte | #033 (feito) | Rescisão por inadimplência em 3 anos de 443.040 contratos reais de cinco órgãos civis dos EUA (2018–2022): histórico do fornecedor sem vazamento, razões de chances, teste fora do tempo com AUC 0,86, captura no topo e calibração ([método](physics/COUNTERPARTY.md)) |
+| 9 | Estatística aplicada a negócio (restante) | #001, #003, #005–#007, #009, #017, #023, #024, #028, #034, #035, #082, #083, #087, #093, #098–#100 | GLM, sobrevivência, inferência causal e calibração |
 | 10 | NLP, recomendação e MLOps | #041–#051, #053–#058, #106–#108 | Protocolos de avaliação com IC |
 | 11 | Páginas de caso com resultado | todos | Gráfico SVG gerado no build, equações em MathML e números reproduzíveis em cada página |
 

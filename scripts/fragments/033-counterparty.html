@@ -1,0 +1,43 @@
+<div class="ls" id="rx" data-state="loading">
+<section class="ls-section" aria-labelledby="rx-title">
+  <h2 id="rx-title">Risco de contraparte com contratos reais: quem deixa de entregar</h2>
+  <p class="ls-lede">Quando um fornecedor não cumpre o contrato, o governo dos EUA pode rescindi-lo por inadimplência ou, para itens comerciais, por justa causa. As duas rescisões ficam registradas no sistema federal de compras e pesam no histórico do fornecedor. Esta página trata cada contrato novo de cinco órgãos civis como uma exposição a contraparte. Pergunta se dá para estimar, no dia da assinatura e só com o que se sabe naquele dia, a chance de o contrato acabar rescindido por inadimplência em três anos. O modelo é treinado com contratos de 2018–2020 e testado em contratos de 2021–2022.</p>
+  <dl class="ls-kpis">
+    <div><dt>Contratos rescindidos por inadimplência em 3 anos</dt><dd data-k="rate">—</dd></div>
+    <div><dt>AUC fora do tempo (2021–2022)</dt><dd data-k="auc">—</dd></div>
+    <div><dt>Rescisões entre os 5 % de maior risco</dt><dd data-k="cap">—</dd></div>
+    <div><dt>Chance de rescisão mesmo no 1 % de maior risco</dt><dd data-k="prec">—</dd></div>
+  </dl>
+  <p class="ls-note" id="rx-kpi-note">Carregando os contratos…</p>
+  <p class="ls-note" id="rx-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="rx-prof-title">
+  <h2 id="rx-prof-title">Onde a inadimplência acontece</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Taxas por grupo"><table class="ls-table" id="rx-prof"><caption>Rescisão por inadimplência ou justa causa em 3 anos, contratos novos de 2018–2022 (IC 95 % de Wilson)</caption></table></div>
+  <figure class="ls-chart"><svg id="rx-forest" viewBox="0 0 760 520" role="img" aria-labelledby="rx-forest-cap"></svg>
+    <figcaption id="rx-forest-cap">Razões de chances da regressão logística treinada com contratos de 2018–2020, cada uma ajustada pelas demais, em escala logarítmica (IC 95 %). Vermelho aumenta o risco, verde reduz.</figcaption></figure>
+  <p class="ls-note" id="rx-prof-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="rx-test-title">
+  <h2 id="rx-test-title">O escore funciona fora do tempo?</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Modelos"><table class="ls-table" id="rx-models"><caption>Contratos de 2021–2022, com 3 anos de acompanhamento</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Decis"><table class="ls-table" id="rx-dec"><caption>Calibração da regressão logística por decil de risco</caption></table></div>
+  <p class="ls-note" id="rx-test-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="rx-method-title">
+  <h2 id="rx-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: ações de contrato do USAspending (domínio público) de cinco órgãos civis dos EUA: Agricultura, Interior, Veteranos, Segurança Interna e Saúde. Anos fiscais 2016–2025, cópia fixada por commit e conferida por SHA-256 (manifestos <code>usaspending-civilian</code> e <code>usaspending-interior</code>). Contrato novo é a ação inicial com valor de US$ 25 mil ou mais. O evento é uma ação de rescisão por inadimplência (código E) ou por justa causa (X) em até 3 anos da assinatura.</li>
+    <li>Só entra o que se sabe na assinatura. Do contrato: valor, tipo, concorrência e número de propostas, licitação reservada, porte da empresa, item comercial, grupo de produto ou serviço e órgão. Do fornecedor (pelo UEI): se teve contrato de US$ 25 mil ou mais ou rescisão por inadimplência nesses cinco órgãos nos 2 anos anteriores. A janela fixa deixa as variáveis com o mesmo sentido em todos os anos, embora os dados comecem em 2016. Rescisões que acontecem depois da assinatura nunca entram como variável.</li>
+    <li>Treino: contratos de 2018–2020; teste: 2021–2022. AUC com IC e diferenças pareadas de DeLong; precisão média (área sob a curva precisão–revocação); captura e precisão nos 1, 5 e 10 % de maior risco; calibração pelo intercepto e pela inclinação. Dos 311 eventos, 307 são de contratos de preço fixo, por isso o tipo de preço não entra no modelo.</li>
+    <li>É um evento raro e registrado pelo governo: uma rescisão por conveniência, um acordo amigável ou um atraso tolerado não aparecem. O histórico só cobre cinco órgãos, então um fornecedor "novo" aqui pode ter histórico em outros. As razões de chances são associações. A mais curiosa, mais propostas indicando mais risco, combina com a ideia de que quem vence uma disputa cheia pode ter dado um preço baixo demais, mas os dados não provam isso.</li>
+    <li>A demonstração original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch usaspending-interior
+python scripts/fetch_hf.py fetch usaspending-civilian
+python scripts/build_counterparty_9p.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/counterparty/default.py">Código em counterparty/default.py</a> · <a href="https://www.usaspending.gov/download_center/award_data_archive">Arquivo oficial do USAspending</a> · <a href="/data/counterparty-9p.json">Resultados em JSON</a></details>
+</section>
+</div>
