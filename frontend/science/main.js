@@ -67,6 +67,7 @@ const pages = [
   ['rn', () => import('./retention9k.js').then(m => ({ init: m.initRetention }))],
   ['gs', () => import('./spend9l.js').then(m => ({ init: m.initSpend }))],
   ['lg', () => import('./injuries9m.js').then(m => ({ init: m.initInjuries }))],
+  ['mz', () => import('./riskmatrix9n.js').then(m => ({ init: m.initRiskMatrix }))],
 ];
 for (const [id, load] of pages) {
   const root = document.getElementById(id);
