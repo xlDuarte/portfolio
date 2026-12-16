@@ -1,0 +1,68 @@
+<div class="ls" id="gs" data-state="loading">
+<section class="ls-section" aria-labelledby="gs-title">
+  <h2 id="gs-title">Análise de gastos com contratos reais do Departamento do Interior dos EUA</h2>
+  <p class="ls-lede">O USAspending publica cada ação de contrato do governo federal americano: valor empenhado, fornecedor, categoria, como foi a concorrência e quantas propostas chegaram. Esta página usa todas as ações do Departamento do Interior nos anos fiscais de 2016 a 2025 e faz quatro perguntas de spend analytics. Onde está o gasto e quão concentrado ele é. Quanto dele passa por disputa real. Se os valores contratados se amontoam logo abaixo do limite em que o processo fica mais pesado. E se o fim do ano fiscal acelera os empenhos.</p>
+  <dl class="ls-kpis">
+    <div><dt>Empenhado, anos fiscais 2016–2025</dt><dd data-k="total">—</dd></div>
+    <div><dt>Fornecedores que somam 80 % do gasto (2025)</dt><dd data-k="for80">—</dd></div>
+    <div><dt>Contratos logo abaixo do limite de US$ 250 mil acima do esperado</dt><dd data-k="bunch">—</dd></div>
+    <div><dt>Gasto do ano concentrado na penúltima semana (média)</dt><dd data-k="peak">—</dd></div>
+  </dl>
+  <p class="ls-note" id="gs-kpi-note">Carregando os contratos…</p>
+  <p class="ls-note" id="gs-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="gs-map-title">
+  <h2 id="gs-map-title">Onde está o gasto</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Gasto por ano"><table class="ls-table" id="gs-years"><caption>Empenho líquido e concentração de fornecedores por ano fiscal</caption></table></div>
+  <figure class="ls-chart"><svg id="gs-lorenz" viewBox="0 0 760 300" role="img" aria-labelledby="gs-lorenz-cap"></svg>
+    <figcaption id="gs-lorenz-cap">Curva de Lorenz do último ano fiscal: fornecedores ordenados do menor para o maior empenho.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Categorias"><table class="ls-table" id="gs-cats"><caption>Categorias de produto ou serviço nos cinco últimos anos, com a concentração de fornecedores em cada uma</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Maiores fornecedores"><table class="ls-table" id="gs-top"><caption>Os dez maiores fornecedores do último ano fiscal</caption></table></div>
+  <p class="ls-note" id="gs-map-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="gs-comp-title">
+  <h2 id="gs-comp-title">Concorrência e proposta única</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Concorrência por ano"><table class="ls-table" id="gs-comp"><caption>Contratos novos por ano fiscal: sem concorrência e com uma só proposta (IC 95 % de Wilson)</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Proposta única por categoria"><table class="ls-table" id="gs-comp-cat"><caption>Proposta única entre contratos disputados, por categoria, nos cinco últimos anos (categorias com 500 contratos ou mais)</caption></table></div>
+  <p class="ls-note" id="gs-comp-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="gs-sat-title">
+  <h2 id="gs-sat-title">O limite de compra simplificada mudou, e os contratos mudaram junto</h2>
+  <figure class="ls-chart"><svg id="gs-share" viewBox="0 0 760 300" role="img" aria-labelledby="gs-share-cap"></svg>
+    <figcaption id="gs-share-cap">Entre os contratos novos a até US$ 10 mil de cada valor, a parcela que fica abaixo ou exatamente nele. Sem amontoamento, a parcela fica perto de metade. Faixas de 95 % de Wilson.</figcaption></figure>
+  <figure class="ls-chart"><svg id="gs-before" viewBox="0 0 760 280" role="img" aria-labelledby="gs-before-cap"></svg>
+    <figcaption id="gs-before-cap">Antes da mudança (out/2015 a mai/2018), em torno de US$ 150 mil: contratos por faixa de US$ 2.500 e a densidade esperada sem o limite.</figcaption></figure>
+  <figure class="ls-chart"><svg id="gs-after" viewBox="0 0 760 280" role="img" aria-labelledby="gs-after-cap"></svg>
+    <figcaption id="gs-after-cap">Depois da mudança (anos fiscais 2019 a 2025), em torno de US$ 250 mil.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Estimativas de amontoamento"><table class="ls-table" id="gs-bunch"><caption>Excesso de contratos nos US$ 15 mil abaixo de cada valor, sobre a densidade esperada (IC 95 % por reamostragem de contratos)</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Logo abaixo e logo acima"><table class="ls-table" id="gs-sides"><caption>Contratos de 2019 a 2023 logo abaixo e logo acima de US$ 250 mil</caption></table></div>
+  <p class="ls-note" id="gs-sat-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="gs-ye-title">
+  <h2 id="gs-ye-title">O fim do ano fiscal</h2>
+  <figure class="ls-chart"><svg id="gs-weeks" viewBox="0 0 760 300" role="img" aria-labelledby="gs-weeks-cap"></svg>
+    <figcaption id="gs-weeks-cap">Parcela do empenho do ano em cada semana, contada de trás para a frente a partir de 30 de setembro. Linha: média de 2016 a 2025; faixa: menor e maior ano; tracejado: uma semana média (1/52).</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Fim do ano por ano"><table class="ls-table" id="gs-ye"><caption>A medida de Liebman e Mahoney e o pico de setembro, por ano fiscal</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Contratos de setembro"><table class="ls-table" id="gs-ye-sides"><caption>Contratos novos assinados nos 30 últimos dias do ano fiscal e no resto do ano</caption></table></div>
+  <p class="ls-note" id="gs-ye-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="gs-method-title">
+  <h2 id="gs-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: transações de contratos primários do USAspending.gov (obra do governo dos EUA, domínio público), agência 014, anos fiscais 2016–2025. Espelho abigailhaddad/usaspending-bulk-awards fixado por commit, com SHA-256 de cada arquivo. 1.000 transações de 2024 foram conferidas, campo a campo, contra um segundo espelho montado por outra pessoa (zzsi/usaspending_2024_all_contracts); todas bateram.</li>
+    <li>Registros de veículos de contratação (IDV) ficam fora: o gasto aparece nas ordens feitas sob eles. Contrato novo é a ação de modificação 0 com valor positivo. Fornecedor é a matriz informada (UEI), ou o próprio UEI na falta dela; uma empresa com mais de uma matriz registrada conta como duas na concentração.</li>
+    <li>Cerca de um quarto do valor foi contratado pelo Interior com dinheiro de outros órgãos, sobretudo Saúde e Defesa. As medidas principais usam tudo o que o Interior contratou, e as duas mais sensíveis são repetidas só com dinheiro do próprio Interior.</li>
+    <li>Limite de compra simplificada: US$ 150 mil até a lei orçamentária de defesa de 2018 (NDAA FY2018, seção 805), US$ 250 mil depois. Os órgãos puderam adotar o novo valor por desvio de classe a partir de fevereiro de 2018, e a FAR só foi alterada em 2020. Por isso jun–set/2018 fica de fora como transição. Estimador de amontoamento: contagens por faixa de US$ 2.500, polinômio de grau 5 ajustado fora da janela de ±US$ 15 mil, com indicadores para valores redondos (múltiplos de 100, 50, 25 e 10 mil), excesso B dentro da janela abaixo e falta M acima (Chetty et al., 2011; Kleven, 2016). Intervalos por 300 reamostragens de contratos. Valores sem limite nenhum servem de placebo.</li>
+    <li>Fim do ano: medida de Liebman e Mahoney (2017), gasto por dia nos 7 últimos dias do ano fiscal sobre o gasto por dia no resto do ano. Como referência, eles mediram 4,9 vezes em 14,6 milhões de contratos federais de 2004 a 2009.</li>
+    <li>Tudo é observacional. O amontoamento mostra que os valores reagem ao limite; não diz se o contrato foi dividido ou se o preço foi ajustado, nem se houve irregularidade. Ter uma só proposta ou não ter disputa não mede qualidade, e a página não tem a qualidade dos projetos que Liebman e Mahoney usaram.</li>
+    <li>A demonstração original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch usaspending-interior
+python scripts/build_spend_9l.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/spend/analytics.py">Código em spend/analytics.py</a> · <a href="https://huggingface.co/datasets/abigailhaddad/usaspending-bulk-awards">Espelho no Hugging Face</a> · <a href="https://www.usaspending.gov/download_center/award_data_archive">Arquivo oficial do USAspending</a> · <a href="/data/spend-9l.json">Resultados em JSON</a></details>
+</section>
+</div>

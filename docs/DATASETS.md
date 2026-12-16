@@ -189,6 +189,14 @@ Nenhum dado novo: o #091 usa o manifesto `data/hf/olist.json` (só baixado; o si
 
 Nenhum dado novo: o #095 usa a tabela de faturas limpa e versionada do Online Retail II (`data/online-retail/manifest.json`, CC BY 4.0), a mesma das fases 9a e 9h.
 
+## Fase 9l, análise de gastos
+
+| Manifesto | Origem | Projetos | Licença | Situação |
+|---|---|---|---|---|
+| `data/hf/usaspending-interior.json` | USAspending.gov Award Data Archive, contratos primários da agência 014 (Interior), anos fiscais 2016–2025, pelo espelho `abigailhaddad/usaspending-bulk-awards` @ `9746821`; 1.000 transações de 2024 conferidas campo a campo contra `zzsi/usaspending_2024_all_contracts`, com chave, valor, data, fornecedor e código de produto iguais em todas | #089 | Domínio público (obra do governo dos EUA) | 119 MB em 11 parquets só baixados, cada um conferido pelo SHA-256 do objeto LFS; o site publica agregados e os nomes dos dez maiores fornecedores, públicos na fonte |
+
+O espelho guarda uma cópia por fatia e não mantém histórico de versões dos anos antigos. Se o commit fixado deixar de existir, o `fetch` falha em vez de baixar outra versão.
+
 ## Adicionar um dataset
 
 1. Ler o cartão no Hub: licença, origem, citação, divisão treino/teste e contagens.
