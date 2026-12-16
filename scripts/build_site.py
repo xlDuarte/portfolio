@@ -1221,6 +1221,11 @@ REAL_SECTIONS = {
                  "vendedores da Olist (2017–2018; só agregados, sem identificar vendedores). A demonstração original, "
                  "mais abaixo, usa dados exclusivamente SINTÉTICOS.",
          "fact": "Vendedores reais (Olist) + demonstração sintética"},
+    33: {"fragment": ROOT / "scripts" / "fragments" / "033-counterparty.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> O escore de risco de contraparte usa contratos "
+                 "reais de cinco órgãos civis dos EUA (USAspending, domínio público). A classificação original, mais "
+                 "abaixo, usa DADOS 100% SINTÉTICOS.",
+         "fact": "Contratos reais do governo dos EUA + demonstração sintética"},
     21: {"fragment": ROOT / "scripts" / "fragments" / "021-capex.html",
          "note": "<strong>Dados reais e sintéticos, separados.</strong> A classe de referência usa contratos reais de "
                  "construção e reforma do Departamento do Interior dos EUA (USAspending, domínio público). A "
