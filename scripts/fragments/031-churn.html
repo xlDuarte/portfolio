@@ -1,0 +1,57 @@
+<div class="ls" id="sv" data-state="loading">
+<section class="ls-section" aria-labelledby="sv-title">
+  <h2 id="sv-title">Churn de vendedores num marketplace: análise de sobrevivência com censura e validação no tempo</h2>
+  <p class="ls-lede">Num marketplace, cada vendedor é um contrato B2B que pode parar de vender sem avisar. A página acompanha os 3.053 vendedores reais da Olist de 2016 a 2018 e trata o abandono como tempo até o evento. Quem ainda está ativo no fim da base entra como censurado, não como cliente que ficou. O modelo usa só o que se sabe 90 dias depois da primeira venda, é treinado nos vendedores que entraram até setembro de 2017 e testado nos que entraram depois. A página também mostra uma armadilha da própria definição de churn e o que acontece com a calibração quando a base muda.</p>
+  <dl class="ls-kpis">
+    <div><dt>Vida mediana de um vendedor (Kaplan–Meier)</dt><dd data-k="life">—</dd></div>
+    <div><dt>Concordância no teste: modelo / só dias com venda</dt><dd data-k="c">—</dd></div>
+    <div><dt>Entre os vendedores ainda ativos: modelo / só dias com venda</dt><dd data-k="cact">—</dd></div>
+    <div><dt>Churn em 180 dias no teste: previsto pela base do treino / observado</dt><dd data-k="cal">—</dd></div>
+  </dl>
+  <p class="ls-note" id="sv-kpi-note">Carregando os vendedores…</p>
+  <p class="ls-note" id="sv-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="sv-life-title">
+  <h2 id="sv-life-title">Quanto tempo um vendedor fica</h2>
+  <figure class="ls-chart"><svg id="sv-life" viewBox="0 0 760 280" role="img" aria-labelledby="sv-life-cap"></svg>
+    <figcaption id="sv-life-cap">Fração de vendedores que ainda não abandonaram, por dias desde a primeira venda (Kaplan–Meier com censura no fim da base). O abandono é declarado depois de 90 dias sem venda.</figcaption></figure>
+  <p class="ls-note" id="sv-life-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="sv-risk-title">
+  <h2 id="sv-risk-title">O modelo separa quem vai sair?</h2>
+  <figure class="ls-chart"><svg id="sv-risk" viewBox="0 0 760 280" role="img" aria-labelledby="sv-risk-cap"></svg>
+    <figcaption id="sv-risk-cap">Vendedores do teste divididos em três grupos iguais pelo risco previsto no 90º dia; a curva mostra quantos de cada grupo seguem ativos nos dias seguintes.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Discriminação"><table class="ls-table" id="sv-disc"><caption>Discriminação no teste (vendedores que entraram a partir de outubro de 2017)</caption></table></div>
+  <p class="ls-note" id="sv-disc-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="sv-coef-title">
+  <h2 id="sv-coef-title">O que pesa no risco</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Razões de risco"><table class="ls-table" id="sv-coef"><caption>Razão de risco por desvio-padrão da variável, modelo de Cox no treino (IC 95 %)</caption></table></div>
+  <p class="ls-note" id="sv-coef-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="sv-cal-title">
+  <h2 id="sv-cal-title">Calibração em 180 dias</h2>
+  <figure class="ls-chart"><svg id="sv-cal" viewBox="0 0 760 300" role="img" aria-labelledby="sv-cal-cap"></svg>
+    <figcaption id="sv-cal-cap">Risco previsto de abandono em 180 dias contra o risco observado (Kaplan–Meier) em cada décimo de risco previsto, no teste.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Calibração"><table class="ls-table" id="sv-caltab"><caption>Previsão média e Brier com pesos pela censura, horizonte de 180 dias</caption></table></div>
+  <p class="ls-note" id="sv-cal-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="sv-method-title">
+  <h2 id="sv-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: Brazilian E-Commerce Public Dataset by Olist (Kaggle, CC BY-NC-SA 4.0), por um espelho no Hugging Face fixado por commit, conferido arquivo a arquivo com um segundo espelho; a tabela de avaliações foi incluída nesta fase com a mesma conferência. Os arquivos só são baixados; o site publica coeficientes e agregados.</li>
+    <li>Atividade de um vendedor: datas de compra dos itens que ele vendeu, sem pedidos cancelados ou indisponíveis, até 31/08/2018. O abandono é declarado após 90 dias sem venda. O tempo vai da primeira venda até a última venda mais 90 dias; quem vendeu nos últimos 90 dias da base é censurado.</li>
+    <li>Marco de 90 dias: entram só vendedores ainda ativos 90 dias depois da primeira venda (2.158). As variáveis usam apenas vendas, entregas e avaliações datadas até esse dia. O modelo é o de Cox, com variáveis padronizadas no treino. O efeito da recência pode mudar depois de um corte no tempo, e esse corte (30, 60 ou 90 dias) é escolhido pela verossimilhança do treino.</li>
+    <li>Avaliação no teste: concordância de Harrell (com bootstrap), AUC dependente do tempo com pesos pela censura (Uno) em 90 e 180 dias, Brier com pesos pela censura em 180 dias e calibração por décimo contra o Kaplan–Meier. Os vendedores do teste têm no máximo 8 meses de acompanhamento, então os horizontes vão até 180 dias.</li>
+    <li>Abandonar a Olist não quer dizer fechar a empresa: o vendedor pode ter mudado de canal. Também não há dado de contrato, comissão ou contato comercial, então a página mede risco, não o efeito de uma ação de retenção.</li>
+    <li>A classificação original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch olist
+python scripts/build_churn_9i.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/churn/survival.py">Código em churn/</a> · <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Olist no Kaggle</a> · <a href="/data/churn-9i.json">Resultados em JSON</a></details>
+</section>
+</div>

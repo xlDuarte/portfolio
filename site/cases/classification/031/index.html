@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/classification/">Classificação</a></li><li aria-current="page">#031</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,19 +26,77 @@
   <p class="kicker">Industrial · Classificação · Projeto #031</p>
   <h1>Predição de Churn em Contratos B2B Industriais</h1>
   <p class="lede">Identificação preventiva de contas corporativas com risco de redução de volume ou migração.</p>
-  <div class="note">Rótulos e observações inteiramente sintéticos, sem métricas industriais reais e sem decisões automatizadas.</div>
+  <div class="note"><strong>Dados reais e sintéticos, separados.</strong> A análise de sobrevivência usa a atividade real dos 3.053 vendedores da Olist (2016–2018; só coeficientes e agregados são publicados). A classificação original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</div>
 </section>
+<div class="wrap"><div class="ls" id="sv" data-state="loading">
+<section class="ls-section" aria-labelledby="sv-title">
+  <h2 id="sv-title">Churn de vendedores num marketplace: análise de sobrevivência com censura e validação no tempo</h2>
+  <p class="ls-lede">Num marketplace, cada vendedor é um contrato B2B que pode parar de vender sem avisar. A página acompanha os 3.053 vendedores reais da Olist de 2016 a 2018 e trata o abandono como tempo até o evento. Quem ainda está ativo no fim da base entra como censurado, não como cliente que ficou. O modelo usa só o que se sabe 90 dias depois da primeira venda, é treinado nos vendedores que entraram até setembro de 2017 e testado nos que entraram depois. A página também mostra uma armadilha da própria definição de churn e o que acontece com a calibração quando a base muda.</p>
+  <dl class="ls-kpis">
+    <div><dt>Vida mediana de um vendedor (Kaplan–Meier)</dt><dd data-k="life">—</dd></div>
+    <div><dt>Concordância no teste: modelo / só dias com venda</dt><dd data-k="c">—</dd></div>
+    <div><dt>Entre os vendedores ainda ativos: modelo / só dias com venda</dt><dd data-k="cact">—</dd></div>
+    <div><dt>Churn em 180 dias no teste: previsto pela base do treino / observado</dt><dd data-k="cal">—</dd></div>
+  </dl>
+  <p class="ls-note" id="sv-kpi-note">Carregando os vendedores…</p>
+  <p class="ls-note" id="sv-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="sv-life-title">
+  <h2 id="sv-life-title">Quanto tempo um vendedor fica</h2>
+  <figure class="ls-chart"><svg id="sv-life" viewBox="0 0 760 280" role="img" aria-labelledby="sv-life-cap"></svg>
+    <figcaption id="sv-life-cap">Fração de vendedores que ainda não abandonaram, por dias desde a primeira venda (Kaplan–Meier com censura no fim da base). O abandono é declarado depois de 90 dias sem venda.</figcaption></figure>
+  <p class="ls-note" id="sv-life-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="sv-risk-title">
+  <h2 id="sv-risk-title">O modelo separa quem vai sair?</h2>
+  <figure class="ls-chart"><svg id="sv-risk" viewBox="0 0 760 280" role="img" aria-labelledby="sv-risk-cap"></svg>
+    <figcaption id="sv-risk-cap">Vendedores do teste divididos em três grupos iguais pelo risco previsto no 90º dia; a curva mostra quantos de cada grupo seguem ativos nos dias seguintes.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Discriminação"><table class="ls-table" id="sv-disc"><caption>Discriminação no teste (vendedores que entraram a partir de outubro de 2017)</caption></table></div>
+  <p class="ls-note" id="sv-disc-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="sv-coef-title">
+  <h2 id="sv-coef-title">O que pesa no risco</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Razões de risco"><table class="ls-table" id="sv-coef"><caption>Razão de risco por desvio-padrão da variável, modelo de Cox no treino (IC 95 %)</caption></table></div>
+  <p class="ls-note" id="sv-coef-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="sv-cal-title">
+  <h2 id="sv-cal-title">Calibração em 180 dias</h2>
+  <figure class="ls-chart"><svg id="sv-cal" viewBox="0 0 760 300" role="img" aria-labelledby="sv-cal-cap"></svg>
+    <figcaption id="sv-cal-cap">Risco previsto de abandono em 180 dias contra o risco observado (Kaplan–Meier) em cada décimo de risco previsto, no teste.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Calibração"><table class="ls-table" id="sv-caltab"><caption>Previsão média e Brier com pesos pela censura, horizonte de 180 dias</caption></table></div>
+  <p class="ls-note" id="sv-cal-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="sv-method-title">
+  <h2 id="sv-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: Brazilian E-Commerce Public Dataset by Olist (Kaggle, CC BY-NC-SA 4.0), por um espelho no Hugging Face fixado por commit, conferido arquivo a arquivo com um segundo espelho; a tabela de avaliações foi incluída nesta fase com a mesma conferência. Os arquivos só são baixados; o site publica coeficientes e agregados.</li>
+    <li>Atividade de um vendedor: datas de compra dos itens que ele vendeu, sem pedidos cancelados ou indisponíveis, até 31/08/2018. O abandono é declarado após 90 dias sem venda. O tempo vai da primeira venda até a última venda mais 90 dias; quem vendeu nos últimos 90 dias da base é censurado.</li>
+    <li>Marco de 90 dias: entram só vendedores ainda ativos 90 dias depois da primeira venda (2.158). As variáveis usam apenas vendas, entregas e avaliações datadas até esse dia. O modelo é o de Cox, com variáveis padronizadas no treino. O efeito da recência pode mudar depois de um corte no tempo, e esse corte (30, 60 ou 90 dias) é escolhido pela verossimilhança do treino.</li>
+    <li>Avaliação no teste: concordância de Harrell (com bootstrap), AUC dependente do tempo com pesos pela censura (Uno) em 90 e 180 dias, Brier com pesos pela censura em 180 dias e calibração por décimo contra o Kaplan–Meier. Os vendedores do teste têm no máximo 8 meses de acompanhamento, então os horizontes vão até 180 dias.</li>
+    <li>Abandonar a Olist não quer dizer fechar a empresa: o vendedor pode ter mudado de canal. Também não há dado de contrato, comissão ou contato comercial, então a página mede risco, não o efeito de uma ação de retenção.</li>
+    <li>A classificação original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch olist
+python scripts/build_churn_9i.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/churn/survival.py">Código em churn/</a> · <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Olist no Kaggle</a> · <a href="/data/churn-9i.json">Resultados em JSON</a></details>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><section data-evidence><h2>Resultados calculados</h2><p class="small muted">Gerado pelo próprio código do projeto e salvo em <code>metrics.json</code> ao lado desta página.</p><dl class="metrics"><div><dt>Train rows</dt><dd>360</dd></div><div><dt>Calibration rows</dt><dd>120</dd></div><div><dt>Test rows</dt><dd>120</dd></div><div><dt>Positive test count</dt><dd>63</dd></div><div><dt>Threshold selected on calibration</dt><dd>0,150</dd></div><div><dt>Dummy ROC AUC</dt><dd>0,500</dd></div><div><dt>Logistic ROC AUC</dt><dd>0,754</dd></div><div><dt>Gradient boosting ROC AUC</dt><dd>0,703</dd></div><div><dt>Precisão média</dt><dd>0,739</dd></div></dl><h3>Matriz de confusão no teste</h3><div class="table-wrap"><table><tr><th></th><th class="r">Previsto 0</th><th class="r">Previsto 1</th></tr><tr><th>Real 0</th><td class="r num">11</td><td class="r num">46</td></tr><tr><th>Real 1</th><td class="r num">6</td><td class="r num">57</td></tr></table></div><ul><li><strong>Origem dos dados:</strong> synthetic deterministic generator, not real observations</li><li><strong>Controle de vazamento:</strong> preprocessing fit on train; threshold optimized on calibration; test untouched</li><li><strong>Limitação:</strong> synthetic generated labels; no external validation, production decisioning or measured impact</li></ul></section></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #031</li><li>Classificação</li><li>Mais completo do grupo</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #031</li><li>Classificação</li><li>Mais completo do grupo</li><li>Vendedores reais (Olist) + classificador sintético</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/04-classification/031-b2b-industrial-contract-churn-prediction">Pasta do projeto no GitHub</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><span></span><a class="next" href="/cases/classification/032/"><span class="small muted">Próximo</span>#032 Aprovação Automatizada de Crédito para Fornecedores</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>
