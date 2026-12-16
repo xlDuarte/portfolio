@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/business/">BI e finanças</a></li><li aria-current="page">#086</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,21 +26,73 @@
   <p class="kicker">Industrial · BI e finanças · Projeto #086</p>
   <h1>Matriz de Risco e Heatmap Operacional (Sistema Prontos)</h1>
   <p class="lede">Mapeamento crítico de probabilidade × impacto financeiro/operacional para governança.</p>
-  <div class="note"><strong>Limites:</strong> ERP e indicadores totalmente fictícios, sem SAP/Ariba, desempenho financeiro real, relatório Power BI Desktop testado ou conformidade regulatória comprovada.</div>
+  <div class="note"><strong>Dados reais e sintéticos, separados.</strong> A matriz de risco é testada com perigos reais: os relatos de lesão grave da indústria dos EUA (OSHA, domínio público). O ERP e os indicadores da demonstração original, mais abaixo, são dados exclusivamente SINTÉTICOS.</div>
 </section>
+<div class="wrap"><div class="ls" id="mz" data-state="loading">
+<section class="ls-section" aria-labelledby="mz-title">
+  <h2 id="mz-title">Uma matriz de risco 5 × 5 contra o risco que ela deveria ordenar</h2>
+  <p class="ls-lede">A matriz de risco classifica cada perigo em cinco níveis de probabilidade e cinco de impacto, multiplica os dois e pinta o resultado. Aqui os perigos são reais: os tipos de evento que causaram lesão grave na indústria dos EUA de 2015 a 2023, segundo a OSHA. Probabilidade é o número de relatos por ano. Impacto é a parcela desses relatos com amputação ou perda de olho. O produto dos dois eixos é o número esperado de amputações e perdas de olho por ano, justamente o que a matriz diz ordenar. A página mede o que ela preserva, o que esconde e quanto a cor depende de escolhas de quem a desenha.</p>
+  <dl class="ls-kpis">
+    <div><dt>Perigos "críticos" e sua parte das amputações esperadas</dt><dd data-k="crit">—</dd></div>
+    <div><dt>Diferença de risco entre perigos críticos</dt><dd data-k="range">—</dd></div>
+    <div><dt>Perigos que mudam de cor com outros cortes defensáveis</dt><dd data-k="design">—</dd></div>
+    <div><dt>Perigos que mudam de cor de 2015–2019 para 2020–2023</dt><dd data-k="oot">—</dd></div>
+  </dl>
+  <p class="ls-note" id="mz-kpi-note">Carregando os perigos…</p>
+  <p class="ls-note" id="mz-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="mz-map-title">
+  <h2 id="mz-map-title">A matriz</h2>
+  <figure class="ls-chart"><svg id="mz-scatter" viewBox="0 0 760 360" role="img" aria-labelledby="mz-scatter-cap"></svg>
+    <figcaption id="mz-scatter-cap">Cada ponto é um tipo de evento OIICS com 20 relatos ou mais. Eixo horizontal em escala logarítmica. As linhas pontilhadas são os cortes da matriz; as curvas tracejadas marcam 1, 10 e 100 amputações ou perdas de olho esperadas por ano.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Faixas de cor"><table class="ls-table" id="mz-bands"><caption>O que cada cor contém</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Maiores riscos"><table class="ls-table" id="mz-top"><caption>Os 15 perigos com mais amputações e perdas de olho esperadas por ano (IC 95 % por Poisson)</caption></table></div>
+  <p class="ls-note" id="mz-map-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="mz-lose-title">
+  <h2 id="mz-lose-title">O que a matriz perde</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Inversões"><table class="ls-table" id="mz-rev"><caption>Inversões entre cores: o perigo de cor mais grave tem menos amputações esperadas</caption></table></div>
+  <p class="ls-note" id="mz-lose-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="mz-move-title">
+  <h2 id="mz-move-title">Quanto a cor depende de escolhas e de sorte</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Desenhos da matriz"><table class="ls-table" id="mz-designs"><caption>Mesmos dados, cortes diferentes</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Instáveis"><table class="ls-table" id="mz-unstable"><caption>Perigos que mantêm a cor em menos de 80 % das simulações de ruído de amostragem (os oito de maior risco)</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Mudanças entre períodos"><table class="ls-table" id="mz-oot"><caption>Perigos que mudaram de cor entre 2015–2019 e 2020–2023 (amputações esperadas por ano em cada período)</caption></table></div>
+  <p class="ls-note" id="mz-move-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="mz-method-title">
+  <h2 id="mz-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: OSHA Severe Injury Reports, indústria de transformação (NAICS 31–33), estados sob a OSHA federal, 2015–2023, quando os eventos usavam a codificação OIICS 2.01 (Departamento do Trabalho dos EUA, domínio público; a procedência está no #012). Cada código de evento com 20 relatos ou mais é um perigo; esses 93 códigos cobrem 97 % dos relatos.</li>
+    <li>Matriz: probabilidade em cinco níveis pelos cortes de 3, 10, 30 e 100 relatos por ano (fator ≈ 3 entre níveis); impacto em cinco níveis pelos cortes de 5, 20, 40 e 60 % de relatos com amputação ou perda de olho. Pontuação = nível de probabilidade × nível de impacto; cores: 1–4 baixo, 5–9 médio, 10–14 alto, 15–25 crítico.</li>
+    <li>Comparações (Cox, 2008, <em>What's wrong with risk matrices?</em>, Risk Analysis 28): τ-b de Kendall entre pontuação e risco; inversão é um par em que a pontuação mais alta fica com o risco mais de 2 vezes menor; lacuna é um par com a mesma pontuação e risco mais de 10 vezes diferente. Ruído de amostragem: 2.000 sorteios com relatos ~ Poisson e graves ~ binomial nos valores observados. Fora do tempo: a mesma matriz em 2015–2019 e em 2020–2023, com taxas anuais de cada período.</li>
+    <li>Impacto aqui é amputação ou perda de olho, uma escolha de valor. Quedas e queimaduras causam fraturas e internações graves que essa medida não pesa; com outra escala de impacto, a ordem muda. A comparação é justa porque julga a matriz pelo produto dos próprios eixos, não porque esse produto seja a única medida de dano.</li>
+    <li>Não há exposição: relatos por ano não são probabilidade por trabalhador. Uma matriz de verdade numa empresa usaria a própria frequência; o problema de cortes e de cores é o mesmo.</li>
+    <li>A demonstração original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_osha.py
+python scripts/build_riskmatrix_9n.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/riskmatrix/matrix.py">Código em riskmatrix/matrix.py</a> · <a href="https://www.osha.gov/severe-injury-reports">Severe Injury Reports na OSHA</a> · <a href="/data/riskmatrix-9n.json">Resultados em JSON</a></details>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><h2>Pipeline auditável</h2><p>Consulta SQL realmente executada em SQLite, cálculo Python/Pandas específico, relatório JSON e visualização Matplotlib. Arquivos Power Query/DAX disponíveis como templates editáveis, não executados por CI.</p><h2>Reprodução</h2><pre class="cmd" tabindex="0">python -m pip install -r requirements/business.txt
 python projetos/09-business/086-operational-risk-matrix-heatmap/main.py --save
 python -m streamlit run business_batch/app.py</pre><footer>Revisão humana obrigatória para análise financeira, seleção de investimentos e conformidade.</footer></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #086</li><li>BI e finanças</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #086</li><li>BI e finanças</li><li>Exercício técnico</li><li>Perigos reais da OSHA + demonstração sintética</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/09-business/086-operational-risk-matrix-heatmap">Pasta do projeto no GitHub</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/projetos/09-business/086-operational-risk-matrix-heatmap/main.py">Código</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/business_batch/sql/086.sql">SQL</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/projetos/09-business/086-operational-risk-matrix-heatmap/README.md">Método e limites</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><a href="/cases/business/085/"><span class="small muted">Anterior</span>#085 Auditoria Contínua de Pagamentos e Conformidade SOX</a><a class="next" href="/cases/business/087/"><span class="small muted">Próximo</span>#087 Otimização de Portfólio de Projetos de Inovação (CAPEX)</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>

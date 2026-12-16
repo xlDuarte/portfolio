@@ -1221,6 +1221,11 @@ REAL_SECTIONS = {
                  "vendedores da Olist (2017–2018; só agregados, sem identificar vendedores). A demonstração original, "
                  "mais abaixo, usa dados exclusivamente SINTÉTICOS.",
          "fact": "Vendedores reais (Olist) + demonstração sintética"},
+    86: {"fragment": ROOT / "scripts" / "fragments" / "086-riskmatrix.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> A matriz de risco é testada com perigos reais: os "
+                 "relatos de lesão grave da indústria dos EUA (OSHA, domínio público). O ERP e os indicadores da "
+                 "demonstração original, mais abaixo, são dados exclusivamente SINTÉTICOS.",
+         "fact": "Perigos reais da OSHA + demonstração sintética"},
     12: {"fragment": ROOT / "scripts" / "fragments" / "012-injuries.html",
          "note": "<strong>Dados reais e sintéticos, separados.</strong> As lesões graves, a repetição por estabelecimento "
                  "e o calor usam os relatos reais da OSHA (Departamento do Trabalho dos EUA, domínio público). O clima "
