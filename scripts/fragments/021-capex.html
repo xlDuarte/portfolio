@@ -1,0 +1,50 @@
+<div class="ls" id="cx" data-state="loading">
+<section class="ls-section" aria-labelledby="cx-title">
+  <h2 id="cx-title">Quanto de contingência uma obra precisa? Classe de referência com contratos reais</h2>
+  <p class="ls-lede">Um orçamento de CAPEX é uma estimativa mais uma contingência. A previsão por classe de referência tira a contingência do que aconteceu com obras parecidas: para um orçamento P80, usa-se o acréscimo que 80 % delas não ultrapassaram. Aqui a classe de referência é real. São os contratos de construção e de reforma de imóveis do Departamento do Interior dos EUA assinados de 2016 a 2021, acompanhados por quatro anos depois da assinatura. A página mede quanto eles cresceram, testa a contingência calculada com 2016–2018 nos contratos de 2019–2021 e mostra por que a contingência de um programa inteiro não é a soma das contingências de cada obra.</p>
+  <dl class="ls-kpis">
+    <div><dt>Acréscimo para um orçamento P80 (2016–2018)</dt><dd data-k="p80">—</dd></div>
+    <div><dt>Contratos de 2019–2021 que ficaram dentro dele</dt><dd data-k="cov">—</dd></div>
+    <div><dt>Contratos sem nenhum acréscimo em 4 anos</dt><dd data-k="flat">—</dd></div>
+    <div><dt>Prazo final sobre o prazo assinado (mediana)</dt><dd data-k="time">—</dd></div>
+  </dl>
+  <p class="ls-note" id="cx-kpi-note">Carregando os contratos…</p>
+  <p class="ls-note" id="cx-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="cx-grow-title">
+  <h2 id="cx-grow-title">Quanto as obras crescem depois de assinadas</h2>
+  <figure class="ls-chart"><svg id="cx-hist" viewBox="0 0 760 300" role="img" aria-labelledby="cx-hist-cap"></svg>
+    <figcaption id="cx-hist-cap">Valor do contrato quatro anos após a assinatura sobre o valor assinado, em faixas de 2 %. Valores abaixo de 0,8 e acima de 1,6 entram nas faixas das pontas.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Crescimento por prazo"><table class="ls-table" id="cx-q"><caption>Crescimento depois de 1, 2 e 4 anos: percentis por contrato e razão ponderada pelo valor</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Por tipo"><table class="ls-table" id="cx-types"><caption>Percentis do crescimento em 4 anos por tipo de obra e de contratação</caption></table></div>
+  <p class="ls-note" id="cx-grow-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="cx-oot-title">
+  <h2 id="cx-oot-title">A contingência calculada no passado funcionou no futuro?</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Teste fora do tempo"><table class="ls-table" id="cx-up"><caption>Acréscimos calculados com os contratos de 2016–2018 e a parcela dos contratos de 2019–2021 que ficou dentro de cada um</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Por porte"><table class="ls-table" id="cx-size"><caption>P80 por quartil de valor assinado: um acréscimo único contra um acréscimo por porte</caption></table></div>
+  <p class="ls-note" id="cx-oot-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="cx-port-title">
+  <h2 id="cx-port-title">A contingência de um programa inteiro</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Carteira"><table class="ls-table" id="cx-port"><caption>Os 1.959 contratos de 2019–2021 como um programa: total final sobre total assinado, simulado com a classe de referência de 2016–2018</caption></table></div>
+  <p class="ls-note" id="cx-port-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="cx-method-title">
+  <h2 id="cx-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: ações de contrato do Departamento do Interior dos EUA no USAspending (domínio público), com a mesma cópia fixada e conferida do #089. Entram contratos com código de produto ou serviço do grupo Y (construção de estruturas) ou Z (manutenção, reforma e reparo de imóveis), assinados nos anos fiscais 2016–2021, com valor assinado de US$ 150 mil ou mais.</li>
+    <li>No FPDS, o campo de valor com todas as opções de cada ação é a mudança que ela provoca. Por isso o valor assinado é o da ação inicial, e o valor numa data é a soma até ela. O crescimento é medido no mesmo prazo para todos, 4 anos após a assinatura, sem descartar contrato ainda aberto. Inclui opções exercidas e mudanças de escopo: é crescimento do contrato, não só erro de estimativa.</li>
+    <li>Classe de referência (Flyvbjerg, 2006): o acréscimo de um orçamento Pq é o percentil q do crescimento na classe. Intervalos dos acréscimos por 2.000 reamostragens; cobertura com IC de Wilson; comparação de acréscimo único e por porte pela perda quantílica, com reamostragem pareada.</li>
+    <li>Programa: cada contrato de 2019–2021 recebe um crescimento sorteado da classe de 2016–2018, do conjunto todo ou do mesmo quartil de porte, em 4.000 sorteios. Os sorteios são independentes entre contratos; choques comuns, como inflação de materiais, deixariam a cauda do programa mais pesada.</li>
+    <li>É o valor contratado, não o custo final da obra para o órgão (projeto, fiscalização e outros contratos ficam fora). Um contrato de preço fixo transfere parte do risco ao construtor, e isso não aparece aqui.</li>
+    <li>A demonstração original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch usaspending-interior
+python scripts/build_capex_9o.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/capex/reference.py">Código em capex/reference.py</a> · <a href="https://www.usaspending.gov/download_center/award_data_archive">Arquivo oficial do USAspending</a> · <a href="/data/capex-9o.json">Resultados em JSON</a></details>
+</section>
+</div>

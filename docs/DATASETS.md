@@ -193,7 +193,7 @@ Nenhum dado novo: o #095 usa a tabela de faturas limpa e versionada do Online Re
 
 | Manifesto | Origem | Projetos | Licença | Situação |
 |---|---|---|---|---|
-| `data/hf/usaspending-interior.json` | USAspending.gov Award Data Archive, contratos primários da agência 014 (Interior), anos fiscais 2016–2025, pelo espelho `abigailhaddad/usaspending-bulk-awards` @ `9746821`; 1.000 transações de 2024 conferidas campo a campo contra `zzsi/usaspending_2024_all_contracts`, com chave, valor, data, fornecedor e código de produto iguais em todas | #089 | Domínio público (obra do governo dos EUA) | 119 MB em 11 parquets só baixados, cada um conferido pelo SHA-256 do objeto LFS; o site publica agregados e os nomes dos dez maiores fornecedores, públicos na fonte |
+| `data/hf/usaspending-interior.json` | USAspending.gov Award Data Archive, contratos primários da agência 014 (Interior), anos fiscais 2016–2025, pelo espelho `abigailhaddad/usaspending-bulk-awards` @ `9746821`; 1.000 transações de 2024 conferidas campo a campo contra `zzsi/usaspending_2024_all_contracts`, com chave, valor, data, fornecedor e código de produto iguais em todas | #089, #021 | Domínio público (obra do governo dos EUA) | 119 MB em 11 parquets só baixados, cada um conferido pelo SHA-256 do objeto LFS; o site publica agregados e os nomes dos dez maiores fornecedores, públicos na fonte |
 
 O espelho guarda uma cópia por fatia e não mantém histórico de versões dos anos antigos. Se o commit fixado deixar de existir, o `fetch` falha em vez de baixar outra versão.
 

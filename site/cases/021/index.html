@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/regression/">Regressão</a></li><li aria-current="page">#021</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,19 +26,70 @@
   <p class="kicker">Industrial · Regressão · Projeto #021</p>
   <h1>Estimativa de CAPEX para Instalações Industriais</h1>
   <p class="lede">Regressão XGBoost para estimar investimento de implantação fabril com base em capacidade e utilidades.</p>
-  <div class="note"><strong>Dados 100% sintéticos:</strong> Modelos realmente ajustados e avaliados em datasets artificiais versionados. Resultados não demonstram acurácia em dados empresariais, custo evitado ou ROI real.</div>
+  <div class="note"><strong>Dados reais e sintéticos, separados.</strong> A classe de referência usa contratos reais de construção e reforma do Departamento do Interior dos EUA (USAspending, domínio público). A demonstração original, mais abaixo, usa DADOS 100% SINTÉTICOS.</div>
 </section>
+<div class="wrap"><div class="ls" id="cx" data-state="loading">
+<section class="ls-section" aria-labelledby="cx-title">
+  <h2 id="cx-title">Quanto de contingência uma obra precisa? Classe de referência com contratos reais</h2>
+  <p class="ls-lede">Um orçamento de CAPEX é uma estimativa mais uma contingência. A previsão por classe de referência tira a contingência do que aconteceu com obras parecidas: para um orçamento P80, usa-se o acréscimo que 80 % delas não ultrapassaram. Aqui a classe de referência é real. São os contratos de construção e de reforma de imóveis do Departamento do Interior dos EUA assinados de 2016 a 2021, acompanhados por quatro anos depois da assinatura. A página mede quanto eles cresceram, testa a contingência calculada com 2016–2018 nos contratos de 2019–2021 e mostra por que a contingência de um programa inteiro não é a soma das contingências de cada obra.</p>
+  <dl class="ls-kpis">
+    <div><dt>Acréscimo para um orçamento P80 (2016–2018)</dt><dd data-k="p80">—</dd></div>
+    <div><dt>Contratos de 2019–2021 que ficaram dentro dele</dt><dd data-k="cov">—</dd></div>
+    <div><dt>Contratos sem nenhum acréscimo em 4 anos</dt><dd data-k="flat">—</dd></div>
+    <div><dt>Prazo final sobre o prazo assinado (mediana)</dt><dd data-k="time">—</dd></div>
+  </dl>
+  <p class="ls-note" id="cx-kpi-note">Carregando os contratos…</p>
+  <p class="ls-note" id="cx-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="cx-grow-title">
+  <h2 id="cx-grow-title">Quanto as obras crescem depois de assinadas</h2>
+  <figure class="ls-chart"><svg id="cx-hist" viewBox="0 0 760 300" role="img" aria-labelledby="cx-hist-cap"></svg>
+    <figcaption id="cx-hist-cap">Valor do contrato quatro anos após a assinatura sobre o valor assinado, em faixas de 2 %. Valores abaixo de 0,8 e acima de 1,6 entram nas faixas das pontas.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Crescimento por prazo"><table class="ls-table" id="cx-q"><caption>Crescimento depois de 1, 2 e 4 anos: percentis por contrato e razão ponderada pelo valor</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Por tipo"><table class="ls-table" id="cx-types"><caption>Percentis do crescimento em 4 anos por tipo de obra e de contratação</caption></table></div>
+  <p class="ls-note" id="cx-grow-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="cx-oot-title">
+  <h2 id="cx-oot-title">A contingência calculada no passado funcionou no futuro?</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Teste fora do tempo"><table class="ls-table" id="cx-up"><caption>Acréscimos calculados com os contratos de 2016–2018 e a parcela dos contratos de 2019–2021 que ficou dentro de cada um</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Por porte"><table class="ls-table" id="cx-size"><caption>P80 por quartil de valor assinado: um acréscimo único contra um acréscimo por porte</caption></table></div>
+  <p class="ls-note" id="cx-oot-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="cx-port-title">
+  <h2 id="cx-port-title">A contingência de um programa inteiro</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Carteira"><table class="ls-table" id="cx-port"><caption>Os 1.959 contratos de 2019–2021 como um programa: total final sobre total assinado, simulado com a classe de referência de 2016–2018</caption></table></div>
+  <p class="ls-note" id="cx-port-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="cx-method-title">
+  <h2 id="cx-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: ações de contrato do Departamento do Interior dos EUA no USAspending (domínio público), com a mesma cópia fixada e conferida do #089. Entram contratos com código de produto ou serviço do grupo Y (construção de estruturas) ou Z (manutenção, reforma e reparo de imóveis), assinados nos anos fiscais 2016–2021, com valor assinado de US$ 150 mil ou mais.</li>
+    <li>No FPDS, o campo de valor com todas as opções de cada ação é a mudança que ela provoca. Por isso o valor assinado é o da ação inicial, e o valor numa data é a soma até ela. O crescimento é medido no mesmo prazo para todos, 4 anos após a assinatura, sem descartar contrato ainda aberto. Inclui opções exercidas e mudanças de escopo: é crescimento do contrato, não só erro de estimativa.</li>
+    <li>Classe de referência (Flyvbjerg, 2006): o acréscimo de um orçamento Pq é o percentil q do crescimento na classe. Intervalos dos acréscimos por 2.000 reamostragens; cobertura com IC de Wilson; comparação de acréscimo único e por porte pela perda quantílica, com reamostragem pareada.</li>
+    <li>Programa: cada contrato de 2019–2021 recebe um crescimento sorteado da classe de 2016–2018, do conjunto todo ou do mesmo quartil de porte, em 4.000 sorteios. Os sorteios são independentes entre contratos; choques comuns, como inflação de materiais, deixariam a cauda do programa mais pesada.</li>
+    <li>É o valor contratado, não o custo final da obra para o órgão (projeto, fiscalização e outros contratos ficam fora). Um contrato de preço fixo transfere parte do risco ao construtor, e isso não aparece aqui.</li>
+    <li>A demonstração original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch usaspending-interior
+python scripts/build_capex_9o.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/capex/reference.py">Código em capex/reference.py</a> · <a href="https://www.usaspending.gov/download_center/award_data_archive">Arquivo oficial do USAspending</a> · <a href="/data/capex-9o.json">Resultados em JSON</a></details>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><dl class="metrics"><div><dt>Baseline · MAE</dt><dd>405.962</dd></div><div><dt>XGBoost · MAE</dt><dd>95.532</dd></div><div><dt>R² (holdout)</dt><dd>Não medido no estudo #021</dd></div><div><dt>Unidade de saída</dt><dd>BRL</dd></div></dl><h2>Método e evidências</h2><p>Treino 80% / teste 20% em CAPEX sintético. Pré-processamento ajustado somente aos dados de treino. Modelos: DummyRegressor, Ridge e XGBRegressor (quando disponível).</p><div class="table-wrap"><table><tbody><tr><th>Test mae brl</th><td class="r num">95,53</td></tr><tr><th>Test rmse brl</th><td class="r num">115,4</td></tr><tr><th>Baseline mae brl</th><td class="r num">406,0</td></tr></tbody></table></div><h2>Variáveis preditoras</h2><ul><li><code>area_m2</code></li><li><code>robots</code></li><li><code>utilities_complexity</code></li></ul><h2>Código, dados e reprodução</h2><div class="buttons"></div><h2>Limitações e próximos passos</h2><p>Para uso industrial: coletar séries e eventos reais com consentimento/licença, validar schema e identificadores, conferir vieses, monitorar drift, realizar backtesting e controlar versões. Não usar as estimativas publicadas em decisões operacionais ou financeiras reais.</p><div class="footer">© 2026 Gabriel Duarte · Estudo de caso demonstrativo verificável.</div></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #021</li><li>Regressão</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #021</li><li>Regressão</li><li>Exercício técnico</li><li>Contratos reais de obras do governo dos EUA + demonstração sintética</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/03-regression/021-industrial-facility-capex-valuation">Pasta do projeto no GitHub</a></li><li><a href="https://github.com/xlDuarte/portfolio/tree/main/case_studies">Código Python no GitHub</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/case_studies/data/capex_projects.csv">CSV sintético</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><span></span><a class="next" href="/cases/022/"><span class="small muted">Próximo</span>#022 Valor Residual e Depreciação de Frota Automotiva</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>
