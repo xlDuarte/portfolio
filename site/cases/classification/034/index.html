@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/classification/">Classificação</a></li><li aria-current="page">#034</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,19 +26,71 @@
   <p class="kicker">Industrial · Classificação · Projeto #034</p>
   <h1>Predição de Rotatividade (Turnover) em Operações</h1>
   <p class="lede">Detecção de fatores críticos de retenção de operadores especializados e engenheiros.</p>
-  <div class="note">Rótulos e observações inteiramente sintéticos, sem métricas industriais reais e sem decisões automatizadas.</div>
+  <div class="note"><strong>Dados reais e sintéticos, separados.</strong> As taxas de pedido de demissão usam a base pública de pessoal do governo federal dos EUA (OPM EHRI, domínio público), agregada em células. A classificação original, mais abaixo, usa DADOS 100% SINTÉTICOS.</div>
 </section>
+<div class="wrap"><div class="ls" id="qt" data-state="loading">
+<section class="ls-section" aria-labelledby="qt-title">
+  <h2 id="qt-title">Quem pede demissão no chão de fábrica: 19 milhões de pessoas-ano do serviço federal dos EUA</h2>
+  <p class="ls-lede">O governo federal dos EUA é um grande empregador industrial. Mantém estaleiros, depósitos de manutenção de aeronaves, arsenais e oficinas de veículos, com mais de cem mil mecânicos, eletricistas, soldadores e operadores de máquina. Também emprega cerca de cem mil profissionais de TI. O OPM, o órgão de pessoal do governo, publica mês a mês as saídas e o quadro completo de servidores, sem nome nem identificador. Com isso dá para medir a taxa de pedido de demissão de cada perfil: quem estava no quadro em 30 de setembro e pediu para sair nos doze meses seguintes.</p>
+  <dl class="ls-kpis">
+    <div><dt>Pedidos de demissão por ano nos ofícios industriais (2017–2024)</dt><dd data-k="shop">—</dd></div>
+    <div><dt>No primeiro ano de casa</dt><dd data-k="first">—</dd></div>
+    <div><dt>Em TI, no mesmo período</dt><dd data-k="it">—</dd></div>
+    <div><dt>Variação explicada fora do tempo (2020–2024)</dt><dd data-k="dev">—</dd></div>
+  </dl>
+  <p class="ls-note" id="qt-kpi-note">Carregando os dados do OPM…</p>
+  <p class="ls-note" id="qt-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="qt-who-title">
+  <h2 id="qt-who-title">Os primeiros anos decidem</h2>
+  <figure class="ls-chart"><svg id="qt-los" viewBox="0 0 760 300" role="img" aria-labelledby="qt-los-cap"></svg>
+    <figcaption id="qt-los-cap">Pedidos de demissão em 12 meses por tempo de casa no início do ano, anos fiscais 2017–2024.</figcaption></figure>
+  <figure class="ls-chart"><svg id="qt-rr" viewBox="0 0 760 420" role="img" aria-labelledby="qt-rr-cap"></svg>
+    <figcaption id="qt-rr-cap">Razões de taxa de uma regressão de Poisson com todos os fatores juntos e efeito de ano, anos fiscais 2017–2024 (IC 95 % corrigido pela sobredispersão). Vermelho aumenta a taxa, verde reduz.</figcaption></figure>
+  <p class="ls-note" id="qt-who-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="qt-year-title">
+  <h2 id="qt-year-title">O nível muda de um ano para outro; a estrutura, não</h2>
+  <figure class="ls-chart"><svg id="qt-years" viewBox="0 0 760 300" role="img" aria-labelledby="qt-years-cap"></svg>
+    <figcaption id="qt-years-cap">Taxa anual de pedidos de demissão por grupo de ocupação, anos fiscais 2017–2026.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Programa de 2025"><table class="ls-table" id="qt-drp"><caption>Ano fiscal 2025: pedidos de demissão comuns e pelo programa de demissão voluntária diferida</caption></table></div>
+  <p class="ls-note" id="qt-year-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="qt-test-title">
+  <h2 id="qt-test-title">Prever o ano seguinte</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Teste fora do tempo"><table class="ls-table" id="qt-oot"><caption>Cada ano previsto pelos três anteriores. Variação explicada: fração do desvio de Poisson eliminada em relação à taxa geral do ano anterior. (*) Ano do programa de 2025 e o seguinte</caption></table></div>
+  <p class="ls-note" id="qt-test-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="qt-method-title">
+  <h2 id="qt-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: liberação pública do EHRI, a base de pessoal do OPM, em domínio público. São usados os retratos do quadro em 30 de setembro de 2016 a 2025 e as ações de desligamento de outubro de 2016 a setembro de 2026, na última revisão publicada de cada mês. A cópia é a do espelho <code>impactproject/opm-ehri-data</code>, fixada por commit, e cada arquivo é conferido pelo SHA-256. O retrato de fevereiro de 2026 bate linha a linha com uma segunda cópia independente, salvo um código de plano de salário. Os registros são só baixados; o site publica agregados de grupos com pelo menos 10 pessoas.</li>
+    <li>População: servidores efetivos em tempo integral. Os ofícios industriais são as famílias do sistema federal de salários de manutenção, revisão e produção (eletrônica, elétrica, usinagem, metalurgia, encanamento, motores, aeronaves e outras). Os ofícios de operação e serviço são limpeza, cozinha, almoxarifado, transporte e embarcações. TI é a série 2210; os técnicos são as séries 0802, 0856 e 0895.</li>
+    <li>Não há identificador de pessoa, então a taxa é medida em células, como uma tábua atuarial. Uma célula combina grupo, tempo de casa, faixa de idade, órgão, chefia e condição de veterano. Os expostos vêm do retrato de setembro; os pedidos de demissão do ano seguinte caem na mesma célula. O tempo de casa de quem saiu volta para o início do ano pelo mês da saída. Quem foi contratado durante o ano fica de fora: são 72.261 pedidos de demissão de recém-contratados, que o retrato de setembro não enxerga. A idade só existe em faixas de cinco anos e não pode ser recuada; parte de quem saiu aparece uma faixa mais velha.</li>
+    <li>Modelo: regressão de Poisson com o logaritmo do quadro como deslocamento, interações de grupo com os três primeiros anos de casa e efeito do último ano. O desafiante são árvores com gradiente e perda de Poisson, levadas ao mesmo nível. Os dados têm sobredispersão (variância 3 a 4 vezes a de Poisson nos anos normais), e os intervalos são corrigidos por ela. O intervalo da diferença entre modelos vem de 400 reamostragens das células.</li>
+    <li>Limites: o evento é o pedido de demissão registrado, sem os motivos. Mudanças de ocupação ou de chefia durante o ano põem a pessoa em outra célula. Ações lançadas com atraso de até dois anos fazem o ano fiscal de 2026 ficar um pouco subestimado. O serviço federal tem estabilidade e aposentadoria próprias, então as taxas não valem para uma fábrica privada, embora o padrão por tempo de casa seja o mesmo descrito na literatura.</li>
+    <li>A demonstração original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch opm-ehri
+python scripts/build_attrition_9q.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/attrition/cells.py">Código em attrition/cells.py</a> · <a href="https://data.opm.gov/explore-data/data/data-downloads">Dados do OPM</a> · <a href="/data/attrition-9q.json">Resultados em JSON</a></details>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><section data-evidence><h2>Resultados calculados</h2><p class="small muted">Gerado pelo próprio código do projeto e salvo em <code>metrics.json</code> ao lado desta página.</p><dl class="metrics"><div><dt>Train rows</dt><dd>360</dd></div><div><dt>Calibration rows</dt><dd>120</dd></div><div><dt>Test rows</dt><dd>120</dd></div><div><dt>Positive test count</dt><dd>58</dd></div><div><dt>Threshold selected on calibration</dt><dd>0,300</dd></div><div><dt>Dummy ROC AUC</dt><dd>0,500</dd></div><div><dt>Logistic ROC AUC</dt><dd>0,746</dd></div><div><dt>Gradient boosting ROC AUC</dt><dd>0,739</dd></div><div><dt>Precisão média</dt><dd>0,716</dd></div></dl><h3>Matriz de confusão no teste</h3><div class="table-wrap"><table><tr><th></th><th class="r">Previsto 0</th><th class="r">Previsto 1</th></tr><tr><th>Real 0</th><td class="r num">31</td><td class="r num">31</td></tr><tr><th>Real 1</th><td class="r num">9</td><td class="r num">49</td></tr></table></div><ul><li><strong>Origem dos dados:</strong> synthetic deterministic generator, not real observations</li><li><strong>Controle de vazamento:</strong> preprocessing fit on train; threshold optimized on calibration; test untouched</li><li><strong>Limitação:</strong> synthetic generated labels; no external validation, production decisioning or measured impact</li></ul></section></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #034</li><li>Classificação</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #034</li><li>Classificação</li><li>Exercício técnico</li><li>Base real de pessoal do governo dos EUA + demonstração sintética</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/04-classification/034-shop-floor-tech-attrition-prediction">Pasta do projeto no GitHub</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><a href="/cases/classification/033/"><span class="small muted">Anterior</span>#033 Classificação de Risco de Contraparte e Compliance</a><a class="next" href="/cases/classification/035/"><span class="small muted">Próximo</span>#035 Triagem de Alertas de Cibersegurança e Phishing IT/OT</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>
