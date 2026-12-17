@@ -3,6 +3,7 @@
     python scripts/fetch_git_dataset.py uhcs     # 961 SEM micrographs of ultrahigh carbon steel (317 MB)
     python scripts/fetch_git_dataset.py neu      # 1,800 NEU steel surface defect images (78 MB)
     python scripts/fetch_git_dataset.py kitti    # KITTI tracking labels, calibration and PointRCNN detections (15 MB)
+    python scripts/fetch_git_dataset.py hai      # HAI 21.03 industrial control system security dataset (187 MB)
 
 Reads data/<name>/manifest.json (mirror, mirror_commit, paths, verify), fetches only those paths at that commit
 into data/external/<name>/ (ignored by git) and checks the hashes. Re-running is cheap when the files are there.

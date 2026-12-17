@@ -1,0 +1,39 @@
+{
+  "source": "HAI security dataset 21.03 (HIL-based Augmented ICS), ETRI / NSR, Coreia do Sul: banco de testes com caldeira Emerson Ovation (P1), turbina GE Mark VIe (P2), tratamento de água FESTO (P3) e simulador HIL de geração térmica e hidrelétrica reversível (P4); 78 variáveis a 1 Hz, 256 h normais em 3 arquivos (o README diz 352 h) e 112 h com 50 ataques rotulados em 5 arquivos",
+  "citation": "H.-K. Shin, W. Lee, J.-H. Yun, B.-G. Min. Two ICS security datasets and anomaly detection contest on the HIL-based augmented ICS testbed. CSET '21 (ACM), 2021. doi:10.1145/3474718.3474719",
+  "license": "CC BY-SA 4.0 (README do repositório; o bloco schema.org do mesmo README diz CC BY 4.0)",
+  "mirror": "https://github.com/icsdataset/hai",
+  "mirror_commit": "2a814cebc9a66b06c9e5cd545e2d72e65d383737",
+  "paths": [
+    "hai-21.03"
+  ],
+  "verify": {
+    "listing_sha256": "e90e2ffd7baecf2ab998f70450c9f071eb7de46093e2a7ff0256409cb04906ff",
+    "mode": "sha256 of the sorted lines '<path>\\t<sha256 of file>' for every file under the paths"
+  },
+  "expected": {
+    "files": 8,
+    "rows": {
+      "train1": 216000,
+      "train2": 226800,
+      "train3": 478800,
+      "test1": 43200,
+      "test2": 118800,
+      "test3": 108000,
+      "test4": 39600,
+      "test5": 92400
+    },
+    "attacks": {
+      "test1": 5,
+      "test2": 20,
+      "test3": 8,
+      "test4": 5,
+      "test5": 12
+    }
+  },
+  "cross_check": "Repositório oficial dos autores (o Kaggle é a outra cópia oficial e não é alcançável daqui). Conferência contra a documentação: horas e número de ataques por arquivo de teste batem com a tabela do README (5, 20, 8, 5 e 12 ataques; 12, 33, 30, 11 e 26 h); train1 e train2 batem (60 e 63 h); train3 tem 133 h contínuas, e não as 229 h da tabela. Sem lacunas de tempo em nenhum arquivo. Os 50 ataques batem um a um com a tabela do relatório técnico (pp. 36–38) em arquivo, ordem, início e duração, salvo o A209 (199 s nos rótulos, 159 s no relatório) e o A512 (começa às 11:20, e não 11:21).",
+  "redistribute": "Permitida com atribuição e mesma licença, mas os 187 MB comprimidos não são versionados: baixar com scripts/fetch_git_dataset.py hai; o site publica só agregados",
+  "projects": [
+    35
+  ]
+}

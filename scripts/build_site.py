@@ -1221,6 +1221,11 @@ REAL_SECTIONS = {
                  "vendedores da Olist (2017–2018; só agregados, sem identificar vendedores). A demonstração original, "
                  "mais abaixo, usa dados exclusivamente SINTÉTICOS.",
          "fact": "Vendedores reais (Olist) + demonstração sintética"},
+    35: {"fragment": ROOT / "scripts" / "fragments" / "035-otsec.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> Os detectores de ataque usam o HAI 21.03, banco de "
+                 "testes real de controle industrial com 50 ataques rotulados (CC BY-SA 4.0). A classificação original, "
+                 "mais abaixo, usa DADOS 100% SINTÉTICOS.",
+         "fact": "Banco de testes real de controle industrial + demonstração sintética"},
     34: {"fragment": ROOT / "scripts" / "fragments" / "034-attrition.html",
          "note": "<strong>Dados reais e sintéticos, separados.</strong> As taxas de pedido de demissão usam a base pública "
                  "de pessoal do governo federal dos EUA (OPM EHRI, domínio público), agregada em células. A classificação "
