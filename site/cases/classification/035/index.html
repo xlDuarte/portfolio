@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/cases/classification/">Classificação</a></li><li aria-current="page">#035</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,19 +26,69 @@
   <p class="kicker">Industrial · Classificação · Projeto #035</p>
   <h1>Triagem de Alertas de Cibersegurança e Phishing IT/OT</h1>
   <p class="lede">Classificação de comunicações maliciosas e ruído em redes corporativas e industriais.</p>
-  <div class="note">Rótulos e observações inteiramente sintéticos, sem métricas industriais reais e sem decisões automatizadas.</div>
+  <div class="note"><strong>Dados reais e sintéticos, separados.</strong> Os detectores de ataque usam o HAI 21.03, banco de testes real de controle industrial com 50 ataques rotulados (CC BY-SA 4.0). A classificação original, mais abaixo, usa DADOS 100% SINTÉTICOS.</div>
 </section>
+<div class="wrap"><div class="ls" id="ot" data-state="loading">
+<section class="ls-section" aria-labelledby="ot-title">
+  <h2 id="ot-title">Alarmes de ataque numa planta industrial real: caldeira, turbina e água</h2>
+  <p class="ls-lede">O HAI é um banco de testes coreano de sistemas de controle industrial, com uma caldeira em DCS Emerson, uma turbina em DCS GE, um circuito de tratamento de água e um simulador de usina ligado em malha. A equipe registrou 78 variáveis por segundo durante 368 horas e executou 50 ataques: o atacante muda set points ou saídas dos controladores e, em parte deles, falsifica a medição que o operador vê na tela. A pergunta é a de um centro de operações de segurança industrial: quantos ataques um detector pega e quantos alarmes falsos por dia isso custa ao operador.</p>
+  <dl class="ls-kpis">
+    <div><dt>Ataques detectados (erro PCA, média de 30 s)</dt><dd data-k="found">—</dd></div>
+    <div><dt>Alarmes falsos por dia nos dias de teste</dt><dd data-k="fa">—</dd></div>
+    <div><dt>Mediana até o primeiro alarme</dt><dd data-k="delay">—</dd></div>
+    <div><dt>F1 "ajustado" de um escore aleatório</dt><dd data-k="rand">—</dd></div>
+  </dl>
+  <p class="ls-note" id="ot-kpi-note">Carregando os dados do HAI…</p>
+  <p class="ls-note" id="ot-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="ot-det-title">
+  <h2 id="ot-det-title">Detectores com o mesmo orçamento de alarmes</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Detectores"><table class="ls-table" id="ot-res"><caption>Limiar de cada detector ajustado para 1 alarme falso por dia num arquivo normal separado; resultados nos 5 arquivos de ataque (112 h, 50 ataques)</caption></table></div>
+  <figure class="ls-chart"><svg id="ot-curve" viewBox="0 0 760 300" role="img" aria-labelledby="ot-curve-cap"></svg>
+    <figcaption id="ot-curve-cap">Ataques detectados contra alarmes falsos por dia nos dias de teste, para orçamentos de 0,1 a 32 alarmes por dia no arquivo de ajuste.</figcaption></figure>
+  <p class="ls-note" id="ot-det-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="ot-pa-title">
+  <h2 id="ot-pa-title">A métrica que engana</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Métricas"><table class="ls-table" id="ot-pa"><caption>Melhor F1 por segundo e melhor F1 "ajustado por ponto", com o limiar escolhido nos próprios dados de teste</caption></table></div>
+  <p class="ls-note" id="ot-pa-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="ot-who-title">
+  <h2 id="ot-who-title">Quais ataques escapam</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Famílias de ataque"><table class="ls-table" id="ot-fam"><caption>Ataques detectados pelo erro PCA de 30 s, por tipo (IC 95 % de Wilson)</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Supervisionado"><table class="ls-table" id="ot-sup"><caption>Classificador treinado com os 25 ataques simples e testado nos 25 ataques combinados, contra o detector sem rótulos</caption></table></div>
+  <p class="ls-note" id="ot-who-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="ot-method-title">
+  <h2 id="ot-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: HAI 21.03 (ETRI e NSR, Coreia do Sul; CC BY-SA 4.0). O repositório oficial está fixado no commit <code>2a814ce</code>, com SHA-256 por arquivo. Contagem, horário de início e duração dos 50 ataques batem com a tabela do relatório técnico, com duas exceções: o A209 tem 199 s nos rótulos e 159 s no relatório, e o A512 começa um minuto antes. O treino 3 tem 133 h contínuas, e não as 229 h da tabela do README. Os arquivos são só baixados; o site publica agregados.</li>
+    <li>Detectores ajustados nos arquivos normais treino 1 e 3 (193 h). Das 78 variáveis, 57 variam, e todas são padronizadas. "Limites" é a maior excursão de qualquer variável fora da faixa vista no treino, como um alarme de alto e baixo do DCS. "Erro PCA" é a estatística Q do controle estatístico multivariado: a distância das variáveis à estrutura de correlação da operação normal, com componentes até 99 % da variância. A média de 30 s usa só o passado.</li>
+    <li>O limiar é o menor que dá no máximo 1 alarme falso por dia no treino 2, arquivo normal separado (63 h). Segundos de alarme a menos de 60 s uns dos outros formam um alarme. Um ataque conta como detectado quando um alarme começa entre o início do ataque e 60 s depois do fim; alarme já ligado antes não conta. Alarme falso é o que acontece fora de toda janela de ataque.</li>
+    <li>O F1 "ajustado por ponto", comum na literatura de detecção de anomalias, marca o ataque inteiro como acertado quando um único segundo dele dispara (Kim et al., AAAI 2022). Aqui ele aparece só para mostrar o quanto infla o resultado.</li>
+    <li>Limites: banco de testes de laboratório, com 50 ataques roteirizados pelos próprios autores. Os arquivos de ataque são de 7 a 31 de julho; os normais, de 11 a 13 de julho e de 31 de julho a 10 de agosto, e o arquivo que fixa o limiar é o de 31 de julho a 3 de agosto. Parte dos alarmes falsos vem dessa diferença de dias, o que um sistema real também enfrentaria. Com 50 ataques, os intervalos por tipo são largos.</li>
+    <li>A demonstração original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_git_dataset.py hai
+python scripts/build_otsec_9r.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/otsec/detect.py">Código em otsec/detect.py</a> · <a href="https://github.com/icsdataset/hai">Repositório do HAI</a> · <a href="/data/otsec-9r.json">Resultados em JSON</a></details>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><section data-evidence><h2>Resultados calculados</h2><p class="small muted">Gerado pelo próprio código do projeto e salvo em <code>metrics.json</code> ao lado desta página.</p><dl class="metrics"><div><dt>Train rows</dt><dd>360</dd></div><div><dt>Calibration rows</dt><dd>120</dd></div><div><dt>Test rows</dt><dd>120</dd></div><div><dt>Positive test count</dt><dd>61</dd></div><div><dt>Threshold selected on calibration</dt><dd>0,250</dd></div><div><dt>Dummy ROC AUC</dt><dd>0,500</dd></div><div><dt>Logistic ROC AUC</dt><dd>0,738</dd></div><div><dt>Gradient boosting ROC AUC</dt><dd>0,656</dd></div><div><dt>Precisão média</dt><dd>0,698</dd></div></dl><h3>Matriz de confusão no teste</h3><div class="table-wrap"><table><tr><th></th><th class="r">Previsto 0</th><th class="r">Previsto 1</th></tr><tr><th>Real 0</th><td class="r num">16</td><td class="r num">43</td></tr><tr><th>Real 1</th><td class="r num">6</td><td class="r num">55</td></tr></table></div><ul><li><strong>Origem dos dados:</strong> synthetic deterministic generator, not real observations</li><li><strong>Controle de vazamento:</strong> preprocessing fit on train; threshold optimized on calibration; test untouched</li><li><strong>Limitação:</strong> synthetic generated labels; no external validation, production decisioning or measured impact</li></ul></section></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #035</li><li>Classificação</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #035</li><li>Classificação</li><li>Exercício técnico</li><li>Banco de testes real de controle industrial + demonstração sintética</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/04-classification/035-it-ot-cybersecurity-alert-classifier">Pasta do projeto no GitHub</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><a href="/cases/classification/034/"><span class="small muted">Anterior</span>#034 Predição de Rotatividade (Turnover) em Operações</a><a class="next" href="/cases/classification/036/"><span class="small muted">Próximo</span>#036 Diagnóstico de Falha Crítica em Bombas e Atuadores</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>

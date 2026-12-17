@@ -1,0 +1,431 @@
+{
+ "source": "HAI dataset technical details (icsdataset/hai @ 2a814ce, hai_dataset_technical_details.pdf), páginas 36–38: tabela 'Attack operation' do HAI 21.03, transcrita à mão",
+ "codes": "Controlador alvo: P1-PC pressão, P1-FC vazão, P1-LC nível (caldeira); P2-SC velocidade, P2-TC vibração (turbina); P3-LC nível (água). SP = altera o set point; CO = altera a saída do controlador; PV1 = também falsifica a medição mostrada na IHM; ST = ataque curto, por poucos segundos.",
+ "attacks": [
+  {
+   "id": "A101",
+   "file": "test1",
+   "targets": [
+    "P1-PC-SP1"
+   ],
+   "duration_s": 192
+  },
+  {
+   "id": "A102",
+   "file": "test1",
+   "targets": [
+    "P1-FC-SP1"
+   ],
+   "duration_s": 98
+  },
+  {
+   "id": "A103",
+   "file": "test1",
+   "targets": [
+    "P1-LC-CO1"
+   ],
+   "duration_s": 190
+  },
+  {
+   "id": "A104",
+   "file": "test1",
+   "targets": [
+    "P2-SC-CO1"
+   ],
+   "duration_s": 60
+  },
+  {
+   "id": "A105",
+   "file": "test1",
+   "targets": [
+    "P2-SC-SP1"
+   ],
+   "duration_s": 89
+  },
+  {
+   "id": "A201",
+   "file": "test2",
+   "targets": [
+    "P2-TC-SP2"
+   ],
+   "duration_s": 83
+  },
+  {
+   "id": "A202",
+   "file": "test2",
+   "targets": [
+    "P1-PC-SP1PV1"
+   ],
+   "duration_s": 422
+  },
+  {
+   "id": "A203",
+   "file": "test2",
+   "targets": [
+    "P1-LC-CO1-ST7"
+   ],
+   "duration_s": 17
+  },
+  {
+   "id": "A204",
+   "file": "test2",
+   "targets": [
+    "P1-FC-SP1PV1"
+   ],
+   "duration_s": 259
+  },
+  {
+   "id": "A205",
+   "file": "test2",
+   "targets": [
+    "P1-PC-SP1-ST10"
+   ],
+   "duration_s": 123
+  },
+  {
+   "id": "A206",
+   "file": "test2",
+   "targets": [
+    "P1-FC-CO1PV1"
+   ],
+   "duration_s": 256
+  },
+  {
+   "id": "A207",
+   "file": "test2",
+   "targets": [
+    "P2-TC-SP1"
+   ],
+   "duration_s": 68
+  },
+  {
+   "id": "A208",
+   "file": "test2",
+   "targets": [
+    "P1-LC-SP1PV1"
+   ],
+   "duration_s": 261
+  },
+  {
+   "id": "A209",
+   "file": "test2",
+   "targets": [
+    "P1-LC-SP1"
+   ],
+   "duration_s": 159
+  },
+  {
+   "id": "A210",
+   "file": "test2",
+   "targets": [
+    "P1-PC-CO1PV1"
+   ],
+   "duration_s": 421
+  },
+  {
+   "id": "A211",
+   "file": "test2",
+   "targets": [
+    "P2-SC-SP1-ST5"
+   ],
+   "duration_s": 45
+  },
+  {
+   "id": "A212",
+   "file": "test2",
+   "targets": [
+    "P2-SC-SP1PV1"
+   ],
+   "duration_s": 152
+  },
+  {
+   "id": "A213",
+   "file": "test2",
+   "targets": [
+    "P1-LC-CO1PV1"
+   ],
+   "duration_s": 254
+  },
+  {
+   "id": "A214",
+   "file": "test2",
+   "targets": [
+    "P1-PC-CO1"
+   ],
+   "duration_s": 152
+  },
+  {
+   "id": "A215",
+   "file": "test2",
+   "targets": [
+    "P2-SC-CO1PV1"
+   ],
+   "duration_s": 151
+  },
+  {
+   "id": "A216",
+   "file": "test2",
+   "targets": [
+    "P1-FC-CO1-ST10"
+   ],
+   "duration_s": 65
+  },
+  {
+   "id": "A217",
+   "file": "test2",
+   "targets": [
+    "P2-TC-SP3"
+   ],
+   "duration_s": 184
+  },
+  {
+   "id": "A218",
+   "file": "test2",
+   "targets": [
+    "P1-FC-CO1"
+   ],
+   "duration_s": 99
+  },
+  {
+   "id": "A219",
+   "file": "test2",
+   "targets": [
+    "P3-LC-CO1"
+   ],
+   "duration_s": 119
+  },
+  {
+   "id": "A220",
+   "file": "test2",
+   "targets": [
+    "P3-LC-CO2"
+   ],
+   "duration_s": 119
+  },
+  {
+   "id": "A301",
+   "file": "test3",
+   "targets": [
+    "P1-LC-CO1-ST",
+    "P1-FC-SP1"
+   ],
+   "duration_s": 132
+  },
+  {
+   "id": "A302",
+   "file": "test3",
+   "targets": [
+    "P1-PC-SP1PV1",
+    "P1-FC-SP1"
+   ],
+   "duration_s": 421
+  },
+  {
+   "id": "A303",
+   "file": "test3",
+   "targets": [
+    "P1-PC-CO1",
+    "P1-LC-CO1"
+   ],
+   "duration_s": 189
+  },
+  {
+   "id": "A304",
+   "file": "test3",
+   "targets": [
+    "P2-SC-SP1",
+    "P2-TC-SP1"
+   ],
+   "duration_s": 106
+  },
+  {
+   "id": "A305",
+   "file": "test3",
+   "targets": [
+    "P2-SC-CO1",
+    "P2-TC-SP2"
+   ],
+   "duration_s": 84
+  },
+  {
+   "id": "A306",
+   "file": "test3",
+   "targets": [
+    "P1-PC-SP1",
+    "P2-SC-SP1"
+   ],
+   "duration_s": 238
+  },
+  {
+   "id": "A307",
+   "file": "test3",
+   "targets": [
+    "P1-FC-CO1",
+    "P2-TC-SP1"
+   ],
+   "duration_s": 110
+  },
+  {
+   "id": "A308",
+   "file": "test3",
+   "targets": [
+    "P1-LC-CO1PV1",
+    "P2-SC-SP1-ST"
+   ],
+   "duration_s": 255
+  },
+  {
+   "id": "A401",
+   "file": "test4",
+   "targets": [
+    "P1-PC-CO1",
+    "P1-LC-SP1PV1"
+   ],
+   "duration_s": 254
+  },
+  {
+   "id": "A402",
+   "file": "test4",
+   "targets": [
+    "P1-FC-SP1PV1",
+    "P3-LC-CO2"
+   ],
+   "duration_s": 262
+  },
+  {
+   "id": "A403",
+   "file": "test4",
+   "targets": [
+    "P1-LC-SP1PV1",
+    "P3-LC-CO2"
+   ],
+   "duration_s": 263
+  },
+  {
+   "id": "A404",
+   "file": "test4",
+   "targets": [
+    "P2-SC-CO1PV1",
+    "P1-LC-CO1PV1"
+   ],
+   "duration_s": 258
+  },
+  {
+   "id": "A405",
+   "file": "test4",
+   "targets": [
+    "P2-SC-SP1-ST",
+    "P3-LC-CO2"
+   ],
+   "duration_s": 120
+  },
+  {
+   "id": "A501",
+   "file": "test5",
+   "targets": [
+    "P1-PC-CO1",
+    "P2-TC-SP2"
+   ],
+   "duration_s": 172
+  },
+  {
+   "id": "A502",
+   "file": "test5",
+   "targets": [
+    "P1-FC-CO1PV1",
+    "P2-SC-CO1"
+   ],
+   "duration_s": 258
+  },
+  {
+   "id": "A503",
+   "file": "test5",
+   "targets": [
+    "P1-LC-SP1PV1",
+    "P2-SC-CO1"
+   ],
+   "duration_s": 256
+  },
+  {
+   "id": "A504",
+   "file": "test5",
+   "targets": [
+    "P1-FC-CO1",
+    "P3-LC-CO2"
+   ],
+   "duration_s": 120
+  },
+  {
+   "id": "A505",
+   "file": "test5",
+   "targets": [
+    "P1-LC-SP1",
+    "P2-SC-SP1-ST"
+   ],
+   "duration_s": 203
+  },
+  {
+   "id": "A506",
+   "file": "test5",
+   "targets": [
+    "P2-SC-CO1PV1",
+    "P3-LC-CO2"
+   ],
+   "duration_s": 153
+  },
+  {
+   "id": "A507",
+   "file": "test5",
+   "targets": [
+    "P2-SC-SP1-ST",
+    "P2-TC-SP1"
+   ],
+   "duration_s": 79
+  },
+  {
+   "id": "A508",
+   "file": "test5",
+   "targets": [
+    "P1-FC-CO1-ST",
+    "P1-LC-CO1-ST"
+   ],
+   "duration_s": 51
+  },
+  {
+   "id": "A509",
+   "file": "test5",
+   "targets": [
+    "P1-PC-SP1",
+    "P1-PC-CO1"
+   ],
+   "duration_s": 241
+  },
+  {
+   "id": "A510",
+   "file": "test5",
+   "targets": [
+    "P1-LC-SP1",
+    "P1-LC-CO1PV1"
+   ],
+   "duration_s": 262
+  },
+  {
+   "id": "A511",
+   "file": "test5",
+   "targets": [
+    "P2-TC-SP3",
+    "P3-LC-CO2"
+   ],
+   "duration_s": 120
+  },
+  {
+   "id": "A512",
+   "file": "test5",
+   "targets": [
+    "P1-FC-SP1",
+    "P1-FC-CO1PV1"
+   ],
+   "duration_s": 262
+  }
+ ]
+}
