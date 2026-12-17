@@ -70,6 +70,7 @@ const pages = [
   ['mz', () => import('./riskmatrix9n.js').then(m => ({ init: m.initRiskMatrix }))],
   ['cx', () => import('./capex9o.js').then(m => ({ init: m.initCapex }))],
   ['rx', () => import('./counterparty9p.js').then(m => ({ init: m.initCounterparty }))],
+  ['qt', () => import('./attrition9q.js').then(m => ({ init: m.initAttrition }))],
 ];
 for (const [id, load] of pages) {
   const root = document.getElementById(id);

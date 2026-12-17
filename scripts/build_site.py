@@ -1221,6 +1221,11 @@ REAL_SECTIONS = {
                  "vendedores da Olist (2017–2018; só agregados, sem identificar vendedores). A demonstração original, "
                  "mais abaixo, usa dados exclusivamente SINTÉTICOS.",
          "fact": "Vendedores reais (Olist) + demonstração sintética"},
+    34: {"fragment": ROOT / "scripts" / "fragments" / "034-attrition.html",
+         "note": "<strong>Dados reais e sintéticos, separados.</strong> As taxas de pedido de demissão usam a base pública "
+                 "de pessoal do governo federal dos EUA (OPM EHRI, domínio público), agregada em células. A classificação "
+                 "original, mais abaixo, usa DADOS 100% SINTÉTICOS.",
+         "fact": "Base real de pessoal do governo dos EUA + demonstração sintética"},
     33: {"fragment": ROOT / "scripts" / "fragments" / "033-counterparty.html",
          "note": "<strong>Dados reais e sintéticos, separados.</strong> O escore de risco de contraparte usa contratos "
                  "reais de cinco órgãos civis dos EUA (USAspending, domínio público). A classificação original, mais "
