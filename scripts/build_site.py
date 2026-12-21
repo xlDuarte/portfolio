@@ -1221,6 +1221,11 @@ REAL_SECTIONS = {
                  "vendedores da Olist (2017–2018; só agregados, sem identificar vendedores). A demonstração original, "
                  "mais abaixo, usa dados exclusivamente SINTÉTICOS.",
          "fact": "Vendedores reais (Olist) + demonstração sintética"},
+    5: {"fragment": ROOT / "scripts" / "fragments" / "005-kbase.html",
+        "note": "<strong>Dados reais e sintéticos, separados.</strong> A análise da base de conhecimento usa o despejo "
+                "oficial do Engineering Stack Exchange (CC BY-SA 4.0). A análise original de autoatendimento, mais abaixo, "
+                "usa DADOS 100% SINTÉTICOS.",
+        "fact": "Base de conhecimento real de engenharia + demonstração sintética"},
     3: {"fragment": ROOT / "scripts" / "fragments" / "003-tagaudit.html",
         "note": "<strong>Dados reais e sintéticos, separados.</strong> A auditoria do catálogo usa o dicionário de tags e "
                 "a telemetria reais do banco de testes HAI 21.03 (CC BY-SA 4.0). O catálogo original, mais abaixo, usa "
