@@ -1,0 +1,39 @@
+{
+  "source": "National Supported Work Demonstration (NSW, MDRC, 1975–1979): subamostra experimental de Dehejia e Wahba (185 tratados, 260 controles sorteados) a amostra experimental original de LaLonde (297 tratados, 425 controles, sem renda de 1974) e as amostras de comparação não experimentais de LaLonde (1986), CPS-1 (15.992) e PSID-1 (2.490), como distribuídas por R. Dehejia (NBER)",
+  "citation": "LaLonde, R. (1986). Evaluating the econometric evaluations of training programs with experimental data. American Economic Review 76(4). Dehejia, R., Wahba, S. (1999). Causal effects in nonexperimental studies. JASA 94(448).",
+  "canonical_url": "https://users.nber.org/~rdehejia/nswdata2.html",
+  "mirror": "https://github.com/jjchern/lalonde",
+  "mirror_commit": "85e9e47bc74a1464c6da9e81ec6f70fdc5a39fbc",
+  "license": "CC0 (pacote jjchern/lalonde, que lê os .dta do site de Dehejia); a cópia de conferência causaldata é MIT",
+  "conversion": "Cada .rda lido com pyreadr, sem a coluna data_id, gravado como CSV (6 casas decimais) em gzip com mtime 0",
+  "cross_check": "NickCH-K/causaldata @ 94e0c05 (nsw_mixtape.dta e cps_mixtape.dta, outra cópia dos mesmos arquivos do NBER): as 445 linhas do NSW-DW e as 15.992 do CPS-1 coincidem uma a uma depois de ordenadas, nas 10 colunas, arredondadas a centavos. O PSID-1 não tem segunda cópia aqui. Contagens batem com Dehejia e Wahba (1999): 185 tratados, 260 controles, 15.992 CPS e 2.490 PSID; a diferença de médias de re78 no experimento é US$ 1.794,34, o valor de referência da literatura. A amostra original de LaLonde não tem segunda cópia aqui; sua diferença de médias, US$ 886,30, é o valor publicado.",
+  "files": {
+    "nsw_dw.csv.gz": {
+      "sha256": "58152b342a03e7cc1cbb9713b2efea4675e1aaee9da7d2f61fc38683d6d06ff9",
+      "csv_sha256": "30477356c9e18e0f2735bd54c48670016f2cfe1cb2d3348614e319b0b1221b0f",
+      "source_rda_sha256": "6b4637bdadac7e4c7d95e9d2a1a8a3afcdf0de8b15cb6bb47731d6efcb25d49e",
+      "rows": 445
+    },
+    "cps_controls.csv.gz": {
+      "sha256": "31e1e2183b367309d659df6d7b4dab8f053e926438bb23937de0be47f21de453",
+      "csv_sha256": "73cab0ec451d585f8ab4f9e941b788877324a5733fc0c8cdf70296014d6fb217",
+      "source_rda_sha256": "0c41b180b79c01eb77f201a24b5366a205b72f0b7bdabc822fbee505fd2a5a23",
+      "rows": 15992
+    },
+    "psid_controls.csv.gz": {
+      "sha256": "1f1d5cea4368c0bfb8ff39ca47850e4ee403c3e656438790250b8b2d5f624536",
+      "csv_sha256": "8ea93c27576c68ead19e4e37ac9270f660e7a398e7ed1241f0c20f28e675fdfc",
+      "source_rda_sha256": "eb46c4969a97c03036095eeb68b9d9c39c429a6611b8d453feb9d1b45c987b33",
+      "rows": 2490
+    },
+    "nsw.csv.gz": {
+      "sha256": "bd58a26461fdcb8d16c098140f47992329375a4921b904a7a1b7c81f0172a6f4",
+      "csv_sha256": "f1ace248cd49e6774bc94bbfc04b892c78ca373cc52a07de8b0527e1bf24d800",
+      "source_rda_sha256": "09aac46fb4427d2066fef9979c8c84fdc25b51da6f37c58e25965c7ee1b9cefb",
+      "rows": 722
+    }
+  },
+  "projects": [
+    1
+  ]
+}
