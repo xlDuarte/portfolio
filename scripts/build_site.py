@@ -1221,6 +1221,11 @@ REAL_SECTIONS = {
                  "vendedores da Olist (2017–2018; só agregados, sem identificar vendedores). A demonstração original, "
                  "mais abaixo, usa dados exclusivamente SINTÉTICOS.",
          "fact": "Vendedores reais (Olist) + demonstração sintética"},
+    3: {"fragment": ROOT / "scripts" / "fragments" / "003-tagaudit.html",
+        "note": "<strong>Dados reais e sintéticos, separados.</strong> A auditoria do catálogo usa o dicionário de tags e "
+                "a telemetria reais do banco de testes HAI 21.03 (CC BY-SA 4.0). O catálogo original, mais abaixo, usa "
+                "DADOS 100% SINTÉTICOS.",
+        "fact": "Dicionário e telemetria reais de controle industrial + demonstração sintética"},
     1: {"fragment": ROOT / "scripts" / "fragments" / "001-training.html",
         "note": "<strong>Dados reais e sintéticos, separados.</strong> A avaliação de treinamento usa o experimento real NSW "
                 "(Dehejia e Wahba, LaLonde) e as amostras CPS e PSID. A análise original de operadores, mais abaixo, usa "

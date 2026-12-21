@@ -1,0 +1,1185 @@
+{
+ "source": "hai_dataset_technical_details.pdf (icsdataset/hai @ 2a814ce), tabela 'HAI data points', pp. 12–15, lida com pdftotext -layout",
+ "tags": [
+  {
+   "no": 1,
+   "name": "P1_B2004",
+   "min": 0.0,
+   "max": 10.0,
+   "unit": "bar",
+   "description": "Heat-exchanger outlet pressure setpoint",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 2,
+   "name": "P1_B2016",
+   "min": 0.0,
+   "max": 10.0,
+   "unit": "bar",
+   "description": "Pressure demand for thermal power output control",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 3,
+   "name": "P1_B3004",
+   "min": 0.0,
+   "max": 720.0,
+   "unit": "mm",
+   "description": "Water level setpoint (return water tank)",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 4,
+   "name": "P1_B3005",
+   "min": 0.0,
+   "max": 2500.0,
+   "unit": "l/h",
+   "description": "Discharge flowrate setpoint (return water tank)",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 5,
+   "name": "P1_B4002",
+   "min": 0.0,
+   "max": 100.0,
+   "unit": "℃",
+   "description": "Heat-exchanger outlet temperature setpoint",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 6,
+   "name": "P1_B4005",
+   "min": 0.0,
+   "max": 100.0,
+   "unit": "%",
+   "description": "Temperature PID control output",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 7,
+   "name": "P1_B400B",
+   "min": 0.0,
+   "max": 2500.0,
+   "unit": "l/h",
+   "description": "Water outflow rate setpoint (heating water tank)",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 8,
+   "name": "P1_B4022",
+   "min": 0.0,
+   "max": 40.0,
+   "unit": "℃",
+   "description": "Temperature demand for thermal power output control",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 9,
+   "name": "P1_FCV01D",
+   "min": 0.0,
+   "max": 100.0,
+   "unit": "%",
+   "description": "Position command for the FCV01 valve",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 10,
+   "name": "P1_FCV01Z",
+   "min": 0.0,
+   "max": 100.0,
+   "unit": "%",
+   "description": "Current position of the FCV01 valve",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 11,
+   "name": "P1_FCV02D",
+   "min": 0.0,
+   "max": 100.0,
+   "unit": "%",
+   "description": "Position command for the FCV02 valve",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 12,
+   "name": "P1_FCV02Z",
+   "min": 0.0,
+   "max": 100.0,
+   "unit": "%",
+   "description": "Current position of the FCV02 valve",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 13,
+   "name": "P1_FCV03D",
+   "min": 0.0,
+   "max": 100.0,
+   "unit": "%",
+   "description": "Position command for the FCV03 valve",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 14,
+   "name": "P1_FCV03Z",
+   "min": 0.0,
+   "max": 100.0,
+   "unit": "%",
+   "description": "Current position of the FCV03 valve",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 15,
+   "name": "P1_FT01",
+   "min": 0.0,
+   "max": 2500.0,
+   "unit": "mmH2O",
+   "description": "Measured flowrate of the return water tank",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 16,
+   "name": "P1_FT01Z",
+   "min": 0.0,
+   "max": 3190.0,
+   "unit": "l/h",
+   "description": "Water inflow rate converted from P1_FT01",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 17,
+   "name": "P1_FT02",
+   "min": 0.0,
+   "max": 2500.0,
+   "unit": "mmH2O",
+   "description": "Measured flowrate of heating water tank",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 18,
+   "name": "P1_FT02Z",
+   "min": 0.0,
+   "max": 3190.0,
+   "unit": "l/h",
+   "description": "Water outflow rate conversion from P1_FT02",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 19,
+   "name": "P1_FT03",
+   "min": 0.0,
+   "max": 2500.0,
+   "unit": "mmH2O",
+   "description": "Measured flowrate of the return water tank",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 20,
+   "name": "P1_FT03Z",
+   "min": 0.0,
+   "max": 3190.0,
+   "unit": "l/h",
+   "description": "Water outflow rate converted from P1_FT03",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 21,
+   "name": "P1_LCV01D",
+   "min": 0.0,
+   "max": 100.0,
+   "unit": "%",
+   "description": "Position command for the LCV01 valve",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 22,
+   "name": "P1_LCV01Z",
+   "min": 0.0,
+   "max": 100.0,
+   "unit": "%",
+   "description": "Current position of the LCV01 valve",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 23,
+   "name": "P1_LIT01",
+   "min": 0.0,
+   "max": 720.0,
+   "unit": "mm",
+   "description": "Water level of the return water tank",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 24,
+   "name": "P1_PCV01D",
+   "min": 0.0,
+   "max": 100.0,
+   "unit": "%",
+   "description": "Position command for the PCV01 valve",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 25,
+   "name": "P1_PCV01Z",
+   "min": 0.0,
+   "max": 100.0,
+   "unit": "%",
+   "description": "Current position of the PCV01 valve",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 26,
+   "name": "P1_PCV02D",
+   "min": 0.0,
+   "max": 100.0,
+   "unit": "%",
+   "description": "Position command for the PCV2 valve",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 27,
+   "name": "P1_PCV02Z",
+   "min": 0.0,
+   "max": 100.0,
+   "unit": "%",
+   "description": "Current position of the PCV02 valve",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 28,
+   "name": "P1_PIT01",
+   "min": 0.0,
+   "max": 10.0,
+   "unit": "bar",
+   "description": "Heat-exchanger outlet pressure",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 29,
+   "name": "P1_PIT01_HH",
+   "min": 0.0,
+   "max": 10.0,
+   "unit": "bar",
+   "description": "Highest outlet pressure of the heat-exchanger",
+   "versions": [
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 30,
+   "name": "P1_PIT02",
+   "min": 0.0,
+   "max": 10.0,
+   "unit": "bar",
+   "description": "Water supply pressure of the heating water pump",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 31,
+   "name": "P1_PP01AD",
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "Boolean",
+   "description": "Start command of the main water pump PP01A",
+   "versions": [
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 32,
+   "name": "P1_PP01AR",
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "Boolean",
+   "description": "Running state of the main water pump PP01A",
+   "versions": [
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 33,
+   "name": "P1_PP01BD",
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "Boolean",
+   "description": "Start command of the main water pump PP01B",
+   "versions": [
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 34,
+   "name": "P1_PP01BR",
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "Boolean",
+   "description": "Running state of the main water pump PP01B",
+   "versions": [
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 35,
+   "name": "P1_PP02D",
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "Boolean",
+   "description": "Start command of the heating water pump PP02",
+   "versions": [
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 36,
+   "name": "P1_PP02R",
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "Boolean",
+   "description": "Running state of the heating water pump PP02",
+   "versions": [
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 37,
+   "name": "P1_PP04",
+   "min": 0.0,
+   "max": 100.0,
+   "unit": "%",
+   "description": "Control out of the cooler pump",
+   "versions": [
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 38,
+   "name": "P1_PP04SP",
+   "min": 0.0,
+   "max": 100.0,
+   "unit": "℃",
+   "description": "Cooler temperature setpoint",
+   "versions": [
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 39,
+   "name": "P1_SOL01D",
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "Boolean",
+   "description": "Open command of the main water tank supply valve",
+   "versions": [
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 40,
+   "name": "P1_SOL03D",
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "Boolean",
+   "description": "Open command of the main water tank drain valve",
+   "versions": [
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 41,
+   "name": "P1_STSP",
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "Boolean",
+   "description": "Start/stop command of the boiler DCS",
+   "versions": [
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 42,
+   "name": "P1_TIT01",
+   "min": -50.0,
+   "max": 150.0,
+   "unit": "℃",
+   "description": "Heat-exchanger outlet temperature",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 43,
+   "name": "P1_TIT02",
+   "min": -50.0,
+   "max": 150.0,
+   "unit": "℃",
+   "description": "Temperature of the heating water tank",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 44,
+   "name": "P1_TIT03",
+   "min": -50.0,
+   "max": 150.0,
+   "unit": "℃",
+   "description": "Temperature of the main water tank",
+   "versions": [
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 45,
+   "name": "P2_24Vdc",
+   "min": 0.0,
+   "max": 30.0,
+   "unit": "Voltage",
+   "description": "DCS 24V Input Voltage",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 46,
+   "name": "P2_ATSW_Lamp",
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "Boolean",
+   "description": "Lamp of the Auto SW",
+   "versions": [
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 47,
+   "name": "P2_AutoGo",
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "Boolean",
+   "description": "Auto start button",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": "Auto"
+  },
+  {
+   "no": 48,
+   "name": "P2_AutoSD",
+   "min": 0.0,
+   "max": 3200.0,
+   "unit": "RPM",
+   "description": "Auto speed demand",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": "SD01"
+  },
+  {
+   "no": 49,
+   "name": "P2_Emerg",
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "Boolean",
+   "description": "Emergency button",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": "Emgy"
+  },
+  {
+   "no": 50,
+   "name": "P2_MASW",
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "Boolean",
+   "description": "Manual(1)/Auto(0) SW",
+   "versions": [
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 51,
+   "name": "P2_MASW_Lamp",
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "Boolean",
+   "description": "Lamp of Manual SW",
+   "versions": [
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 52,
+   "name": "P2_ManualGO",
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "Boolean",
+   "description": "Manual start button",
+   "versions": [
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 53,
+   "name": "P2_ManualSD",
+   "min": 0.0,
+   "max": 3200.0,
+   "unit": "RPM",
+   "description": "Manual speed demand",
+   "versions": [
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 54,
+   "name": "P2_OnOff",
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "Boolean",
+   "description": "On/off switch of the turbine DCS",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": "On"
+  },
+  {
+   "no": 55,
+   "name": "P2_RTR",
+   "min": 0.0,
+   "max": 2880.0,
+   "unit": "RPM",
+   "description": "RPM trip rate",
+   "versions": [
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 56,
+   "name": "P2_SCO",
+   "min": 0.0,
+   "max": 100000.0,
+   "unit": "-",
+   "description": "Control output value of the speed controller",
+   "versions": [
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 57,
+   "name": "P2_SCST",
+   "min": -100.0,
+   "max": 100.0,
+   "unit": "RPM",
+   "description": "Speed change proportional to frequency change of the STM",
+   "versions": [
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 58,
+   "name": "P2_SIT01",
+   "min": 0.0,
+   "max": 3200.0,
+   "unit": "RPM",
+   "description": "Current turbine RPM measured by speed probe",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 59,
+   "name": "P2_TripEx",
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "Boolean",
+   "description": "Trip emergency exit button",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 60,
+   "name": "P2_VIBTR01",
+   "min": -10.0,
+   "max": 10.0,
+   "unit": "㎛",
+   "description": "Shaft-vibration-related Y-axis displacement near the 1st mass wheel",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": "VYT02"
+  },
+  {
+   "no": 61,
+   "name": "P2_VIBTR02",
+   "min": -10.0,
+   "max": 10.0,
+   "unit": "㎛",
+   "description": "Shaft-vibration-related X-axis displacement near the 1st mass wheel",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": "VXT02"
+  },
+  {
+   "no": 62,
+   "name": "P2_VIBTR03",
+   "min": -10.0,
+   "max": 10.0,
+   "unit": "㎛",
+   "description": "Shaft-vibration-related Y-axis displacement near the 2nd mass wheel",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": "VYT03"
+  },
+  {
+   "no": 63,
+   "name": "P2_VIBTR04",
+   "min": -10.0,
+   "max": 10.0,
+   "unit": "㎛",
+   "description": "Shaft-vibration-related X-axis displacement near the 2nd mass wheel",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": "VXT03"
+  },
+  {
+   "no": 64,
+   "name": "P2_VT01",
+   "min": 11.0,
+   "max": 12.0,
+   "unit": "rad/s",
+   "description": "Phase lag signal of the key phasor probe",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 65,
+   "name": "P2_VTR01",
+   "min": -10.0,
+   "max": 10.0,
+   "unit": "㎛",
+   "description": "Preset vibration limit for the sensor P2_VIBTR01",
+   "versions": [
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 66,
+   "name": "P2_VTR02",
+   "min": -10.0,
+   "max": 10.0,
+   "unit": "㎛",
+   "description": "Preset vibration limit for the sensor P2_VIBTR02",
+   "versions": [
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 67,
+   "name": "P2_VTR03",
+   "min": -10.0,
+   "max": 10.0,
+   "unit": "㎛",
+   "description": "Preset vibration limit for the sensor P2_VIBTR03",
+   "versions": [
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 68,
+   "name": "P2_VTR04",
+   "min": -10.0,
+   "max": 10.0,
+   "unit": "㎛",
+   "description": "Preset vibration limit for the sensor P2_VIBTR03",
+   "versions": [
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 69,
+   "name": "P3_FIT01",
+   "min": 0.0,
+   "max": 27648.0,
+   "unit": "-",
+   "description": "Flow rate of water flowing into the upper water tank",
+   "versions": [
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 70,
+   "name": "P3_LCP01D",
+   "min": 0.0,
+   "max": 27648.0,
+   "unit": "-",
+   "description": "Speed command for the pump LCP01",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 71,
+   "name": "P3_LCV01D",
+   "min": 0.0,
+   "max": 27648.0,
+   "unit": "-",
+   "description": "Position command for the valve LCV01",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 72,
+   "name": "P3_LH01",
+   "min": 0.0,
+   "max": 70.0,
+   "unit": "%",
+   "description": "High water level set-point",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 73,
+   "name": "P3_LIT01",
+   "min": 0.0,
+   "max": 90.0,
+   "unit": "%",
+   "description": "Water level of the upper water tank",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": "LT01"
+  },
+  {
+   "no": 74,
+   "name": "P3_LL01",
+   "min": 0.0,
+   "max": 70.0,
+   "unit": "%",
+   "description": "Low water level set-point",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 75,
+   "name": "P3_PIT01",
+   "min": 0.0,
+   "max": 27648.0,
+   "unit": "-",
+   "description": "Pressure of water flowing into the upper water tank",
+   "versions": [
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 76,
+   "name": "P4_HT_FD",
+   "min": -0.02,
+   "max": 0.02,
+   "unit": "mHz",
+   "description": "Frequency deviation of HTM",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 77,
+   "name": "P4_HT_LD",
+   "min": 0.0,
+   "max": 100.0,
+   "unit": "MW",
+   "description": "Electrical load demand of HTM",
+   "versions": [
+    "20.07",
+    "21.03"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 78,
+   "name": "P4_HT_PO",
+   "min": 0.0,
+   "max": 100.0,
+   "unit": "MW",
+   "description": "Output power of HTM",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 79,
+   "name": "P4_HT_PS",
+   "min": 0.0,
+   "max": 100.0,
+   "unit": "MW",
+   "description": "Scheduled power demand of HTM",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 80,
+   "name": "P4_LD",
+   "min": 0.0,
+   "max": 500.0,
+   "unit": "MW",
+   "description": "Total electrical load demand",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 81,
+   "name": "P4_ST_FD",
+   "min": -0.02,
+   "max": 0.02,
+   "unit": "Hz",
+   "description": "Frequency deviation of STM",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 82,
+   "name": "P4_ST_GOV",
+   "min": 0.0,
+   "max": 27648.0,
+   "unit": "-",
+   "description": "Gate opening rate of STM",
+   "versions": [
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 83,
+   "name": "P4_ST_LD",
+   "min": 0.0,
+   "max": 500.0,
+   "unit": "MW",
+   "description": "Electrical load demand of STM",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 84,
+   "name": "P4_ST_PO",
+   "min": 0.0,
+   "max": 500.0,
+   "unit": "MW",
+   "description": "Output power of STM",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 85,
+   "name": "P4_ST_PS",
+   "min": 0.0,
+   "max": 500.0,
+   "unit": "MW",
+   "description": "Scheduled power demand of STM",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 86,
+   "name": "P4_ST_PT01",
+   "min": 0.0,
+   "max": 27648.0,
+   "unit": "-",
+   "description": "Digital value of steam pressure of STM",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  },
+  {
+   "no": 87,
+   "name": "P4_ST_TT01",
+   "min": 0.0,
+   "max": 27648.0,
+   "unit": "-",
+   "description": "Digital value of steam temperature of STM",
+   "versions": [
+    "20.07",
+    "21.03",
+    "22.04+"
+   ],
+   "legacy_name": null
+  }
+ ]
+}

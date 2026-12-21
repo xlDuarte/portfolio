@@ -1,4 +1,4 @@
-"""Phase 9r: attack alarms on an industrial control system (#035) from HAI 21.03 (ETRI/NSR, CC BY-SA 4.0): 78 tags of a
+"""Phase 9r: attack alarms on an industrial control system (#035) from HAI 21.03 (ETRI/NSR, CC BY-SA 4.0): 79 tags (the report says 78) of a
 boiler, a turbine, a water-treatment loop and a power-plant simulator at 1 Hz, 352 h of normal operation and 112 h with
 50 labelled attacks. Detectors are fitted on normal files train1 and train3; thresholds are set on train2 (normal, held
 out) for a budget of false alarms per day; the five attack files are the test. A supervised classifier trained on the 25

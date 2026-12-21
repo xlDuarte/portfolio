@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ds.css">
-<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style></head>
+<style>.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-weight:600}.pager a.next{text-align:right}.case-body img{border:1px solid var(--rule);border-radius:6px;background:#fff}.case-body>h2:first-child,.case-body>section:first-child>h2{margin-top:0}.page-head .note{margin-top:20px}.scene{margin:0 0 20px}.scene img{width:240px;image-rendering:pixelated}</style><link rel="stylesheet" href="/motorsport/lap-simulator/lapsim.css"></head>
 <body data-niche="industrial">
 <!-- ds:header --><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap"><a class="brand" href="/">Gabriel Reis Duarte</a><nav class="nav" aria-label="Principal"><a href="/industrial/" class="nav-ind" data-section-current>Industrial</a><a href="/automotivo/" class="nav-auto">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a></nav></div></header><nav class="crumbs wrap" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/industrial/">Industrial</a></li><li><a href="/industrial/#dados">Análise de dados</a></li><li aria-current="page">#003</li></ol></nav><!-- /ds:header -->
 <main id="conteudo">
@@ -26,19 +26,74 @@
   <p class="kicker">Industrial · Análise de dados · Projeto #003</p>
   <h1>Catálogo de Documentação Técnica e Telemetria</h1>
   <p class="lede">Mapeamento de consumo de guias técnicos de engenharia, cobertura de tópicos (ETL, DAX, Cloud) e retenção.</p>
-  <div class="note">DADOS 100% SINTÉTICOS. Métricas produzidas por código efetivamente executado. Sem dado SAP real, sem impacto industrial observado e sem relatório Power BI homologado.</div>
+  <div class="note"><strong>Dados reais e sintéticos, separados.</strong> A auditoria do catálogo usa o dicionário de tags e a telemetria reais do banco de testes HAI 21.03 (CC BY-SA 4.0). O catálogo original, mais abaixo, usa DADOS 100% SINTÉTICOS.</div>
 </section>
+<div class="wrap"><div class="ls" id="tg" data-state="loading">
+<section class="ls-section" aria-labelledby="tg-title">
+  <h2 id="tg-title">O catálogo de tags confere com a telemetria? Auditoria do dicionário do HAI</h2>
+  <p class="ls-lede">Toda planta tem um dicionário de pontos: nome da tag, unidade, faixa e descrição. Engenharia, manutenção, segurança e ciência de dados dependem dele. O HAI, banco de testes coreano de controle industrial, publica o seu no relatório técnico: 87 tags com versões, faixas e nomes antigos. Esta página confronta esse dicionário, linha a linha, com as 368 horas de dados gravados do HAI 21.03 (caldeira, turbina, água e simulador de usina), do jeito que um time de dados deveria fazer antes de construir qualquer coisa em cima de um catálogo.</p>
+  <dl class="ls-kpis">
+    <div><dt>Colunas nos dados (o relatório diz 78)</dt><dd data-k="cols">—</dd></div>
+    <div><dt>Tags com o mesmo nome no dicionário e nos dados</dt><dd data-k="exact">—</dd></div>
+    <div><dt>Tags fora da faixa documentada em mais de 10 % do tempo</dt><dd data-k="range">—</dd></div>
+    <div><dt>Ataques a set point em que o valor gravado não mudou</dt><dd data-k="sp">—</dd></div>
+  </dl>
+  <p class="ls-note" id="tg-kpi-note">Carregando o dicionário e os dados…</p>
+  <p class="ls-note" id="tg-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="tg-inv-title">
+  <h2 id="tg-inv-title">Inventário: nomes que não batem</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Renomeações"><table class="ls-table" id="tg-ren"><caption>Tags do dicionário que existem nos dados com outro nome, e como a correspondência foi feita</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Sem par"><table class="ls-table" id="tg-orph"><caption>Sem correspondência</caption></table></div>
+  <p class="ls-note" id="tg-inv-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="tg-rng-title">
+  <h2 id="tg-rng-title">Faixas, unidades e tipos</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Faixas"><table class="ls-table" id="tg-rng"><caption>Tags cujos valores gravados saem da faixa documentada ou não são do tipo declarado (operação normal, 256 h)</caption></table></div>
+  <p class="ls-note" id="tg-rng-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="tg-rel-title">
+  <h2 id="tg-rel-title">As relações documentadas valem?</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Válvulas"><table class="ls-table" id="tg-valve"><caption>Comando (…D) contra posição informada (…Z) de cada válvula, em pontos percentuais</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Vazão"><table class="ls-table" id="tg-flow"><caption>Vazão "convertida de" P1_FTxx: lei da raiz quadrada de um medidor por pressão diferencial, Q = k·√Δp</caption></table></div>
+  <p class="ls-note" id="tg-rel-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="tg-att-title">
+  <h2 id="tg-att-title">O alvo documentado de cada ataque é o que se mexe?</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Alvos por tipo"><table class="ls-table" id="tg-kind"><caption>Ponto-alvo de cada ataque segundo o relatório: se o valor gravado mudou e em que posição ficou entre as 79 colunas (1 = a que mais se afastou do normal)</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Alvos por ponto"><table class="ls-table" id="tg-pts"><caption>Por ponto-alvo</caption></table></div>
+  <p class="ls-note" id="tg-att-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="tg-method-title">
+  <h2 id="tg-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: o relatório técnico e os 8 arquivos do HAI 21.03, do repositório oficial <code>icsdataset/hai</code> fixado no commit <code>2a814ce</code>, conferidos por SHA-256 (CC BY-SA 4.0). A tabela de pontos (pp. 12–15) é lida com <code>pdftotext -layout</code>. Cada marca de versão é atribuída pela posição horizontal em relação ao cabeçalho da página. As descrições das linhas 56 e 57, que se cruzam no layout, foram corrigidas à mão. O resultado fica versionado em <code>data/hai/tags.json</code>, e as contagens por versão (59, 78 e 86) batem com a linha de total do próprio relatório.</li>
+    <li>Correspondência de nomes, em ordem: igual; igual sem diferenciar maiúsculas; pelo nome antigo entre parênteses; sem o número de instância final. Três abreviações (ASD, MSD, CO_rpm) são só propostas e valem apenas se a coluna reage aos ataques que o relatório diz atingir a tag.</li>
+    <li>Resposta a ataque: para cada um dos 50 ataques, o maior afastamento de cada coluna em relação à mediana dos 5 minutos anteriores, em desvios-padrão da operação normal. Uma coluna constante na operação normal que muda conta como afastamento infinito. "Mudou" significa mais de 0,5 desvio-padrão.</li>
+    <li>Limites: um único banco de testes e uma única versão do dicionário, que é a versão 22.04 aplicada aos dados de 2021. Parte das divergências de nome é só defasagem de versão. A leitura do PDF depende do layout, e cada linha foi conferida contra a página.</li>
+    <li>A demonstração original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_git_dataset.py hai
+python scripts/build_tagaudit_9t.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/tagaudit/catalog.py">Código em tagaudit/catalog.py</a> · <a href="https://github.com/icsdataset/hai">Repositório do HAI</a> · <a href="/data/tagaudit-9t.json">Resultados em JSON</a></details>
+</section>
+</div>
+</div>
 <div class="wrap cols">
   <article class="case-body prose"><h2>Visualização calculada</h2><img alt="Gráfico do estudo #003 calculado com Matplotlib usando dados sintéticos" loading="lazy" src="chart.svg"/><h2>Métricas reproduzíveis</h2><div class="table-wrap"><table><tr><th>Base de dados</th><td>synthetic / reproducible, not operational evidence</td></tr><tr><th>Projeto</th><td>3</td></tr><tr><th>documents</th><td>160</td></tr><tr><th>Active documents</th><td>142</td></tr><tr><th>Metadata completeness %</th><td class="r num">78,68</td></tr><tr><th>Stale documents</th><td>84</td></tr><tr><th>Mapped telemetry %</th><td class="r num">100,0</td></tr><tr><th>interpretation</th><td>Metadata quality and tag mapping on synthetic catalog; no deployed document index.</td></tr></table></div><h2>Reprodutibilidade</h2><div class="grid"></div><p>As tabelas são um resumo estático das métricas calculadas. Não afirmamos conectividade com SAP, Power BI ou operação produtiva.</p></article>
   <aside class="aside">
     <h2>Ficha</h2>
-    <ul><li>Projeto #003</li><li>Análise de dados</li><li>Exercício técnico</li><li>Dados sintéticos com semente fixa</li></ul>
+    <ul><li>Projeto #003</li><li>Análise de dados</li><li>Exercício técnico</li><li>Dicionário e telemetria reais de controle industrial + demonstração sintética</li></ul>
     <h2>Código</h2>
     <ul class="ext"><li><a href="https://github.com/xlDuarte/portfolio/tree/main/projetos/01-dados/003-technical-documentation-telemetry-catalog">Pasta do projeto no GitHub</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/analytics_batch1/engine.py">Motor Python / Pandas / NumPy</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/analytics_batch1/data/003.csv">CSV sintético versionado</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/analytics_batch1/notebooks/003.ipynb">Notebook Jupyter</a></li><li><a href="https://github.com/xlDuarte/portfolio/blob/main/tests/test_analytics_batch1.py">Testes de regressão</a></li></ul>
   </aside>
 </div>
 <div class="wrap"><nav class="pager" aria-label="Projetos do mesmo grupo"><a href="/cases/002/"><span class="small muted">Anterior</span>#002 Análise de Giro e Vendas de Reposição (Aftermarket)</a><a class="next" href="/cases/004/"><span class="small muted">Próximo</span>#004 Espectro Acústico e Vibração Veicular (NVH)</a></nav></div>
 </main>
-<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer -->
+<!-- ds:footer --><footer class="site-footer"><div class="wrap"><p>Gabriel Reis Duarte · Dados e engenharia para a indústria e o automobilismo de desempenho.<br>Cada projeto informa se usa dados reais ou sintéticos.</p><nav aria-label="Rodapé"><a href="/industrial/">Industrial</a><a href="/automotivo/">Automotivo</a><a href="/laboratorio/">Laboratório</a><a href="/sobre/">Sobre</a><a href="https://github.com/xlDuarte/portfolio">GitHub</a><a href="https://www.linkedin.com/in/gabrielrduarte">LinkedIn</a></nav></div></footer><!-- /ds:footer --><script type="module" src="/assets/js/science.js"></script>
 </body>
 </html>

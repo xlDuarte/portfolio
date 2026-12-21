@@ -6,7 +6,7 @@ Fase 9r do [plano científico](../PLANO-CIENTIFICO.md): projeto #035.
 
 **Dados:** HAI 21.03 (HIL-based Augmented ICS), do ETRI e do NSR (Coreia do Sul), sob licença CC BY-SA 4.0.
 
-- **Planta:** caldeira em DCS Emerson Ovation (P1), turbina em DCS GE Mark VIe (P2), circuito de tratamento de água FESTO (P3) e simulador de usina ligado em malha (P4). São 78 variáveis registradas a 1 Hz.
+- **Planta:** caldeira em DCS Emerson Ovation (P1), turbina em DCS GE Mark VIe (P2), circuito de tratamento de água FESTO (P3) e simulador de usina ligado em malha (P4). São 79 variáveis registradas a 1 Hz; o relatório técnico diz 78 (ver a auditoria do catálogo em [TAGAUDIT.md](TAGAUDIT.md)).
 - **Arquivos:** 3 normais com 256 h e 5 de ataque com 112 h.
 - **Ataques:** 50, sendo 25 simples (testes 1–2) e 25 combinações de dois ataques simples (testes 3–5).
 - **Cópia usada:** repositório oficial `icsdataset/hai`, fixado no commit `2a814ce` ([`data/hai/manifest.json`](../../data/hai/manifest.json)). A lista de arquivos com SHA-256 é conferida por `scripts/fetch_git_dataset.py hai`.
@@ -40,7 +40,7 @@ O Kaggle, outra cópia oficial, não é alcançável daqui. A conferência foi f
 
 | Item | Definição |
 |---|---|
-| Ajuste dos detectores | Treinos 1 e 3 (193 h normais); 57 das 78 variáveis variam e são padronizadas |
+| Ajuste dos detectores | Treinos 1 e 3 (193 h normais); 57 das 79 variáveis variam e são padronizadas |
 | Limiar | O menor que dá no máximo 1 alarme falso por dia no treino 2 (63 h normais, separado) |
 | Alarme | Segundos acima do limiar, unidos quando separados por menos de 60 s |
 | Ataque detectado | Um alarme começa entre o início do ataque e 60 s depois do fim. Alarme já ligado antes não conta. |
