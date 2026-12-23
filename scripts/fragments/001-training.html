@@ -1,0 +1,50 @@
+<div class="ls" id="nw" data-state="loading">
+<section class="ls-section" aria-labelledby="nw-title">
+  <h2 id="nw-title">O treinamento funciona? O experimento NSW contra os métodos sem experimento</h2>
+  <p class="ls-lede">Entre 1975 e 1979, o programa National Supported Work, nos EUA, sorteou quem receberia um ano de trabalho apoiado com treinamento no próprio emprego. O público eram trabalhadores com histórico de desemprego. O sorteio dá a resposta certa: comparar a renda de 1978 de quem foi sorteado com a de quem não foi. Em 1986, Robert LaLonde jogou fora o grupo sorteado e perguntou se os métodos que as empresas e os governos usam quando não há sorteio chegariam ao mesmo número. É a mesma pergunta de quem avalia um programa de treinamento de operadores: comparar treinados com não treinados mede o treinamento ou mede quem foi escolhido para treinar?</p>
+  <dl class="ls-kpis">
+    <div><dt>Efeito medido pelo sorteio (renda de 1978)</dt><dd data-k="bench">—</dd></div>
+    <div><dt>Comparação ingênua com a pesquisa nacional (CPS)</dt><dd data-k="naive">—</dd></div>
+    <div><dt>Escore de propensão, duplamente robusto (CPS)</dt><dd data-k="aipw">—</dd></div>
+    <div><dt>Placebo: "efeito" sobre a renda de 1975</dt><dd data-k="placebo">—</dd></div>
+  </dl>
+  <p class="ls-note" id="nw-kpi-note">Carregando os dados do NSW…</p>
+  <p class="ls-note" id="nw-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="nw-groups-title">
+  <h2 id="nw-groups-title">Quem foi treinado não se parece com a população</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Equilíbrio"><table class="ls-table" id="nw-bal"><caption>Diferenças padronizadas entre treinados e cada grupo de comparação, antes e depois da ponderação pelo escore (|d| acima de 0,1 indica desequilíbrio)</caption></table></div>
+  <figure class="ls-chart"><svg id="nw-overlap" viewBox="0 0 760 280" role="img" aria-labelledby="nw-overlap-cap"></svg>
+    <figcaption id="nw-overlap-cap">Distribuição do escore de propensão (logit) dos treinados e dos 15.992 entrevistados da CPS.</figcaption></figure>
+  <p class="ls-note" id="nw-groups-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="nw-est-title">
+  <h2 id="nw-est-title">Seis estimadores contra o sorteio</h2>
+  <figure class="ls-chart"><svg id="nw-forest" viewBox="0 0 760 460" role="img" aria-labelledby="nw-forest-cap"></svg>
+    <figcaption id="nw-forest-cap">Erro de cada estimador em relação ao efeito do sorteio, em dólares, com o grupo de comparação recortado à região de sobreposição (IC 95 % bootstrap; o pareamento não tem intervalo válido por bootstrap).</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Estimativas"><table class="ls-table" id="nw-est"><caption>Efeito sobre a renda de 1978 dos treinados, em dólares (IC 95 % bootstrap)</caption></table></div>
+  <p class="ls-note" id="nw-est-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="nw-check-title">
+  <h2 id="nw-check-title">Dois testes que os bons números não passam</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Placebo"><table class="ls-table" id="nw-plac"><caption>Placebo: o mesmo desenho aplicado à renda de 1975, anterior ao treinamento para a maior parte da amostra (só a renda de 1974 como histórico)</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Amostra de LaLonde"><table class="ls-table" id="nw-lal"><caption>Amostra original de LaLonde (297 treinados, 425 sorteados), que não tem a renda de 1974</caption></table></div>
+  <p class="ls-note" id="nw-check-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="nw-method-title">
+  <h2 id="nw-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: o experimento NSW (MDRC) na subamostra de Dehejia e Wahba (1999), com 185 treinados e 260 controles sorteados, e na amostra original de LaLonde (1986), com 297 e 425. As amostras de comparação são CPS-1 (15.992) e PSID-1 (2.490), as mesmas de LaLonde. Os arquivos vêm do site de R. Dehejia, pelo pacote <code>jjchern/lalonde</code> (CC0), fixado por commit. O NSW e a CPS batem linha a linha com uma segunda cópia (<code>causaldata</code>). Os arquivos são pequenos (300 kB) e estão versionados com SHA-256.</li>
+    <li>Todos os estimadores medem o efeito sobre os treinados (ATT). O escore de propensão é uma logística com idade, estudo, raça, estado civil, diploma, renda de 1974 e 1975, os quadrados de idade e estudo, indicadores de renda zero e estudo × renda de 1974, como em Dehejia e Wahba. O recorte mantém os controles com escore dentro da faixa dos treinados, e o modelo é reajustado depois do recorte. A ponderação usa pesos e/(1−e) normalizados; o duplamente robusto combina uma regressão de renda nos controles com esses pesos.</li>
+    <li>Os intervalos são percentis de reamostragens separadas de treinados e controles: 1.000 no experimento, 300 nos grupos de comparação e 200 nos testes. O pareamento com reposição fica sem intervalo, porque o bootstrap não é válido para ele (Abadie e Imbens, 2008).</li>
+    <li>O placebo trata a renda de 1975 como resultado e só a de 1974 como histórico. Parte dos treinados já estava no programa em 1975, o que pode deixar um pequeno efeito real; no experimento, o placebo dá perto de zero.</li>
+    <li>Limites: a renda está em dólares da época, conforme os arquivos originais, e a amostra é pequena (185 treinados). O programa atendia um público específico, e o efeito não se transfere para outro treinamento. A lição que se transfere é de método.</li>
+    <li>A demonstração original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/build_training_9s.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/training_effect/estimators.py">Código em training_effect/estimators.py</a> · <a href="https://users.nber.org/~rdehejia/nswdata2.html">Dados de Dehejia</a> · <a href="/data/training-9s.json">Resultados em JSON</a></details>
+</section>
+</div>

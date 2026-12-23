@@ -1221,6 +1221,11 @@ REAL_SECTIONS = {
                  "vendedores da Olist (2017–2018; só agregados, sem identificar vendedores). A demonstração original, "
                  "mais abaixo, usa dados exclusivamente SINTÉTICOS.",
          "fact": "Vendedores reais (Olist) + demonstração sintética"},
+    1: {"fragment": ROOT / "scripts" / "fragments" / "001-training.html",
+        "note": "<strong>Dados reais e sintéticos, separados.</strong> A avaliação de treinamento usa o experimento real NSW "
+                "(Dehejia e Wahba, LaLonde) e as amostras CPS e PSID. A análise original de operadores, mais abaixo, usa "
+                "DADOS 100% SINTÉTICOS.",
+        "fact": "Experimento real de treinamento + demonstração sintética"},
     35: {"fragment": ROOT / "scripts" / "fragments" / "035-otsec.html",
          "note": "<strong>Dados reais e sintéticos, separados.</strong> Os detectores de ataque usam o HAI 21.03, banco de "
                  "testes real de controle industrial com 50 ataques rotulados (CC BY-SA 4.0). A classificação original, "
