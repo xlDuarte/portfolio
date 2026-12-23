@@ -1,0 +1,54 @@
+<div class="ls" id="tg" data-state="loading">
+<section class="ls-section" aria-labelledby="tg-title">
+  <h2 id="tg-title">O catálogo de tags confere com a telemetria? Auditoria do dicionário do HAI</h2>
+  <p class="ls-lede">Toda planta tem um dicionário de pontos: nome da tag, unidade, faixa e descrição. Engenharia, manutenção, segurança e ciência de dados dependem dele. O HAI, banco de testes coreano de controle industrial, publica o seu no relatório técnico: 87 tags com versões, faixas e nomes antigos. Esta página confronta esse dicionário, linha a linha, com as 368 horas de dados gravados do HAI 21.03 (caldeira, turbina, água e simulador de usina), do jeito que um time de dados deveria fazer antes de construir qualquer coisa em cima de um catálogo.</p>
+  <dl class="ls-kpis">
+    <div><dt>Colunas nos dados (o relatório diz 78)</dt><dd data-k="cols">—</dd></div>
+    <div><dt>Tags com o mesmo nome no dicionário e nos dados</dt><dd data-k="exact">—</dd></div>
+    <div><dt>Tags fora da faixa documentada em mais de 10 % do tempo</dt><dd data-k="range">—</dd></div>
+    <div><dt>Ataques a set point em que o valor gravado não mudou</dt><dd data-k="sp">—</dd></div>
+  </dl>
+  <p class="ls-note" id="tg-kpi-note">Carregando o dicionário e os dados…</p>
+  <p class="ls-note" id="tg-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="tg-inv-title">
+  <h2 id="tg-inv-title">Inventário: nomes que não batem</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Renomeações"><table class="ls-table" id="tg-ren"><caption>Tags do dicionário que existem nos dados com outro nome, e como a correspondência foi feita</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Sem par"><table class="ls-table" id="tg-orph"><caption>Sem correspondência</caption></table></div>
+  <p class="ls-note" id="tg-inv-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="tg-rng-title">
+  <h2 id="tg-rng-title">Faixas, unidades e tipos</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Faixas"><table class="ls-table" id="tg-rng"><caption>Tags cujos valores gravados saem da faixa documentada ou não são do tipo declarado (operação normal, 256 h)</caption></table></div>
+  <p class="ls-note" id="tg-rng-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="tg-rel-title">
+  <h2 id="tg-rel-title">As relações documentadas valem?</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Válvulas"><table class="ls-table" id="tg-valve"><caption>Comando (…D) contra posição informada (…Z) de cada válvula, em pontos percentuais</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Vazão"><table class="ls-table" id="tg-flow"><caption>Vazão "convertida de" P1_FTxx: lei da raiz quadrada de um medidor por pressão diferencial, Q = k·√Δp</caption></table></div>
+  <p class="ls-note" id="tg-rel-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="tg-att-title">
+  <h2 id="tg-att-title">O alvo documentado de cada ataque é o que se mexe?</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Alvos por tipo"><table class="ls-table" id="tg-kind"><caption>Ponto-alvo de cada ataque segundo o relatório: se o valor gravado mudou e em que posição ficou entre as 79 colunas (1 = a que mais se afastou do normal)</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Alvos por ponto"><table class="ls-table" id="tg-pts"><caption>Por ponto-alvo</caption></table></div>
+  <p class="ls-note" id="tg-att-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="tg-method-title">
+  <h2 id="tg-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: o relatório técnico e os 8 arquivos do HAI 21.03, do repositório oficial <code>icsdataset/hai</code> fixado no commit <code>2a814ce</code>, conferidos por SHA-256 (CC BY-SA 4.0). A tabela de pontos (pp. 12–15) é lida com <code>pdftotext -layout</code>. Cada marca de versão é atribuída pela posição horizontal em relação ao cabeçalho da página. As descrições das linhas 56 e 57, que se cruzam no layout, foram corrigidas à mão. O resultado fica versionado em <code>data/hai/tags.json</code>, e as contagens por versão (59, 78 e 86) batem com a linha de total do próprio relatório.</li>
+    <li>Correspondência de nomes, em ordem: igual; igual sem diferenciar maiúsculas; pelo nome antigo entre parênteses; sem o número de instância final. Três abreviações (ASD, MSD, CO_rpm) são só propostas e valem apenas se a coluna reage aos ataques que o relatório diz atingir a tag.</li>
+    <li>Resposta a ataque: para cada um dos 50 ataques, o maior afastamento de cada coluna em relação à mediana dos 5 minutos anteriores, em desvios-padrão da operação normal. Uma coluna constante na operação normal que muda conta como afastamento infinito. "Mudou" significa mais de 0,5 desvio-padrão.</li>
+    <li>Limites: um único banco de testes e uma única versão do dicionário, que é a versão 22.04 aplicada aos dados de 2021. Parte das divergências de nome é só defasagem de versão. A leitura do PDF depende do layout, e cada linha foi conferida contra a página.</li>
+    <li>A demonstração original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_git_dataset.py hai
+python scripts/build_tagaudit_9t.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/tagaudit/catalog.py">Código em tagaudit/catalog.py</a> · <a href="https://github.com/icsdataset/hai">Repositório do HAI</a> · <a href="/data/tagaudit-9t.json">Resultados em JSON</a></details>
+</section>
+</div>

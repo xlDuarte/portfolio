@@ -1,6 +1,6 @@
 """Attack alarms on an industrial control system from process data (project #035).
 
-HAI 21.03 records 78 tags of a boiler (P1), a turbine (P2), a water-treatment loop (P3) and a hardware-in-the-loop
+HAI 21.03 records 79 tags (the report says 78) of a boiler (P1), a turbine (P2), a water-treatment loop (P3) and a hardware-in-the-loop
 power-plant simulator (P4) once per second. The attack files hold 50 labelled attacks in which the attacker changes set
 points or spoofs sensor values through the controllers. A detector turns the tags into a score per second; a threshold
 on the score turns it into alarm seconds; consecutive alarm seconds (allowing short gaps) form one alarm, the unit an
