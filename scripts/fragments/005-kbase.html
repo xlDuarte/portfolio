@@ -1,0 +1,50 @@
+<div class="ls" id="kb" data-state="loading">
+<section class="ls-section" aria-labelledby="kb-title">
+  <h2 id="kb-title">Uma base de conhecimento de engenharia como central de chamados: o Engineering Stack Exchange</h2>
+  <p class="ls-lede">Uma base de conhecimento interna funciona como uma central de chamados ao contrário. Cada pergunta nova é um chamado. Cada leitura de uma resposta antiga é um chamado que não precisou ser aberto. O Engineering Stack Exchange é uma base pública desse tipo, com perguntas de engenharia mecânica, elétrica, civil e de controle respondidas por voluntários. O despejo oficial de junho de 2021 permite medir o funil completo: quanto tempo leva a primeira resposta, quanto da demanda é atendida pelo que já está escrito, onde ficam as lacunas e se dá para prever quais perguntas vão ficar sem resposta.</p>
+  <dl class="ls-kpis">
+    <div><dt>Perguntas com resposta em 7 dias</dt><dd data-k="d7">—</dd></div>
+    <div><dt>Mediana até a primeira resposta (respondidas)</dt><dd data-k="med">—</dd></div>
+    <div><dt>Leituras concentradas em 10 % das perguntas</dt><dd data-k="top10">—</dd></div>
+    <div><dt>Respostas escritas pelos 10 usuários mais ativos (2020)</dt><dd data-k="crew">—</dd></div>
+  </dl>
+  <p class="ls-note" id="kb-kpi-note">Carregando o despejo do Stack Exchange…</p>
+  <p class="ls-note" id="kb-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="kb-fun-title">
+  <h2 id="kb-fun-title">O funil piora ano a ano</h2>
+  <figure class="ls-chart"><svg id="kb-curve" viewBox="0 0 760 300" role="img" aria-labelledby="kb-curve-cap"></svg>
+    <figcaption id="kb-curve-cap">Fração das perguntas com pelo menos uma resposta, em função do tempo desde a publicação (Kaplan-Meier, censurado em 1º de junho de 2021; eixo em escala log de horas).</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Funil por ano"><table class="ls-table" id="kb-fun"><caption>Funil por ano de publicação</caption></table></div>
+  <p class="ls-note" id="kb-fun-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="kb-dem-title">
+  <h2 id="kb-dem-title">Onde está a demanda e onde estão as lacunas</h2>
+  <figure class="ls-chart"><svg id="kb-lorenz" viewBox="0 0 760 280" role="img" aria-labelledby="kb-lorenz-cap"></svg>
+    <figcaption id="kb-lorenz-cap">Fração acumulada das 10 milhões de leituras contra a fração das perguntas, ordenadas da mais lida para a menos lida.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Tags"><table class="ls-table" id="kb-tags"><caption>As 25 tags mais usadas: cobertura (resposta em 7 dias) contra demanda (leituras por ano)</caption></table></div>
+  <p class="ls-note" id="kb-dem-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="kb-mod-title">
+  <h2 id="kb-mod-title">Dá para prever quais perguntas ficam sem resposta?</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Razões de chances"><table class="ls-table" id="kb-or"><caption>Razões de chances de ter resposta em 7 dias, regressão logística em 2015–2018 (IC 95 %)</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Teste fora do tempo"><table class="ls-table" id="kb-test"><caption>Teste fora do tempo nas perguntas de 2019–2020</caption></table></div>
+  <p class="ls-note" id="kb-mod-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="kb-method-title">
+  <h2 id="kb-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: despejo oficial do Stack Exchange publicado em 7 de junho de 2021 no Internet Archive (CC BY-SA 4.0). A cópia é o espelho <code>flax-sentence-embeddings/<wbr>stackexchange_xml</code>, fixado por commit e conferido por SHA-256. Ela foi comparada com uma segunda cópia independente, de um despejo posterior (<code>bshada/engineering.<wbr>stackexchange.com</code>): as 4.226 perguntas com resposta aceita em comum têm o mesmo horário de criação. Só 6 das 4.154 perguntas com resposta aceita em 2021 faltam na cópia posterior, e 78 foram aceitas depois de junho de 2021. O site não publica texto de posts nem nomes de usuários.</li>
+    <li>O tempo até a primeira resposta é a diferença entre a pergunta e a resposta mais antiga, com censura das perguntas sem resposta em 1º de junho de 2021. As perguntas de 2021 têm só semanas de acompanhamento, e as taxas daquele ano são preliminares. As leituras são o contador da página, acumulado desde a publicação; as "leituras por ano" dividem pelo tempo de vida da pergunta.</li>
+    <li>O modelo usa só o que se sabe na hora de postar: tamanho do texto, código, fórmula, imagem e link, título em forma de pergunta, número de tags, as 15 tags mais comuns e quantas perguntas o autor já tinha feito. Ele é treinado em 2015–2018 e testado em 2019–2020, quando toda pergunta já tinha pelo menos 5 meses de acompanhamento. A comparação com árvores com gradiente usa DeLong.</li>
+    <li>Limites: é uma comunidade pública e voluntária; numa base interna, as respostas vêm de gente paga para responder. Leituras incluem robôs e buscas que não resolvem nada. Uma resposta não quer dizer que o problema foi resolvido; a resposta aceita aproxima isso, mas depende de o autor marcar.</li>
+    <li>A demonstração original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_hf.py fetch se-engineering
+python scripts/build_kbase_9u.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/kbase/stack.py">Código em kbase/stack.py</a> · <a href="https://archive.org/details/stackexchange">Despejo do Stack Exchange</a> · <a href="/data/kbase-9u.json">Resultados em JSON</a></details>
+</section>
+</div>

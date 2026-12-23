@@ -1,0 +1,26 @@
+{
+  "repo_id": "flax-sentence-embeddings/stackexchange_xml",
+  "license": "CC-BY-SA-4.0",
+  "redistribute": true,
+  "source": {
+    "original": "https://archive.org/details/stackexchange",
+    "citation": "Stack Exchange Data Dump, publicado em 2021-06-07 (Internet Archive), conteúdo dos usuários do Stack Exchange sob CC BY-SA 4.0; espelho baixado por torrent em 2021-07-01."
+  },
+  "title": "Stack Exchange Data Dump de junho de 2021: Engineering Stack Exchange (engineering.stackexchange.com), arquivo 7z com Posts, PostLinks, Tags, Users, Votes, Comments, PostHistory e Badges",
+  "projects": [
+    5
+  ],
+  "license_note": "CC BY-SA 4.0 com atribuição aos autores do Stack Exchange. O arquivo de 29 MB não é versionado; o site publica só agregados por tag e por ano, sem texto de posts nem nomes de usuários.",
+  "include": [
+    "engineering.stackexchange.com.7z"
+  ],
+  "expected": {
+    "files": 1
+  },
+  "revision": "0bea7f6680d8ce12e1bfa6d8762d62ac3d44fd1c",
+  "tree_sha256": "4895dd5f4cb8afc9ae0d273664cab4134675104b6ac1eed609d4608b2497fa3e",
+  "n_files": 1,
+  "bytes": 28935513,
+  "cross_check": "Comparado com bshada/engineering.stackexchange.com @ f20d6c6 (pares pergunta/resposta aceita de um despejo posterior, 5.447 perguntas): as 4.226 perguntas em comum com id até o último do despejo de 2021 têm o mesmo horário de criação; das 4.154 perguntas com resposta aceita em 2021, só 6 faltam na cópia posterior, e 78 perguntas antigas aparecem aceitas só depois de junho de 2021. Contagens internas: 11.577 perguntas e 15.423 respostas, primeira pergunta em 2015-01-20 (Id 1, igual nas duas cópias), última em 2021-05-29.",
+  "extract": "Posts.xml e PostLinks.xml são extraídos do 7z com py7zr para data/external/hf/se-engineering/xml"
+}
