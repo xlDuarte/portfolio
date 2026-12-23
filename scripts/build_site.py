@@ -1221,6 +1221,11 @@ REAL_SECTIONS = {
                  "vendedores da Olist (2017–2018; só agregados, sem identificar vendedores). A demonstração original, "
                  "mais abaixo, usa dados exclusivamente SINTÉTICOS.",
          "fact": "Vendedores reais (Olist) + demonstração sintética"},
+    6: {"fragment": ROOT / "scripts" / "fragments" / "006-p2p.html",
+        "note": "<strong>Dados reais e sintéticos, separados.</strong> A análise do processo de compras usa o log de "
+                "eventos real de uma fabricante de tintas (BPI Challenge 2019, CC BY 4.0, anonimizado pelos autores). A "
+                "análise original de e-procurement, mais abaixo, usa DADOS 100% SINTÉTICOS.",
+        "fact": "Log real de compras industriais + demonstração sintética"},
     5: {"fragment": ROOT / "scripts" / "fragments" / "005-kbase.html",
         "note": "<strong>Dados reais e sintéticos, separados.</strong> A análise da base de conhecimento usa o despejo "
                 "oficial do Engineering Stack Exchange (CC BY-SA 4.0). A análise original de autoatendimento, mais abaixo, "

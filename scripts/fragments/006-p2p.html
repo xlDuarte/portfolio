@@ -1,0 +1,56 @@
+<div class="ls" id="po" data-state="loading">
+<section class="ls-section" aria-labelledby="po-title">
+  <h2 id="po-title">Do pedido ao pagamento: o log de compras de uma fabricante de tintas</h2>
+  <p class="ls-lede">Todo sistema de compras grava quem fez o quê e quando: pedido criado, material recebido, fatura registrada, pagamento liberado. Aqui o log é real. Uma multinacional de tintas e revestimentos, com operação na Holanda, abriu os registros de 2018 para o desafio de mineração de processos BPI Challenge 2019. Com ele dá para medir o que um painel de e-procurement promete: quanto dura cada etapa, onde o processo foge da regra, o que segura o pagamento e se dá para saber, no dia do pedido, quais itens vão atrasar.</p>
+  <dl class="ls-kpis">
+    <div><dt>Mediana do pedido ao recebimento</dt><dd data-k="rec">—</dd></div>
+    <div><dt>Mediana do pedido ao pagamento</dt><dd data-k="paid">—</dd></div>
+    <div><dt>Itens sem retrabalho</dt><dd data-k="clean">—</dd></div>
+    <div><dt>Atrasos que caem nos 10 % de maior risco previsto</dt><dd data-k="top">—</dd></div>
+  </dl>
+  <p class="ls-note" id="po-kpi-note">Carregando o log de compras…</p>
+  <p class="ls-note" id="po-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="po-time-title">
+  <h2 id="po-time-title">Quanto dura cada etapa</h2>
+  <figure class="ls-chart"><svg id="po-curve" viewBox="0 0 760 300" role="img" aria-labelledby="po-curve-cap"></svg>
+    <figcaption id="po-curve-cap">Fração dos itens que já passou por cada etapa, em dias desde a criação do pedido (Kaplan-Meier, com os itens em aberto censurados em 17 de janeiro de 2019).</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Áreas de gasto"><table class="ls-table" id="po-areas"><caption>Áreas de gasto com 500 itens ou mais: prazos em dias, retrabalho e exceções</caption></table></div>
+  <p class="ls-note" id="po-time-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="po-rule-title">
+  <h2 id="po-rule-title">Onde o processo foge da regra</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Exceções"><table class="ls-table" id="po-breach"><caption>Exceções à conferência de três vias (pedido, recebimento e fatura)</caption></table></div>
+  <p class="ls-note" id="po-rule-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="po-hold-title">
+  <h2 id="po-hold-title">O que segura o pagamento e quem define o prazo</h2>
+  <figure class="ls-chart"><svg id="po-hold" viewBox="0 0 760 160" role="img" aria-labelledby="po-hold-cap"></svg>
+    <figcaption id="po-hold-cap">Dias a mais entre a primeira fatura e o pagamento, comparando itens do mesmo fornecedor e do mesmo mês (efeitos fixos; IC 95 % com erros agrupados por fornecedor).</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Componentes de variância"><table class="ls-table" id="po-icc"><caption>Parte da variância do prazo de entrega explicada por cada agrupamento (um de cada vez)</caption></table></div>
+  <p class="ls-note" id="po-hold-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="po-late-title">
+  <h2 id="po-late-title">Dá para saber no dia do pedido quem vai atrasar?</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Modelos de atraso"><table class="ls-table" id="po-late"><caption>Previsão de recebimento depois de 30 dias: ajuste em fevereiro–junho, teste em agosto–novembro de 2018</caption></table></div>
+  <p class="ls-note" id="po-late-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="po-method-title">
+  <h2 id="po-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: BPI Challenge 2019, de Boudewijn van Dongen (4TU.ResearchData, CC BY 4.0). O MD5 do arquivo é igual ao publicado, e a leitura do XES reproduz as contagens oficiais de itens, documentos, eventos e atividades. Os autores trocaram os nomes de empresas, fornecedores e pessoas por códigos e multiplicaram os valores em euros por um fator não divulgado. Por isso os valores servem para comparar, não como gasto real.</li>
+    <li>A análise usa os itens de 2018 com conferência de três vias e valor positivo. Ficam de fora a consignação, que é faturada em outro processo, e os itens sem recebimento previsto. Itens apagados saem da conta na data em que foram apagados.</li>
+    <li>Um item pode ter várias entregas e faturas. Os prazos usam a primeira de cada tipo.</li>
+    <li>O histórico do fornecedor não olha o futuro: um item anterior só entra na taxa de atraso 30 dias depois de criado, quando já se sabia o resultado. A taxa é puxada para a média geral com peso de 20 itens. Os intervalos da AUC sorteiam fornecedores inteiros, porque itens do mesmo fornecedor atrasam juntos.</li>
+    <li>O log não traz a cotação nem o preço de referência, então <strong>a economia negociada não pode ser medida aqui</strong>. Também não traz a data prometida: "atraso" significa mais de 30 dias, não descumprimento de contrato. Os efeitos sobre o pagamento são associações.</li>
+    <li>A demonstração original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_bpi2019.py
+python scripts/build_p2p_9v.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/p2p/process.py">Código em p2p/process.py</a> · <a href="https://doi.org/10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1">BPI Challenge 2019</a> · <a href="/data/p2p-9v.json">Resultados em JSON</a></details>
+</section>
+</div>
