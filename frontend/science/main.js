@@ -76,6 +76,7 @@ const pages = [
   ['tg', () => import('./tagaudit9t.js').then(m => ({ init: m.initTagaudit }))],
   ['kb', () => import('./kbase9u.js').then(m => ({ init: m.initKbase }))],
   ['po', () => import('./p2p9v.js').then(m => ({ init: m.initP2P }))],
+  ['oe', () => import('./sourcing9w.js').then(m => ({ init: m.initSourcing }))],
 ];
 for (const [id, load] of pages) {
   const root = document.getElementById(id);

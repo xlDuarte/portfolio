@@ -1,0 +1,59 @@
+<div class="ls" id="oe" data-state="loading">
+<section class="ls-section" aria-labelledby="oe-title">
+  <h2 id="oe-title">Como o Brasil compra autopeças lá fora: 11 anos de importações por cidade</h2>
+  <p class="ls-lede">Montadoras e fabricantes de autopeças não publicam suas compras. Mas a parte importada passa pela alfândega, e o governo divulga o total por cidade do importador, país de origem, mês e tipo de peça. Com esses dados dá para responder, com números reais, às perguntas de uma área de compras: com que frequência se compra, quanto se depende de uma única origem, quanto dura uma relação de fornecimento e quais delas estão para acabar.</p>
+  <dl class="ls-kpis">
+    <div><dt>Importação de autopeças em 2025</dt><dd data-k="value">—</dd></div>
+    <div><dt>Vem da China (2015 → 2025)</dt><dd data-k="china">—</dd></div>
+    <div><dt>Valor comprado em linhas ativas todos os meses</dt><dd data-k="monthly">—</dd></div>
+    <div><dt>Relações novas ainda ativas depois de 1 ano</dt><dd data-k="year1">—</dd></div>
+  </dl>
+  <p class="ls-note" id="oe-kpi-note">Carregando as importações…</p>
+  <p class="ls-note" id="oe-status" role="status"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="oe-orig-title">
+  <h2 id="oe-orig-title">De onde vêm as peças</h2>
+  <figure class="ls-chart"><svg id="oe-origins" viewBox="0 0 760 300" role="img" aria-labelledby="oe-origins-cap"></svg>
+    <figcaption id="oe-origins-cap">Parte do valor importado (FOB) por país de origem, nas sete posições de autopeças somadas.</figcaption></figure>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Tipos de peça"><table class="ls-table" id="oe-head"><caption>Tipos de peça em 2025: origem principal, concentração (HHI) e mudança da parte da China desde 2015, em pontos percentuais</caption></table></div>
+  <p class="ls-note" id="oe-orig-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="oe-freq-title">
+  <h2 id="oe-freq-title">Frequência e concentração</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Frequência e concentração por ano"><table class="ls-table" id="oe-years"><caption>Uma linha de compra é uma cidade e um tipo de peça</caption></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Cidades"><table class="ls-table" id="oe-cities"><caption>As 12 cidades com maior importação em 2025 (domicílio fiscal do importador)</caption></table></div>
+  <p class="ls-note" id="oe-freq-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="oe-surv-title">
+  <h2 id="oe-surv-title">Quanto dura uma relação de fornecimento</h2>
+  <figure class="ls-chart"><svg id="oe-surv" viewBox="0 0 760 300" role="img" aria-labelledby="oe-surv-cap"></svg>
+    <figcaption id="oe-surv-cap">Fração das relações novas (cidade, tipo de peça e país) ainda ativas, por valor comprado no primeiro mês (Kaplan-Meier). Uma relação acaba quando passa 12 meses sem compra.</figcaption></figure>
+  <p class="ls-note" id="oe-surv-note"></p>
+</section>
+
+<section class="ls-section" aria-labelledby="oe-risk-title">
+  <h2 id="oe-risk-title">Quais relações vão acabar no próximo ano?</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Modelos de interrupção"><table class="ls-table" id="oe-model"><caption>Previsão de 12 meses sem compra: ajuste com os cortes de janeiro de 2017 a 2022, teste em janeiro de 2023, 2024 e 2025</caption></table></div>
+  <figure class="ls-chart"><svg id="oe-or" viewBox="0 0 760 270" role="img" aria-labelledby="oe-or-cap"></svg>
+    <figcaption id="oe-or-cap">Chance de a relação acabar, por desvio-padrão de cada variável (também para a origem China). À direita, a razão de chances. IC 95 % com erros agrupados por cidade.</figcaption></figure>
+  <p class="ls-note" id="oe-risk-note"></p>
+</section>
+
+<section class="ls-section ls-method" aria-labelledby="oe-method-title">
+  <h2 id="oe-method-title">Método e limites</h2>
+  <ul class="ls-checks">
+    <li>Dados reais: Comex Stat, base municipal, do Ministério do Desenvolvimento, Indústria, Comércio e Serviços (MDIC/Secex), baixados pela API oficial. <span data-k="check"></span> O governo revisa meses passados, por isso a tabela usada fica guardada no repositório.</li>
+    <li>São sete posições da nomenclatura SH: pneus novos (4011), motores a gasolina ou flex (8407), motores a diesel (8408), partes de motores (8409), ignição e partida (8511), iluminação e sinalização (8512) e partes e acessórios de veículos (8708). Algumas incluem peças para outros usos, como motores marítimos ou industriais e pneus de máquinas.</li>
+    <li>A cidade é o <strong>domicílio fiscal da empresa importadora</strong>, não a fábrica nem o porto. Cidades com muitas empresas de comércio exterior, como Itajaí, podem comprar para clientes de outros lugares.</li>
+    <li>A fonte não identifica empresas. Uma linha pode somar vários importadores, e um país pode esconder vários fornecedores. Por isso o HHI aqui mede concentração de <strong>origens</strong>, não de fornecedores. Compras feitas no Brasil não aparecem.</li>
+    <li>Valores FOB em dólares correntes, sem corrigir a inflação. Relações que já existiam em 2015 ficam fora das curvas de duração, porque não se sabe quando começaram.</li>
+    <li>O modelo descreve cada relação só com os 12 meses anteriores ao corte (e se ela já existia no ano antes) e considera as que somam US$ 10 mil ou mais em pelo menos 2 meses. Os intervalos da AUC sorteiam cidades inteiras.</li>
+    <li>A demonstração original, mais abaixo, usa dados exclusivamente SINTÉTICOS.</li>
+  </ul>
+  <details><summary>Reproduzir</summary><pre>python scripts/fetch_comexstat.py
+python scripts/build_sourcing_9w.py</pre><a href="https://github.com/xlDuarte/portfolio/blob/main/autoparts/sourcing.py">Código em autoparts/sourcing.py</a> · <a href="https://comexstat.mdic.gov.br">Comex Stat</a> · <a href="/data/sourcing-9w.json">Resultados em JSON</a></details>
+</section>
+</div>

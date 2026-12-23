@@ -1226,6 +1226,11 @@ REAL_SECTIONS = {
                 "eventos real de uma fabricante de tintas (BPI Challenge 2019, CC BY 4.0, anonimizado pelos autores). A "
                 "análise original de e-procurement, mais abaixo, usa DADOS 100% SINTÉTICOS.",
         "fact": "Log real de compras industriais + demonstração sintética"},
+    7: {"fragment": ROOT / "scripts" / "fragments" / "007-sourcing.html",
+        "note": "<strong>Dados reais e sintéticos, separados.</strong> A análise das compras de autopeças usa as "
+                "importações reais por município publicadas pelo governo (Comex Stat, MDIC, 2015–2025). A análise original "
+                "de requisições e compras, mais abaixo, usa DADOS 100% SINTÉTICOS.",
+        "fact": "Importações reais de autopeças + demonstração sintética"},
     5: {"fragment": ROOT / "scripts" / "fragments" / "005-kbase.html",
         "note": "<strong>Dados reais e sintéticos, separados.</strong> A análise da base de conhecimento usa o despejo "
                 "oficial do Engineering Stack Exchange (CC BY-SA 4.0). A análise original de autoatendimento, mais abaixo, "
