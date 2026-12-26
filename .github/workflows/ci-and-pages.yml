@@ -52,6 +52,7 @@ jobs:
           python -m pip install --no-cache-dir -r requirements/site.txt
           python scripts/build_site.py
           git diff --exit-code -- site vercel.json
+          python -m unittest discover -s tests -p test_build_site_portable.py -v
       - name: Build the GitHub Pages mirror (redirects to the canonical Vercel site)
         run: |
           python scripts/prepare_pages.py --repo "${GITHUB_REPOSITORY}" --output _site

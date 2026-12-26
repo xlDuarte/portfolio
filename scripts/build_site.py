@@ -38,6 +38,16 @@ STUDY_FOR_ID = {10: "/cases/supply/"}  # catalogue entries whose page is a full 
 esc = lambda s: html.escape(str(s), quote=True)  # noqa: E731
 
 
+def write_lf(file: Path, text: str) -> None:
+    """Write UTF-8 with LF endings on every OS, so a Windows build matches the CI build."""
+    file.write_text(text, encoding="utf-8", newline="\n")
+
+
+def url_path(file: Path) -> str:
+    """Site URL of a file or folder under ``site/``, with forward slashes on every OS."""
+    return "/" + file.relative_to(SITE).as_posix()
+
+
 # ---------------------------------------------------------------------------
 # Shell
 # ---------------------------------------------------------------------------
@@ -144,7 +154,7 @@ def render(p: Page, main: str, body_extra: str = "") -> str:
 
 def write(p: Page, main: str, body_extra: str = "") -> None:
     p.file.parent.mkdir(parents=True, exist_ok=True)
-    p.file.write_text(render(p, main, body_extra), encoding="utf-8")
+    write_lf(p.file, render(p, main, body_extra))
     PAGES.append(p)
 
 
@@ -166,7 +176,7 @@ def load_catalog() -> list[dict]:
                  "page": ("/" + pr["view"].replace("../", "").strip("/") + "/") if pr.get("view") else STUDY_FOR_ID[pr["id"]]}
                 for pr in g["projects"]]})
         CATALOG_SRC.parent.mkdir(parents=True, exist_ok=True)
-        CATALOG_SRC.write_text(json.dumps(groups, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        write_lf(CATALOG_SRC, json.dumps(groups, ensure_ascii=False, indent=1) + "\n")
     return json.loads(CATALOG_SRC.read_text(encoding="utf-8"))
 
 
@@ -778,7 +788,7 @@ def build_404() -> None:
   <p class="lede">O endereço pode ter mudado na reorganização do portfólio. Escolha um dos nichos para continuar.</p>
   <div class="actions"><a class="btn" href="/industrial/">Industrial</a><a class="btn" href="/automotivo/">Automotivo</a><a class="btn secondary" href="/">Início</a></div>
 </section>"""
-    p.file.write_text(render(p, main), encoding="utf-8")
+    write_lf(p.file, render(p, main))
 
 
 # ---------------------------------------------------------------------------
@@ -1315,7 +1325,7 @@ def case_page(file: Path, rec: dict | None, special: dict | None, kind: str) -> 
     raw = file.read_text(encoding="utf-8")
     soup = BeautifulSoup(raw, "html.parser")
     title, note, nodes, links, subtitle = extract_case(soup)
-    url = "/" + str(file.parent.relative_to(SITE)).replace("\\", "/") + "/"
+    url = url_path(file.parent) + "/"
     scripts = [s for s in soup.find_all("script") if (s.get("src") or (s.string and s.string.strip()))
                and "science.js" not in (s.get("src") or "")]
     real = (REAL_SECTIONS.get(rec["id"]) if kind in ("industrial", "study") and rec else
@@ -1445,8 +1455,8 @@ def eda_page(file: Path, rec: dict) -> None:
     fig_script = next(s for s in scripts if s.string and "Plotly.newPlot" in s.string)
     plotly_src = next((s["src"] for s in scripts if s.get("src") and "plotly" in s["src"]), "https://cdn.plot.ly/plotly-3.3.1.min.js")
     div.attrs["style"] = "height:520px;width:100%;"
-    url = "/" + str(file.relative_to(SITE)).replace("\\", "/")
-    page_dir = "/" + str(file.parent.relative_to(SITE)) + "/"
+    url = url_path(file)
+    page_dir = url_path(file.parent) + "/"
     domain = D.DOMAINS[rec["domain"]][0]
     p = Page(url, f"Gráfico interativo · #{rec['id']:03d} {rec['name']}",
              f"Gráfico interativo do projeto #{rec['id']:03d}: {rec['desc']}", section="industrial", niche="industrial",
@@ -1636,7 +1646,7 @@ def inject_app(rel: str, label: str, parent: str) -> None:
     if 'id="conteudo"' not in s:
         s = re.sub(r"<main\b([^>]*)>", lambda mm: "<main" + re.sub(r'\sid="[^"]*"', "", mm.group(1)) + ' id="conteudo">', s, count=1)
     s = polish_app(s, rel)
-    file.write_text(s, encoding="utf-8")
+    write_lf(file, s)
     PAGES.append(p)
 
 
@@ -1646,10 +1656,11 @@ def inject_app(rel: str, label: str, parent: str) -> None:
 def write_sitemap() -> None:
     urls = sorted({p.path for p in PAGES if not p.path.endswith("404.html")})
     body = "".join(f"<url><loc>{esc(D.SITE_URL + u)}</loc></url>" for u in urls)
-    (SITE / "sitemap.xml").write_text(
+    write_lf(
+        SITE / "sitemap.xml",
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-        + body + "</urlset>\n", encoding="utf-8")
-    (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {D.SITE_URL}/sitemap.xml\n", encoding="utf-8")
+        + body + "</urlset>\n")
+    write_lf(SITE / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {D.SITE_URL}/sitemap.xml\n")
 
 
 def write_vercel() -> None:
@@ -1684,7 +1695,7 @@ def write_vercel() -> None:
             {"source": "/assets/fonts/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}]},
         ],
     }
-    (ROOT / "vercel.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_lf(ROOT / "vercel.json", json.dumps(cfg, ensure_ascii=False, indent=2) + "\n")
 
 
 RETIRED = [
@@ -1735,7 +1746,7 @@ def fix_internal_links() -> None:
         for rx, repl in RETIRED_HREFS:
             new = rx.sub(repl, new)
         if new != s:
-            f.write_text(new, encoding="utf-8")
+            write_lf(f, new)
 
 
 def fix_repo_links() -> list[str]:
@@ -1755,7 +1766,7 @@ def fix_repo_links() -> list[str]:
             return f"https://github.com/xlDuarte/portfolio/{kind}/main/{path}"
         new = REPO_LINK.sub(repl, s)
         if new != s:
-            f.write_text(new, encoding="utf-8")
+            write_lf(f, new)
     return missing
 
 
